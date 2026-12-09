@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:writable_book",
+        "count": 1
+      }
+    },
+    "title": "\"Everbook\"",
+    "subtitle": "\"Hexal\"",
+    "description": [
+      "A record of patterns your broken mind shares with every world you play. Route it through an Akashic Record.",
+      "Write a pattern into your Everbook."
+    ],
+    "groups": {
+      "Media": {
+        "position": [280, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "media_enlightenment",
+    "media_akashic"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hardcoded:hexal/everbook"
+      ]
+    }
+  },
+  "rewards": {}
+}

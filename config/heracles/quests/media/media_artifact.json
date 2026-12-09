@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "hexcasting:artifact",
+        "count": 1
+      }
+    },
+    "title": "\"Artifact\"",
+    "subtitle": "\"Hex Casting\"",
+    "description": [
+      "A hex that can draw on your own media."
+    ],
+    "groups": {
+      "Media": {
+        "position": [200, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "media_trinket"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "hexcasting:artifact",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

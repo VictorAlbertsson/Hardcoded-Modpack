@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:dragon_breath",
+        "count": 1
+      }
+    },
+    "title": "\"Bulk Ending\"",
+    "subtitle": "\"Create: Dragons Plus\"",
+    "description": [
+      "Blow a fan through dragon's breath to infuse items with the End.",
+      "Needs: Bottled Breath (The End)."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [120, 80]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_freezing",
+    "end_breath"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {}
+}

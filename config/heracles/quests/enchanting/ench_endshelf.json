@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "apothic_enchanting:endshelf",
+        "count": 1
+      }
+    },
+    "title": "\"Endshelf\"",
+    "subtitle": "\"Apothic Enchanting\"",
+    "description": [
+      "Needs: The End."
+    ],
+    "groups": {
+      "Enchanting": {
+        "position": [80, 80]
+      }
+    }
+  },
+  "dependencies": [
+    "ench_stats",
+    "end_enter"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "apothic_enchanting:endshelf",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

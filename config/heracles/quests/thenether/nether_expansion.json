@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "netherexp:soul_slate",
+        "count": 1
+      }
+    },
+    "title": "\"An Expanded Nether\"",
+    "subtitle": "\"Jaden's Nether Expansion\"",
+    "description": [
+      "The Nether has been reworked. Mine some soul slate."
+    ],
+    "groups": {
+      "The Nether": {
+        "position": [40, -80]
+      }
+    }
+  },
+  "dependencies": [
+    "nether_enter"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "soul_slate": {
+          "type": "heracles:item",
+          "item": "netherexp:soul_slate",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "pale_soul_slate": {
+          "type": "heracles:item",
+          "item": "netherexp:pale_soul_slate",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      }
+    }
+  },
+  "rewards": {}
+}

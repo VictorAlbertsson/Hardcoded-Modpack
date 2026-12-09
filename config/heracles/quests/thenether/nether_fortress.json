@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:nether_bricks",
+        "count": 1
+      }
+    },
+    "title": "\"Fortress\"",
+    "subtitle": "\"End Remastered\"",
+    "description": [
+      "Fortresses hold blazes and the Nether Eye."
+    ],
+    "groups": {
+      "The Nether": {
+        "position": [40, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "nether_enter"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:nether/find_fortress"
+      ]
+    }
+  },
+  "rewards": {}
+}

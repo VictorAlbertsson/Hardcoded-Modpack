@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:torch",
+        "count": 1
+      }
+    },
+    "title": "\"Hardcoded\"",
+    "subtitle": "\"Start here\"",
+    "description": [
+      "The dark in this world is alive. Stay out of pitch black, carry light, and do not count on sleep.",
+      "Every chapter of this book ties back to light.",
+      "To add a guidebook to the Akashic Tome, put both in a crafting grid."
+    ],
+    "groups": {
+      "The First Night": {
+        "position": [0, 0]
+      }
+    }
+  },
+  "dependencies": [],
+  "tasks": {
+    "task": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {
+    "akashic_tome": {
+      "type": "heracles:item",
+      "item": {
+        "id": "akashictome:tome",
+        "count": 1,
+        "components": {
+          "akashictome:tool_content": [
+            { "id": "patchouli:guide_book", "count": 1, "components": { "patchouli:book": "hexcasting:thehexbook", "akashictome:defined_mod": "hexcasting" } },
+            { "id": "tide:fishing_journal", "count": 1, "components": { "akashictome:defined_mod": "tide" } },
+            { "id": "iceandfire:bestiary", "count": 1, "components": { "akashictome:defined_mod": "iceandfire" } }
+          ]
+        }
+      }
+    }
+  }
+}

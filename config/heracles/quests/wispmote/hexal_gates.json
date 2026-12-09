@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:crying_obsidian",
+        "count": 1
+      }
+    },
+    "title": "\"Gates\"",
+    "subtitle": "\"Hexal\"",
+    "description": [
+      "A great spell that burns a gate into reality. Location gates send travellers to a fixed point, entity gates to a being, and drifting gates anywhere within your ambit. Instant travel, at a steep media cost.",
+      "Needs: Enlightenment (Media)."
+    ],
+    "groups": {
+      "Wisp & Mote": {
+        "position": [-40, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "hexal_wisp",
+    "media_enlightenment"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hardcoded:hexal/gate"
+      ]
+    }
+  },
+  "rewards": {}
+}

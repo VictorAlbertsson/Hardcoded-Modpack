@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "nomansland:maple_syrup_bottle",
+        "count": 1
+      }
+    },
+    "title": "\"Maple Syrup\"",
+    "subtitle": "\"No Man's Land\"",
+    "description": [
+      "Sweetness from a maple tree."
+    ],
+    "groups": {
+      "Hearth & Hall": {
+        "position": [80, 80]
+      }
+    }
+  },
+  "dependencies": [
+    "hearth_tap"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "nomansland:maple_syrup_bottle",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

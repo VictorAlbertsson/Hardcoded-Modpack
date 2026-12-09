@@ -1,0 +1,21 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "minecraft:fermented_spider_eye" },
+    "title": "Weakness",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "fed_golden_apple": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": { "items": "minecraft:golden_apple" },
+        "entity": { "type": "minecraft:zombie_villager", "effects": { "minecraft:strength": {} } }
+      }
+    }
+  }
+}

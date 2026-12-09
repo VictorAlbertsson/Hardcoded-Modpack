@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:mechanical_arm",
+        "count": 1
+      }
+    },
+    "title": "\"Mechanical Arm\"",
+    "subtitle": "\"Create\"",
+    "description": [
+      "Picks items up and puts them down wherever you point it: depots, belts, furnaces, blaze burners."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [240, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_precision"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "create:mechanical_arm"
+      ]
+    }
+  },
+  "rewards": {}
+}

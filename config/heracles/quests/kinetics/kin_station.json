@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "loconautics:bearing_axle",
+        "count": 1
+      }
+    },
+    "title": "\"All Aboard\"",
+    "subtitle": "\"Create: Loconautics\"",
+    "description": [
+      "Build a railway and a locomotive to run on it. A Bearing Axle on the bogey drives the wheels."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [240, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_precision"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "loconautics:sable_train"
+      ]
+    }
+  },
+  "rewards": {}
+}

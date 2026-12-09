@@ -1,0 +1,13 @@
+name = "Reliable Backpacks"
+filename = "reliable_backpacks-neoforge-1.21.1-1.10.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/GVh7zzwG/versions/skOPim0O/reliable_backpacks-neoforge-1.21.1-1.10.0.jar"
+hash-format = "sha512"
+hash = "ce9028b5ef23e9c963a09160366ff3989bcc0bf1cfefe4e4a05faea4d00a1422fd7fa253e5d336339f4bb3cb3db218a96ea449668d4fe64b3e71a9a12e561188"
+
+[update]
+[update.modrinth]
+mod-id = "GVh7zzwG"
+version = "skOPim0O"

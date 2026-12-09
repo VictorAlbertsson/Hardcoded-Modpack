@@ -1,0 +1,18 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "minecraft:brewing_stand" },
+    "title": "Master Cleric",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "trade": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": { "villager": { "nbt": "{VillagerData:{level:5,profession:\"minecraft:cleric\"}}" } }
+    }
+  }
+}

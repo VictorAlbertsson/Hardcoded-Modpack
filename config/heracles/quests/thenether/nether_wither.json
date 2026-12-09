@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:nether_star",
+        "count": 1
+      }
+    },
+    "title": "\"The Wither\"",
+    "subtitle": "\"End Remastered\"",
+    "description": [
+      "Its death drops the Wither Eye."
+    ],
+    "groups": {
+      "The Nether": {
+        "position": [120, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "nether_blaze"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:wither"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {}
+}

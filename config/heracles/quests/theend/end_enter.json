@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:end_stone",
+        "count": 1
+      }
+    },
+    "title": "\"The End\"",
+    "description": [
+      "Unlocks: Endshelf (Enchanting), Levitite (Skyward)."
+    ],
+    "groups": {
+      "The End": {
+        "position": [0, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "eyes_twelve"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:story/enter_the_end"
+      ]
+    }
+  },
+  "rewards": {}
+}

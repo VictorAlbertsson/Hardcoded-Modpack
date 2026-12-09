@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:gold_ingot",
+        "count": 1
+      }
+    },
+    "title": "\"A Dragon's Hoard\"",
+    "subtitle": "\"Ice and Fire\"",
+    "description": [
+      "Find a dragon's roost or cave. Dragons sleep on their gold."
+    ],
+    "groups": {
+      "Here Be Dragons": {
+        "position": [40, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "drag_bestiary"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "fire_dragon_roost": {
+          "type": "heracles:structure",
+          "structures": "iceandfire:fire_dragon_roost"
+        },
+        "ice_dragon_roost": {
+          "type": "heracles:structure",
+          "structures": "iceandfire:ice_dragon_roost"
+        },
+        "lightning_dragon_roost": {
+          "type": "heracles:structure",
+          "structures": "iceandfire:lightning_dragon_roost"
+        },
+        "fire_dragon_cave": {
+          "type": "heracles:structure",
+          "structures": "iceandfire:fire_dragon_cave"
+        },
+        "ice_dragon_cave": {
+          "type": "heracles:structure",
+          "structures": "iceandfire:ice_dragon_cave"
+        },
+        "lightning_dragon_cave": {
+          "type": "heracles:structure",
+          "structures": "iceandfire:lightning_dragon_cave"
+        }
+      }
+    }
+  },
+  "rewards": {}
+}

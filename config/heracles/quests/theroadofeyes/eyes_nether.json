@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "endrem:nether_eye",
+        "count": 1
+      }
+    },
+    "title": "\"Nether Eye\"",
+    "subtitle": "\"End Remastered\"",
+    "description": [
+      "Found in Nether fortresses (The Nether)."
+    ],
+    "groups": {
+      "The Road of Eyes": {
+        "position": [144, 191]
+      }
+    }
+  },
+  "settings": {
+    "showDependencyArrow": false
+  },
+  "dependencies": [
+    "eyes_road"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "endrem:nether_eye",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

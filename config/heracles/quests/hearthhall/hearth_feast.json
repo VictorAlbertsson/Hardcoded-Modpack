@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "farmersdelight:roast_chicken_block",
+        "count": 1
+      }
+    },
+    "title": "\"The Mead Hall\"",
+    "subtitle": "\"Farmer's Delight\"",
+    "description": [
+      "Serve a feast in a hall where no corner is pitch black.",
+      "Leads to: Central Kitchen (Kinetics)."
+    ],
+    "groups": {
+      "Hearth & Hall": {
+        "position": [120, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "hearth_stove",
+    "hearth_board"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "roast_chicken_block": {
+          "type": "heracles:item",
+          "item": "farmersdelight:roast_chicken_block",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "stuffed_pumpkin_block": {
+          "type": "heracles:item",
+          "item": "farmersdelight:stuffed_pumpkin_block",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "honey_glazed_ham_block": {
+          "type": "heracles:item",
+          "item": "farmersdelight:honey_glazed_ham_block",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "shepherds_pie_block": {
+          "type": "heracles:item",
+          "item": "farmersdelight:shepherds_pie_block",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      }
+    }
+  },
+  "rewards": {}
+}

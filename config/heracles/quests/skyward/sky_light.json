@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:lantern",
+        "count": 1
+      }
+    },
+    "title": "\"Light the Deck\"",
+    "subtitle": "\"Grendel\"",
+    "description": [
+      "Keep a light on board."
+    ],
+    "groups": {
+      "Skyward": {
+        "position": [120, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "sky_steering"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {}
+}

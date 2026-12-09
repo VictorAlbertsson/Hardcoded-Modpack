@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:amethyst_shard",
+        "count": 1
+      }
+    },
+    "title": "\"Geode\"",
+    "subtitle": "\"Hex Casting\"",
+    "description": [
+      "Amethyst is the start of media.",
+      "Unlocks: Media."
+    ],
+    "groups": {
+      "Into the Deep": {
+        "position": [99, 99]
+      }
+    }
+  },
+  "dependencies": [
+    "deep_descend"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "minecraft:amethyst_shard",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

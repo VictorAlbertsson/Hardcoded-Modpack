@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "aeronautics:levitite",
+        "count": 1
+      }
+    },
+    "title": "\"Levitite\"",
+    "subtitle": "\"Create Aeronautics\"",
+    "description": [
+      "Floating rock. Its blend is mixed from crushed end stone.",
+      "Needs: The End."
+    ],
+    "groups": {
+      "Skyward": {
+        "position": [120, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "sky_steering",
+    "end_enter"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "aeronautics:levitite",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

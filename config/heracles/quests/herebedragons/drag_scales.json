@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": "#iceandfire:scales/dragon"
+    },
+    "title": "\"Dragon Scales\"",
+    "subtitle": "\"Ice and Fire\"",
+    "description": [
+      "Armor fit for a dragonslayer."
+    ],
+    "groups": {
+      "Here Be Dragons": {
+        "position": [120, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "drag_slay"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "#iceandfire:scales/dragon",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:lantern",
+        "count": 1
+      }
+    },
+    "title": "\"Lamplighter\"",
+    "subtitle": "\"Hexal\"",
+    "description": [
+      "Lamplighter's Purification reads the light level at a point. A cyclic wisp can watch the ground around it and conjure light wherever the dark creeps back in.",
+      "Have a cyclic wisp cast Conjure Light."
+    ],
+    "groups": {
+      "Wisp & Mote": {
+        "position": [40, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "hexal_cyclic"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hardcoded:hexal/wisp_light"
+      ]
+    }
+  },
+  "rewards": {}
+}

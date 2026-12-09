@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:ender_eye",
+        "count": 1
+      }
+    },
+    "title": "\"The Road of Eyes\"",
+    "subtitle": "\"End Remastered\"",
+    "description": [
+      "The portal to the End needs 12 of the 16 unique eyes hidden around the world; plain eyes of ender will not open it.",
+      "This quest completes on its own, so that every eye you find is counted."
+    ],
+    "groups": {
+      "The Road of Eyes": {
+        "position": [0, 0]
+      }
+    }
+  },
+  "dependencies": [],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:story/root"
+      ]
+    }
+  },
+  "rewards": {}
+}

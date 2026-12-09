@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:charcoal",
+        "count": 1
+      }
+    },
+    "title": "\"Fuel for the Fire\"",
+    "subtitle": "\"HT's TreeChop\"",
+    "description": [
+      "Light is made from fuel. Fell a tree chop by chop and burn the logs into charcoal."
+    ],
+    "groups": {
+      "The First Night": {
+        "position": [80, 80]
+      }
+    }
+  },
+  "dependencies": [
+    "night_torch"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "minecraft:charcoal",
+      "amount": 8,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "iceandfire:silver_ingot",
+        "count": 1
+      }
+    },
+    "title": "\"Silver\"",
+    "subtitle": "\"Ice and Fire\"",
+    "description": [
+      "Bane of the undead."
+    ],
+    "groups": {
+      "Here Be Dragons": {
+        "position": [40, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "drag_bestiary"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "iceandfire:silver_ingot",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

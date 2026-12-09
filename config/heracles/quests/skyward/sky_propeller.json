@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "aeronautics:wooden_propeller",
+        "count": 1
+      }
+    },
+    "title": "\"Propeller\"",
+    "subtitle": "\"Create Aeronautics\"",
+    "description": [
+      "Thrust."
+    ],
+    "groups": {
+      "Skyward": {
+        "position": [40, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "sky_assembler"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "aeronautics:wooden_propeller",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

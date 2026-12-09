@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "loconautics:red_small_combustion_engine",
+        "count": 1
+      }
+    },
+    "title": "\"Combustion Engine\"",
+    "subtitle": "\"Create: Loconautics\"",
+    "description": [
+      "Rotational force from liquid fuel, for a locomotive or a whole workshop."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [200, 80]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_boiler"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "#hardcoded:small_combustion_engines",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

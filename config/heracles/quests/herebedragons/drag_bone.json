@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "iceandfire:dragonbone",
+        "count": 1
+      }
+    },
+    "title": "\"Dragon Bone\"",
+    "subtitle": "\"Ice and Fire\"",
+    "description": [
+      "Bones for weapons and for the forge."
+    ],
+    "groups": {
+      "Here Be Dragons": {
+        "position": [120, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "drag_slay"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "iceandfire:dragonbone",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

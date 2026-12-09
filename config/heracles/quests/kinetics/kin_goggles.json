@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:goggles",
+        "count": 1
+      }
+    },
+    "title": "\"Engineer's Goggles\"",
+    "subtitle": "\"Create\"",
+    "description": [
+      "See what your machines are doing."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [-40, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_alloy"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "create:goggles",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

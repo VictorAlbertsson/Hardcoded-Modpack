@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:ender_pearl",
+        "count": 1
+      }
+    },
+    "title": "\"The Outer Islands\"",
+    "description": [
+      "Pass through an End gateway."
+    ],
+    "groups": {
+      "The End": {
+        "position": [80, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "end_dragon"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:end/enter_end_gateway"
+      ]
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create_dragons_plus:fluid_hatch",
+        "count": 1
+      }
+    },
+    "title": "\"Fluid Hatch\"",
+    "subtitle": "\"Create: Dragons Plus\"",
+    "description": [
+      "Fill and empty tanks by hand."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [80, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_mixer"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "create_dragons_plus:fluid_hatch",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

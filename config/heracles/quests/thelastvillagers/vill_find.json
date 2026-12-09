@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:zombie_head",
+        "count": 1
+      }
+    },
+    "title": "\"The Last Villagers\"",
+    "description": [
+      "There are no villages. The only villagers left are zombie villagers, and they can be cured.",
+      "Find one: fight it or interact with it."
+    ],
+    "groups": {
+      "The Last Villagers": {
+        "position": [0, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "night_hardcoded"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hardcoded:villagers/found"
+      ]
+    }
+  },
+  "rewards": {}
+}

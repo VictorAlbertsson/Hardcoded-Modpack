@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "simulated:steering_wheel",
+        "count": 1
+      }
+    },
+    "title": "\"Steering Wheel\"",
+    "subtitle": "\"Create Aeronautics\"",
+    "description": [
+      "Take the helm."
+    ],
+    "groups": {
+      "Skyward": {
+        "position": [80, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "sky_propeller"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "simulated:steering_wheel",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

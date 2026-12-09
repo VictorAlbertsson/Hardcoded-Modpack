@@ -1,0 +1,10 @@
+[world]
+	#If true, the built-in "Grendel: No Villages" datapack is always enabled, in every world,
+	#and cannot be turned off from the Data Packs screen. Villages then stop generating in newly
+	#generated chunks; existing villages are untouched.
+	#If false, the datapack is still available but off by default: enable it per world on the
+	#Data Packs screen when creating a world, via initial-enabled-packs in server.properties,
+	#or with /datapack enable grendel_no_villages (then restart).
+	#Turning this back to false does not remove the pack from worlds that already have it;
+	#use /datapack disable grendel_no_villages for that. Requires a game restart.
+	noVillages = true

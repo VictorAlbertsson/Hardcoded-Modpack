@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:emerald",
+        "count": 1
+      }
+    },
+    "title": "\"First Trade\"",
+    "description": [
+      "Trade with a villager."
+    ],
+    "groups": {
+      "The Last Villagers": {
+        "position": [120, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "vill_cure"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:adventure/trade"
+      ]
+    }
+  },
+  "rewards": {}
+}

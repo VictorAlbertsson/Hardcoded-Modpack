@@ -1,0 +1,18 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "minecraft:emerald_block" },
+    "title": "Experienced",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "level_3": { "trigger": "minecraft:villager_trade", "conditions": { "villager": { "nbt": "{VillagerData:{level:3}}" } } },
+    "level_4": { "trigger": "minecraft:villager_trade", "conditions": { "villager": { "nbt": "{VillagerData:{level:4}}" } } },
+    "level_5": { "trigger": "minecraft:villager_trade", "conditions": { "villager": { "nbt": "{VillagerData:{level:5}}" } } }
+  },
+  "requirements": [["level_3", "level_4", "level_5"]]
+}

@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "apothic_enchanting:ender_library",
+        "count": 1
+      }
+    },
+    "title": "\"Ender Library\"",
+    "subtitle": "\"Apothic Enchanting\"",
+    "description": [
+      "A bigger library."
+    ],
+    "groups": {
+      "Enchanting": {
+        "position": [160, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "ench_library",
+    "ench_endshelf"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "apothic_enchanting:ender_library",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

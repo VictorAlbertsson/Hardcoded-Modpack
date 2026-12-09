@@ -1,0 +1,13 @@
+name = "Hardcoded"
+author = "ShadowLeague"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "0c759b87d6017529806b104e85b1e12640ea88ba4321df4a189e917fd76ad84b"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"

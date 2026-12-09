@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:elytra",
+        "count": 1
+      }
+    },
+    "title": "\"Wings\"",
+    "subtitle": "\"Elytra Slot\"",
+    "description": [
+      "Worn in its own slot, beside your chestplate. Repair it with membrane from the End's phantoms."
+    ],
+    "groups": {
+      "The End": {
+        "position": [160, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "end_city"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:end/elytra"
+      ]
+    }
+  },
+  "rewards": {}
+}

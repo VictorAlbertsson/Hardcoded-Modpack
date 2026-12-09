@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "hexcasting:akashic_record",
+        "count": 1
+      }
+    },
+    "title": "\"Akashic Record\"",
+    "subtitle": "\"Hex Casting\"",
+    "description": [
+      "A library of patterns. Needs a level 5 librarian."
+    ],
+    "groups": {
+      "Media": {
+        "position": [280, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "media_impetus"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "hexcasting:akashic_record",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:amethyst_cluster",
+        "count": 1
+      }
+    },
+    "title": "\"Slipways\"",
+    "subtitle": "\"Hexal\"",
+    "description": [
+      "Some geodes deep underground, below y=30, hold glowing portals that spill wisps. Find one."
+    ],
+    "groups": {
+      "Wisp & Mote": {
+        "position": [0, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "hexal_wisp"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hardcoded:hexal/slipway"
+      ]
+    }
+  },
+  "rewards": {}
+}

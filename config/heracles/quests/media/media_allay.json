@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "hexcasting:quenched_allay",
+        "count": 1
+      }
+    },
+    "title": "\"Quenched Allay\"",
+    "subtitle": "\"Hex Casting\"",
+    "description": [
+      "Allays are kept in pillager outposts and woodland mansions."
+    ],
+    "groups": {
+      "Media": {
+        "position": [240, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "media_budding"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "hexcasting:quenched_allay",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

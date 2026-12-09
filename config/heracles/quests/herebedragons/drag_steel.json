@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "iceandfire:dragonsteel_fire_ingot",
+        "count": 1
+      }
+    },
+    "title": "\"Dragonsteel\"",
+    "subtitle": "\"Ice and Fire\"",
+    "description": [
+      "The strongest metal there is."
+    ],
+    "groups": {
+      "Here Be Dragons": {
+        "position": [200, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "drag_forge"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "dragonsteel_fire_ingot": {
+          "type": "heracles:item",
+          "item": "iceandfire:dragonsteel_fire_ingot",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "dragonsteel_ice_ingot": {
+          "type": "heracles:item",
+          "item": "iceandfire:dragonsteel_ice_ingot",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "dragonsteel_lightning_ingot": {
+          "type": "heracles:item",
+          "item": "iceandfire:dragonsteel_lightning_ingot",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      }
+    }
+  },
+  "rewards": {}
+}

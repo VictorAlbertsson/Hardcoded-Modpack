@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:item_vault",
+        "count": 1
+      }
+    },
+    "title": "\"Item Vault\"",
+    "subtitle": "\"Create\"",
+    "description": [
+      "Bulk storage: vaults placed side by side join into one larger store. Funnels fill and empty it."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [80, -80]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_logistics"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "create:item_vault",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

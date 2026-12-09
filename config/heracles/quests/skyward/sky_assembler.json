@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "simulated:physics_assembler",
+        "count": 1
+      }
+    },
+    "title": "\"Physics Assembler\"",
+    "subtitle": "\"Create Aeronautics\"",
+    "description": [
+      "Turn a structure into a moving, physical craft."
+    ],
+    "groups": {
+      "Skyward": {
+        "position": [0, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_brass"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "simulated:physics_assembler",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

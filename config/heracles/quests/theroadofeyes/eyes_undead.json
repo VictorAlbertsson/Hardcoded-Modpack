@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "endrem:undead_eye",
+        "count": 1
+      }
+    },
+    "title": "\"Undead Eye\"",
+    "subtitle": "\"End Remastered\"",
+    "description": [
+      "Crafted with an undead soul, from a skeleton horse."
+    ],
+    "groups": {
+      "The Road of Eyes": {
+        "position": [226, 138]
+      }
+    }
+  },
+  "settings": {
+    "showDependencyArrow": false
+  },
+  "dependencies": [
+    "eyes_road"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "endrem:undead_eye",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

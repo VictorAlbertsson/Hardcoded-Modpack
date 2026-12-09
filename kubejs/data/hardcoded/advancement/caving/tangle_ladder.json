@@ -1,0 +1,12 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "spelunkery:rope_ladder" },
+    "title": "Tangle Ladder",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria":{"placed":{"trigger":"minecraft:placed_block","conditions":{"location":[{"condition":"minecraft:block_state_property","block":"spelunkery:rope_ladder"}]}}}}

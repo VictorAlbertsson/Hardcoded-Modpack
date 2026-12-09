@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:andesite_alloy",
+        "count": 1
+      }
+    },
+    "title": "\"Andesite Alloy\"",
+    "subtitle": "\"Create\"",
+    "description": [
+      "The first step of every machine."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [0, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "deep_descend"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "create:andesite_alloy",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

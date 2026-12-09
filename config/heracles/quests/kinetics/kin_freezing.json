@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:powder_snow_bucket",
+        "count": 1
+      }
+    },
+    "title": "\"Bulk Freezing\"",
+    "subtitle": "\"Create: Dragons Plus\"",
+    "description": [
+      "Blow a fan through powder snow to freeze items in bulk."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [80, 80]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_fan"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {}
+}

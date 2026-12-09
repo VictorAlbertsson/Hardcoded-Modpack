@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:gilded_blackstone",
+        "count": 1
+      }
+    },
+    "title": "\"Bastion\"",
+    "subtitle": "\"End Remastered\"",
+    "description": [
+      "A bastion's treasure holds the Cursed Eye."
+    ],
+    "groups": {
+      "The Nether": {
+        "position": [40, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "nether_enter"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:nether/find_bastion"
+      ]
+    }
+  },
+  "rewards": {}
+}

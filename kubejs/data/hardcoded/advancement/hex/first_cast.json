@@ -1,0 +1,21 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "hexcasting:slate" },
+    "title": "First Cast",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "spent_media": {
+      "trigger": "hexcasting:spend_media",
+      "conditions": {
+        "media_generated": {},
+        "health_used": {}
+      }
+    }
+  }
+}

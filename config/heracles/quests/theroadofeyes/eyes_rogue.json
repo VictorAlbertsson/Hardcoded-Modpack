@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "endrem:rogue_eye",
+        "count": 1
+      }
+    },
+    "title": "\"Rogue Eye\"",
+    "subtitle": "\"End Remastered\"",
+    "description": [
+      "Found in jungle pyramids."
+    ],
+    "groups": {
+      "The Road of Eyes": {
+        "position": [49, -217]
+      }
+    }
+  },
+  "settings": {
+    "showDependencyArrow": false
+  },
+  "dependencies": [
+    "eyes_road"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "endrem:rogue_eye",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

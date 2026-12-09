@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:white_bed",
+        "count": 1
+      }
+    },
+    "title": "\"Beds at Last\"",
+    "description": [
+      "Beds finally have a use: villagers need them to breed.",
+      "Have a baby villager born near you."
+    ],
+    "groups": {
+      "The Last Villagers": {
+        "position": [120, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "vill_cure"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hardcoded:villagers/baby"
+      ]
+    }
+  },
+  "rewards": {}
+}

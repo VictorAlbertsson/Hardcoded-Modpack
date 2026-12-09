@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:clock",
+        "count": 1
+      }
+    },
+    "title": "\"The Moon Is Gone\"",
+    "subtitle": "\"Grendel\"",
+    "description": [
+      "On new-moon nights Grendel leaves the caves: once the sky is fully dark, anywhere without light from blocks counts as pitch black.",
+      "Be outdoors at midnight on a new moon, and still alive and outdoors at dawn."
+    ],
+    "groups": {
+      "The First Night": {
+        "position": [120, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "night_lantern"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hardcoded:world/new_moon"
+      ]
+    }
+  },
+  "rewards": {}
+}

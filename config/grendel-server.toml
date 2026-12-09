@@ -1,0 +1,39 @@
+#Grendel eats players, villagers and pets that stay in pitch darkness: light level 0 at their feet and
+#eyes, as the F3 screen shows it. On new-moon nights, once the sky is fully dark, it leaves the caves to
+#hunt players anywhere without light from blocks, even under the open sky, and players are warned in chat
+#(villagers and pets are still only hunted where it is pitch black anyway). Players see every place where
+#Grendel hunts as black, even with night vision.
+[grendel]
+	#If true, light that moves with its source keeps Grendel away, even in pitch darkness, the way a
+	#dynamic lights mod (such as LambDynamicLights) draws it:
+	#- a light source in your hands or armour slots (torch, lantern, lava bucket, glow berries, ...); with
+	#  the Curios API mod installed, one worn in a curio slot too (for example a lantern on your belt);
+	#- light reaching you from nearby: a friend carrying a torch, a dropped torch, a torch in an item frame,
+	#  a burning mob, a glow squid.
+	#Light fades by about 2 levels per block (also on its way to your own feet and eyes) and shines through
+	#walls. As with light from blocks, any light that reaches you counts: anything that gives off 3 or more
+	#(a magma block) protects whoever carries it. Torches, campfires and lava buckets go out under water.
+	#This protects villagers and pets as well as players.
+	#How much light each item and entity gives off comes from the data maps grendel:item_light and
+	#grendel:entity_light, which a datapack can change (set an item to 0 so that it doesn't count); block
+	#items not listed give off their block's light.
+	#None of this is real light in vanilla, so this is meant for packs with a dynamic lights mod.
+	carriedLightRepelsGrendel = true
+	#Dimensions where Grendel never hunts, by ID, e.g. ["twilightforest:twilight_forest"].
+	#It already never hunts in dimensions without sky light, such as the Nether and the End; use this
+	#for modded dimensions that have sky light but are meant to be dark.
+	excludedDimensions = []
+	#Tamed animals with more maximum health than this are too big for Grendel and are left alone
+	#(vanilla wolves have 40, horses up to 30; large modded creatures such as grown dragons often
+	#have far more). Uses maximum health, so an injured creature stays safe. Players and villagers
+	#are always hunted. 0 = no cap: every tamed animal is hunted.
+	# Default: 100
+	# Range: > 0
+	maxPetHealth = 100
+
+[phantoms]
+	#If true, phantoms spawn naturally at a low rate in the outer End (not on the central island),
+	#so phantom membrane stays obtainable without sleep. They only appear where the sky above is open,
+	#and never burn there. If false, they don't spawn there naturally; other phantom spawns
+	#(spawn eggs, commands, other mods) are unaffected either way.
+	endPhantoms = true

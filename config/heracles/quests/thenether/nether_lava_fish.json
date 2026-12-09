@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "tide:lavaproof_hook",
+        "count": 1
+      }
+    },
+    "title": "\"Fishing in Fire\"",
+    "subtitle": "\"Tide 2\"",
+    "description": [
+      "A lavaproof hook lets you fish in lava."
+    ],
+    "groups": {
+      "The Nether": {
+        "position": [40, 80]
+      }
+    }
+  },
+  "dependencies": [
+    "nether_enter",
+    "hearth_angling"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "tide:lavaproof_hook",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "hexcasting:focus",
+        "count": 1
+      }
+    },
+    "title": "\"Focus\"",
+    "subtitle": "\"Hex Casting\"",
+    "description": [
+      "Store an iota for later."
+    ],
+    "groups": {
+      "Media": {
+        "position": [120, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "media_spell"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "hexcasting:focus",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

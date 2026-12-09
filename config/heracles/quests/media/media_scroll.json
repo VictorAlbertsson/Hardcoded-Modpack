@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "hexcasting:scroll",
+        "count": 1
+      }
+    },
+    "title": "\"Ancient Scrolls\"",
+    "subtitle": "\"Hex Casting\"",
+    "description": [
+      "Great spells are found, not invented: look in loot chests."
+    ],
+    "groups": {
+      "Media": {
+        "position": [80, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "media_spell"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "hexcasting:scroll",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "spelunkery:rope_ladder",
+        "count": 1
+      }
+    },
+    "title": "\"Tangle Ladder\"",
+    "subtitle": "\"Spelunkery\"",
+    "description": [
+      "Tangle roots hang from cave ceilings."
+    ],
+    "groups": {
+      "Into the Deep": {
+        "position": [99, -99]
+      }
+    }
+  },
+  "dependencies": [
+    "deep_descend"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hardcoded:caving/tangle_ladder"
+      ]
+    }
+  },
+  "rewards": {}
+}

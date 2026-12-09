@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:encased_fan",
+        "count": 1
+      }
+    },
+    "title": "\"Encased Fan\"",
+    "subtitle": "\"Create\"",
+    "description": [
+      "Wash, smoke and blast items in bulk."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [40, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_wheel"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "create:encased_fan",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

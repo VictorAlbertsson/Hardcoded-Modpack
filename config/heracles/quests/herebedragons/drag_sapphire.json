@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "iceandfire:sapphire_gem",
+        "count": 1
+      }
+    },
+    "title": "\"Sapphire\"",
+    "subtitle": "\"Ice and Fire\"",
+    "description": [
+      "Found in snowy mountains."
+    ],
+    "groups": {
+      "Here Be Dragons": {
+        "position": [40, -80]
+      }
+    }
+  },
+  "dependencies": [
+    "drag_bestiary"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "iceandfire:sapphire_gem",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:spyglass",
+        "count": 1
+      }
+    },
+    "title": "\"Eyes in the Sky\"",
+    "subtitle": "\"Spyglass Improvements\"",
+    "description": [
+      "Scout for desert and jungle temples and igloos from the air (The Road of Eyes)."
+    ],
+    "groups": {
+      "Skyward": {
+        "position": [80, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "sky_propeller"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "minecraft:spyglass",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:lantern",
+        "count": 1
+      }
+    },
+    "title": "\"Lights Out Means Lunch\"",
+    "subtitle": "\"Grendel\"",
+    "description": [
+      "Grendel hunts villagers too. Keep every corner of their home lit."
+    ],
+    "groups": {
+      "The Last Villagers": {
+        "position": [120, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "vill_cure"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {}
+}

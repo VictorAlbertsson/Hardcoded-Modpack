@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "hexcasting:spellbook",
+        "count": 1
+      }
+    },
+    "title": "\"Spellbook\"",
+    "subtitle": "\"Hex Casting\"",
+    "description": [
+      "Many iotas in one book."
+    ],
+    "groups": {
+      "Media": {
+        "position": [160, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "media_focus"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "hexcasting:spellbook",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

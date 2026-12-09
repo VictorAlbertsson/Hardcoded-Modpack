@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "hexcasting:slate",
+        "count": 1
+      }
+    },
+    "title": "\"First Cast\"",
+    "subtitle": "\"Hex Casting\"",
+    "description": [
+      "Draw your first patterns and cast a spell that costs media.",
+      "Leads to: Wisps (Wisp & Mote)."
+    ],
+    "groups": {
+      "Media": {
+        "position": [80, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "media_staff"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hardcoded:hex/first_cast"
+      ]
+    }
+  },
+  "rewards": {}
+}

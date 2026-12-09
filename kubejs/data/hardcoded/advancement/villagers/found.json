@@ -1,0 +1,27 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "minecraft:zombie_head" },
+    "title": "The Last Villagers",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "hurt_by": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": { "damage": { "source_entity": { "type": "minecraft:zombie_villager" } } }
+    },
+    "hurt": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": { "entity": { "type": "minecraft:zombie_villager" } }
+    },
+    "interact": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": { "entity": { "type": "minecraft:zombie_villager" } }
+    }
+  },
+  "requirements": [["hurt_by", "hurt", "interact"]]
+}

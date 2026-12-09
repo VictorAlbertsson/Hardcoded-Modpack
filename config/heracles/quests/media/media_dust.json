@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "hexcasting:amethyst_dust",
+        "count": 1
+      }
+    },
+    "title": "\"Amethyst Dust\"",
+    "subtitle": "\"Hex Casting\"",
+    "description": [
+      "Media is thought made solid. Grind amethyst to begin."
+    ],
+    "groups": {
+      "Media": {
+        "position": [0, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "deep_geode"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "hexcasting:amethyst_dust",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

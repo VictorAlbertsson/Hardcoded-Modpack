@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "endrem:black_eye",
+        "count": 1
+      }
+    },
+    "title": "\"Black Eye\"",
+    "subtitle": "\"End Remastered\"",
+    "description": [
+      "Found in buried treasure."
+    ],
+    "groups": {
+      "The Road of Eyes": {
+        "position": [144, -191]
+      }
+    }
+  },
+  "settings": {
+    "showDependencyArrow": false
+  },
+  "dependencies": [
+    "eyes_road"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "endrem:black_eye",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

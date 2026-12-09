@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:netherrack",
+        "count": 1
+      }
+    },
+    "title": "\"The Nether\"",
+    "description": [
+      "Unlocks: Hellshelf (Enchanting), lava fishing."
+    ],
+    "groups": {
+      "The Nether": {
+        "position": [0, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "deep_obsidian"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:story/enter_the_nether"
+      ]
+    }
+  },
+  "rewards": {}
+}

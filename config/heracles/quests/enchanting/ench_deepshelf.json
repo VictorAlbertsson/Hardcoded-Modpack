@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "apothic_enchanting:deepshelf",
+        "count": 1
+      }
+    },
+    "title": "\"Deepshelf\"",
+    "subtitle": "\"Apothic Enchanting\"",
+    "description": [
+      "Needs: The Deep Dark (Into the Deep)."
+    ],
+    "groups": {
+      "Enchanting": {
+        "position": [80, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "ench_stats",
+    "deep_ancient"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "apothic_enchanting:deepshelf",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:diamond",
+        "count": 1
+      }
+    },
+    "title": "\"Diamonds\"",
+    "description": [
+      "Unlocks: Enchanting."
+    ],
+    "groups": {
+      "Into the Deep": {
+        "position": [0, 140]
+      }
+    }
+  },
+  "dependencies": [
+    "deep_descend"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:story/mine_diamond"
+      ]
+    }
+  },
+  "rewards": {}
+}

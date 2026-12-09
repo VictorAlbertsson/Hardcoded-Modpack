@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "iceandfire:dragonforge_fire_core",
+        "count": 1
+      }
+    },
+    "title": "\"Dragonforge\"",
+    "subtitle": "\"Ice and Fire\"",
+    "description": [
+      "Build a forge and let a dragon breathe into it."
+    ],
+    "groups": {
+      "Here Be Dragons": {
+        "position": [160, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "drag_scales",
+    "drag_bone"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "dragonforge_fire_core": {
+          "type": "heracles:item",
+          "item": "iceandfire:dragonforge_fire_core",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "dragonforge_ice_core": {
+          "type": "heracles:item",
+          "item": "iceandfire:dragonforge_ice_core",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "dragonforge_lightning_core": {
+          "type": "heracles:item",
+          "item": "iceandfire:dragonforge_lightning_core",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      }
+    }
+  },
+  "rewards": {}
+}

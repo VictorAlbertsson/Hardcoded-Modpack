@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create_integrated_farming:chicken_roost",
+        "count": 1
+      }
+    },
+    "title": "\"Chicken Roost\"",
+    "subtitle": "\"Create: Integrated Farming\"",
+    "description": [
+      "Eggs and feathers, automated."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [-40, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_harvester"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "create_integrated_farming:chicken_roost",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

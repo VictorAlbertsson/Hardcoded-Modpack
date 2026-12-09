@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:soul_lantern",
+        "count": 1
+      }
+    },
+    "title": "\"The Dark That Does Not Bite\"",
+    "subtitle": "\"Grendel\"",
+    "description": [
+      "Grendel never hunts where there is no sky. Other things do."
+    ],
+    "groups": {
+      "The Nether": {
+        "position": [40, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "nether_enter"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {}
+}

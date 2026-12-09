@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:blaze_rod",
+        "count": 1
+      }
+    },
+    "title": "\"Blaze Rod\"",
+    "description": [
+      "Leads to: Blaze Burner (Kinetics) and brewing."
+    ],
+    "groups": {
+      "The Nether": {
+        "position": [80, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "nether_fortress"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:nether/obtain_blaze_rod"
+      ]
+    }
+  },
+  "rewards": {}
+}

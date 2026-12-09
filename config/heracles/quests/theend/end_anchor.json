@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "end_respawn_anchor:end_respawn_anchor",
+        "count": 1
+      }
+    },
+    "title": "\"End Respawn Anchor\"",
+    "subtitle": "\"End Respawn Anchor\"",
+    "description": [
+      "Lets you respawn in the End. Once it is set, you respawn here wherever you die."
+    ],
+    "groups": {
+      "The End": {
+        "position": [40, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "end_enter"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "end_respawn_anchor:end_respawn_anchor",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:skeleton_skull",
+        "count": 1
+      }
+    },
+    "title": "\"Grave Danger\"",
+    "subtitle": "\"You're in Grave Danger\"",
+    "description": [
+      "When you die, your belongings wait in a grave where you fell. Getting them back means going back into the dark."
+    ],
+    "groups": {
+      "The First Night": {
+        "position": [80, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "night_bed"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:check"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "endrem:wither_eye",
+        "count": 1
+      }
+    },
+    "title": "\"Wither Eye\"",
+    "subtitle": "\"End Remastered\"",
+    "description": [
+      "Dropped by the Wither (The Nether)."
+    ],
+    "groups": {
+      "The Road of Eyes": {
+        "position": [49, 217]
+      }
+    }
+  },
+  "settings": {
+    "showDependencyArrow": false
+  },
+  "dependencies": [
+    "eyes_road"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "endrem:wither_eye",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

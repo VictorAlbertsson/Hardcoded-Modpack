@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "tide:void_hook",
+        "count": 1
+      }
+    },
+    "title": "\"Fishing the Void\"",
+    "subtitle": "\"Tide 2\"",
+    "description": [
+      "The Hook of the Depths lets you fish in the void."
+    ],
+    "groups": {
+      "The End": {
+        "position": [40, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "end_enter",
+    "hearth_angling"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "tide:void_hook",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

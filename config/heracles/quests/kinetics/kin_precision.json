@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:precision_mechanism",
+        "count": 1
+      }
+    },
+    "title": "\"Precision Mechanism\"",
+    "subtitle": "\"Create\"",
+    "description": [
+      "Your first sequenced assembly."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [200, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_brass"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "create:precision_mechanism",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

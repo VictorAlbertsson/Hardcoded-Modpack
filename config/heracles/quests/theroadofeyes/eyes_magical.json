@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "endrem:magical_eye",
+        "count": 1
+      }
+    },
+    "title": "\"Magical Eye\"",
+    "subtitle": "\"End Remastered\"",
+    "description": [
+      "Dropped by evokers. With no villages there are no raids, so look in woodland mansions."
+    ],
+    "groups": {
+      "The Road of Eyes": {
+        "position": [226, -138]
+      }
+    }
+  },
+  "settings": {
+    "showDependencyArrow": false
+  },
+  "dependencies": [
+    "eyes_road"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "endrem:magical_eye",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

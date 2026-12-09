@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:red_bed",
+        "count": 1
+      }
+    },
+    "title": "\"No Rest\"",
+    "subtitle": "\"Grendel\"",
+    "description": [
+      "Beds set your respawn point, but they never let you sleep. The night has to be lived through."
+    ],
+    "groups": {
+      "The First Night": {
+        "position": [40, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "night_hardcoded"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "#minecraft:beds",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "hexal:relay",
+        "count": 1
+      }
+    },
+    "title": "\"Relay\"",
+    "subtitle": "\"Hexal\"",
+    "description": [
+      "Links let wisps pass media and iotas to each other. A relay holds those links over long distances, far cheaper than a chain of wisps."
+    ],
+    "groups": {
+      "Wisp & Mote": {
+        "position": [120, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "hexal_link"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "hexal:relay",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

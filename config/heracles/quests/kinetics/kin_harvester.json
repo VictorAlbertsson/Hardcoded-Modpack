@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create_integrated_farming:vacuum_harvester",
+        "count": 1
+      }
+    },
+    "title": "\"Vacuum Harvester\"",
+    "subtitle": "\"Create: Integrated Farming\"",
+    "description": [
+      "Harvest and replant crops in an area."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [0, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_wheel"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "create_integrated_farming:vacuum_harvester",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

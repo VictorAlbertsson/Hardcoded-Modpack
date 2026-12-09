@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "offroad:wheel_mount",
+        "count": 1
+      }
+    },
+    "title": "\"Hit the Road\"",
+    "subtitle": "\"Create Aeronautics\"",
+    "description": [
+      "Wheels for land vehicles."
+    ],
+    "groups": {
+      "Skyward": {
+        "position": [40, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "sky_assembler"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "offroad:wheel_mount",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

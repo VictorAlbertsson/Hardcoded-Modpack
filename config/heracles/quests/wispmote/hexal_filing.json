@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:hopper",
+        "count": 1
+      }
+    },
+    "title": "\"Filing Wisp\"",
+    "subtitle": "\"Hexal\"",
+    "description": [
+      "A cyclic wisp can mediafy whatever lands within its reach: farm drops and mob loot go straight into your nexus.",
+      "Have a cyclic wisp mediafy an item."
+    ],
+    "groups": {
+      "Wisp & Mote": {
+        "position": [80, 80]
+      }
+    }
+  },
+  "dependencies": [
+    "hexal_motes"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hardcoded:hexal/wisp_mote"
+      ]
+    }
+  },
+  "rewards": {}
+}

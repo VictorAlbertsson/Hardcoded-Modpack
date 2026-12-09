@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:cobbled_deepslate",
+        "count": 1
+      }
+    },
+    "title": "\"Below the Stone\"",
+    "subtitle": "\"Spelunkery\"",
+    "description": [
+      "Dig down into the deepslate, where it is always pitch black."
+    ],
+    "groups": {
+      "Into the Deep": {
+        "position": [0, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "night_torch"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "minecraft:cobbled_deepslate",
+      "amount": 16,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

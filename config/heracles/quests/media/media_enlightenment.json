@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:experience_bottle",
+        "count": 1
+      }
+    },
+    "title": "\"Enlightenment\"",
+    "subtitle": "\"Hex Casting\"",
+    "description": [
+      "Cast a spell you cannot afford and pay the rest with your own health. Survive it, and your mind opens.",
+      "Unlocks: great spells and the Everbook; Gates, Familiar, Accelerate and Mote Nexus (Wisp & Mote)."
+    ],
+    "groups": {
+      "Media": {
+        "position": [120, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "media_spell"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hexcasting:enlightenment"
+      ]
+    }
+  },
+  "rewards": {}
+}

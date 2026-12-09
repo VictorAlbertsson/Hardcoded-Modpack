@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "loconautics:turntable_bearing",
+        "count": 1
+      }
+    },
+    "title": "\"Turntable\"",
+    "subtitle": "\"Create: Loconautics\"",
+    "description": [
+      "Turn a train around where the line ends."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [280, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_station"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "loconautics:turntable_bearing",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:packager",
+        "count": 1
+      }
+    },
+    "title": "\"Packages\"",
+    "subtitle": "\"Create\"",
+    "description": [
+      "A packager boxes up items from the inventory behind it, addressed for delivery anywhere in your base."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [120, -80]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_vault"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "create:packager"
+      ]
+    }
+  },
+  "rewards": {}
+}

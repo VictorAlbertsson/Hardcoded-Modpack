@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:factory_gauge",
+        "count": 1
+      }
+    },
+    "title": "\"Factory Floor\"",
+    "subtitle": "\"Create\"",
+    "description": [
+      "Factory gauges keep a production line supplied: set a target amount, and they order ingredients from the network whenever stock runs low."
+    ],
+    "groups": {
+      "Kinetics": {
+        "position": [200, -40]
+      }
+    }
+  },
+  "dependencies": [
+    "kin_stock",
+    "kin_precision"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "create:factory_gauge"
+      ]
+    }
+  },
+  "rewards": {}
+}

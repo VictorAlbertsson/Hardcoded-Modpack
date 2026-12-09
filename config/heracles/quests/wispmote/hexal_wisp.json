@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:firework_star",
+        "count": 1
+      }
+    },
+    "title": "\"Wisps\"",
+    "subtitle": "\"Hexal\"",
+    "description": [
+      "Wisps are media constructs that cast hexes in your place. Summoning one costs three amethyst dust plus the media you give it to live on. A projectile wisp flies like an arrow and casts its hex on whatever it hits.",
+      "Needs: First Cast (Media)."
+    ],
+    "groups": {
+      "Wisp & Mote": {
+        "position": [0, 0]
+      }
+    }
+  },
+  "dependencies": [
+    "media_spell"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "hardcoded:hexal/wisp"
+      ]
+    }
+  },
+  "rewards": {}
+}

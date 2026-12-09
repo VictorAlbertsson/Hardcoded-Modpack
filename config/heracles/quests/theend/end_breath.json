@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:dragon_breath",
+        "count": 1
+      }
+    },
+    "title": "\"Bottled Breath\"",
+    "description": [
+      "Leads to: Bulk Ending (Kinetics)."
+    ],
+    "groups": {
+      "The End": {
+        "position": [80, 40]
+      }
+    }
+  },
+  "dependencies": [
+    "end_dragon"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:end/dragon_breath"
+      ]
+    }
+  },
+  "rewards": {}
+}
