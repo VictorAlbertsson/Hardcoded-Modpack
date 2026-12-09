@@ -1,0 +1,4 @@
+# Exported modpacks: packwiz modrinth export / packwiz curseforge export.
+# Only root-level zips: a zip deeper down (a resource pack) is pack content.
+*.mrpack
+/*.zip
