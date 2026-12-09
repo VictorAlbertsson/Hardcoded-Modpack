@@ -514,7 +514,7 @@ hash = "a41dee225f4223061b26e5b68992214e4db33e1c418d24a0b93dbfb850e4efc4"
 
 [[files]]
 file = "config/heracles/quests/thefirstnight/night_hardcoded.json"
-hash = "f8f49098ba4c9ab4c9c2a98858021d105254af5c8ba0d317fe0e4b15fa636a4e"
+hash = "b68662a6219e6bf3b84750c785179e7c9ca050f1fb5cbf6aada653e58e83a712"
 
 [[files]]
 file = "config/heracles/quests/thefirstnight/night_lantern.json"
@@ -745,6 +745,10 @@ file = "config/tectonic.json"
 hash = "30bb665e951fd83403ab3a15747e417640718991a732cfcee1279644f7789edf"
 
 [[files]]
+file = "config/tide/tide_server.json"
+hash = "21637d8c2986c8e786ef18c1cf974f1406127cdf0860122174b2d12dccdee1bf"
+
+[[files]]
 file = "config/xaero/world-map/server_profiles/default.cfg"
 hash = "5dd1eb6423864b236d309ee9ccd4833df17de81a6bb8ac86e42a21e5b554de23"
 
@@ -900,6 +904,10 @@ hash = "fb1acee5be06cc208d0fe9908e1e42d6de2495e0f80fc3af2343336e4970002a"
 [[files]]
 file = "kubejs/data/hexal/neoforge/biome_modifier/slipway_geode.json"
 hash = "03d88793ef73820946e69be7f7651d599565ab086a4b5bd58d37d461762a81a0"
+
+[[files]]
+file = "kubejs/data/hexcasting/advancement/grant_patchi_book.json"
+hash = "a7a615e00f0146265ca53a880a59931bb4c03b78b4a2f3998d937ee21e185ab6"
 
 [[files]]
 file = "kubejs/data/yigd/tags/item/natural_soulbound.json"
