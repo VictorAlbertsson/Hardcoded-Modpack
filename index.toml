@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/akashictome-common.toml"
-hash = "9b53c7a82dcf2e4dd821a22a279fb9188cef53a089241775b9cc6f81336d3f99"
+hash = "f47ded8b6b94a3716947da6e9210103110eafb6f838dcfba4efe7467475d19ab"
 
 [[files]]
 file = "config/grendel-common.toml"
@@ -514,7 +514,7 @@ hash = "a41dee225f4223061b26e5b68992214e4db33e1c418d24a0b93dbfb850e4efc4"
 
 [[files]]
 file = "config/heracles/quests/thefirstnight/night_hardcoded.json"
-hash = "b68662a6219e6bf3b84750c785179e7c9ca050f1fb5cbf6aada653e58e83a712"
+hash = "e2e965c1943937a0f4e1f9c9e3997e4201f28d790e74f56409ba6834f53f33e5"
 
 [[files]]
 file = "config/heracles/quests/thefirstnight/night_lantern.json"
@@ -770,6 +770,10 @@ file = "kubejs/data/akashictome/advancement/recipes/misc/tome.json"
 hash = "fc41f97690d7b98edd634a9e9bb4480d944bcaebcaf68a533cbacd33a126de7d"
 
 [[files]]
+file = "kubejs/data/apothic_enchanting/recipe/infusion/budding_amethyst.json"
+hash = "a738bbd6cddb3a33ddeea502a803f3bb512c17d06e7a90ccd284aa9a80788091"
+
+[[files]]
 file = "kubejs/data/hardcoded/advancement/caving/glowstick_thrown.json"
 hash = "2c99ea7ae61c5c9e6ff658c70d90f492b340160c1879ec1826e68555c22c8119"
 
@@ -866,6 +870,42 @@ file = "kubejs/data/hardcoded/advancement/hexal/wisp_use.json"
 hash = "3f90d090dd9bd80fc0bfd04c3211cd7f1ffe6ed3913271375b7f5c991b88c055"
 
 [[files]]
+file = "kubejs/data/hardcoded/advancement/journal/casings.json"
+hash = "152a686cb8426f9f94e3d5e125756b2e0d0939c71d39a463576cf44624a447c4"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/industrial_iron_sheet.json"
+hash = "526c86d60ec7d719b672ccfa0b200491a76ff37bf2a799eedca75307a6dc1495"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/infused_shelves.json"
+hash = "0da494ca153605db9704c21b21d0721ec12052f388fb32d615e98c6fd0b051b0"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/infusion.json"
+hash = "583216741d604bc19b88efaa4a5a67ecff3556539c3f8a0c5ec0f06af61f4951"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/precision_mechanism.json"
+hash = "e9a5b169bb9b47e0cd2085741a8494dd5cbb8c0a3693502dd3512971509d045a"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/pressing.json"
+hash = "63f8e4363855a8f71482736e2be4de4484f59b37281e78b8080dc400c4c909de"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/tamed.json"
+hash = "dc1fbf7d400009c4fa7c5f6e5e5168d7a74537ea50f384cdc94fde7eb481bbc4"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/the_dark.json"
+hash = "ad07e031cb005b8267cbb8e6573d67173b83aa1061996cb08e85fd9f6fa1b81c"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/recipes/misc/enigmatic_journal.json"
+hash = "771deaa53c332dddf40beefb792dbdc8f7352b95708867a0cbd24a15858068ce"
+
+[[files]]
 file = "kubejs/data/hardcoded/advancement/root.json"
 hash = "a7a615e00f0146265ca53a880a59931bb4c03b78b4a2f3998d937ee21e185ab6"
 
@@ -894,6 +934,10 @@ file = "kubejs/data/hardcoded/advancement/world/new_moon.json"
 hash = "53ff5d7ba3d7e195c561c7a87f82ddd14fa645acf79aa46c4abeb8535bb770ea"
 
 [[files]]
+file = "kubejs/data/hardcoded/recipe/enigmatic_journal.json"
+hash = "0a2350b4ca6ae834ef5fc24706e3682112f5f7a0c9e8c32ab8d2437895e07424"
+
+[[files]]
 file = "kubejs/data/hardcoded/tags/item/small_combustion_engines.json"
 hash = "72e3bbda63938f3c4bf1fe0a8654d4935bae0a8c19b5d57aec33ecef01ad1ef8"
 
@@ -916,6 +960,10 @@ hash = "9b45b1aa6ec02015ed2ee0c0c6c2b0e6094d6733a41516eae975d30e1ab140ef"
 [[files]]
 file = "kubejs/server_scripts/hardcoded_quests.js"
 hash = "78091c30b6e0c9ea00cea5eec7133d92c06aeb3c6234bb1f43d84bfee11fe0e3"
+
+[[files]]
+file = "kubejs/server_scripts/nml_dream.js"
+hash = "fade56aebbcaa58b6d90f5cbfd52a23c0db11d00cce86d612fcabea259260bd7"
 
 [[files]]
 file = "kubejs/startup_scripts/hardcoded_hex_quests.js"
@@ -1323,3 +1371,67 @@ metafile = true
 file = "mods/yigd.pw.toml"
 hash = "ef80891ed72e87e1fd2fda3bcee9e8a50e5c4cf836283ae8ef4c81e7fd213fd0"
 metafile = true
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/book.json"
+hash = "db8c4f3cad24cf93348c3dfbcfa2cbd668c028fe9527e2ad411486ec059f38aa"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/categories/infusion.json"
+hash = "9b7d9c0e8d7b595da3e00a6a0d2af21e96cc572dc21565cdeb65885b90f62d19"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/categories/machines.json"
+hash = "bf13c08b3c508d9fb454a484ae8a08796fb79c54b0aaa692d6af9659e83f0976"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/categories/the_dark.json"
+hash = "31777440449fb8462e0dd6b0354e4e631e06f61d47eb9649b64b1089e36b72b1"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/categories/the_world.json"
+hash = "1e2de750d4e61bf80514c4e5d6bb8bb52d6c1cd507cc0054566d868e8396245c"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/entries/infusion/infused_shelves.json"
+hash = "5a87a5f11004839e4f8cc9492f3fffe44153345d720cfb33d351d404e2a0ed25"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/entries/infusion/infusion.json"
+hash = "5aa17c127e7818548c0fe4e1e5d46f08925fc5274d44c7d03ea2d5290688f13f"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/entries/infusion/other_infusions.json"
+hash = "d90f9abb575ef1feff371b42907fe96f9484dbff4588eef4b932f6ba36c639ac"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/entries/machines/casings.json"
+hash = "28057f8de3ef50033fe666c4f694b0a9c0a4cdfb76c7585d051c849271f2c852"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/entries/machines/industrial_iron_sheet.json"
+hash = "550f33bc52d648fb1fc5e176016ee88b9e3747da24a51e44186cb403e01ed4ea"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/entries/machines/precision_mechanism.json"
+hash = "9d5483a820c876b6a8544c6a85e252ecd6bf9e8bea4e290ad483b1bc5fa089b0"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/entries/machines/pressing_and_mixing.json"
+hash = "0321bf37bbe8b825e0d09c77f45b5b91ae19a839ce98a60624b8ad2c41ebc5cd"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/entries/the_dark/carried_light.json"
+hash = "ff00d4067d5c29b978c00297c7fc351c6c6d4fd601e44d5ea88bc14e77b001fd"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/entries/the_dark/pitch_black.json"
+hash = "2a552e419748b250edcf16b84735778da9f791920cd2adf12542ad66ca4fa47e"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/entries/the_dark/who_it_hunts.json"
+hash = "2c22b2e5e53f42e6ed569e57037d17283d0c14445d1a46826904a2f4e5c1ed36"
+
+[[files]]
+file = "patchouli_books/enigmatic_journal/en_us/entries/the_world/friend_moon.json"
+hash = "b290171cd9e83c652646068487717645d8e52439e3a7beaef62111cba0c2f4f2"

@@ -1,0 +1,15 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "minecraft:bone" },
+    "title": "Enigmatic Journal: Who It Hunts",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "tamed": { "trigger": "minecraft:tame_animal" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Who It Hunts",
+  "icon": "minecraft:bone",
+  "category": "patchouli:the_dark",
+  "advancement": "hardcoded:journal/tamed",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "It doesn't only hunt you. Villagers are prey, and so is any animal you have tamed, unless it has grown far too big for it.$(br2)There are worlds it never enters."
+    }
+  ]
+}

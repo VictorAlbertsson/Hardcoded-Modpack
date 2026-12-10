@@ -1,0 +1,18 @@
+{
+  "name": "Precision Mechanism",
+  "icon": "create:precision_mechanism",
+  "category": "patchouli:machines",
+  "advancement": "hardcoded:journal/precision_mechanism",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:precision_mechanism",
+      "text": "Start from a $(item)golden sheet$() on a belt. Three $(item)deployers$() along it add, in order, a cogwheel, a large cogwheel and an iron nugget. That is one round; it takes five."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Loop the belt back to the first deployer, or line up fifteen.$(br2)About four in five come out as a precision mechanism. The rest is scrap: a golden sheet, andesite alloy, a cogwheel, a gold nugget, a shaft, crushed gold, an iron ingot or a clock."
+    }
+  ]
+}

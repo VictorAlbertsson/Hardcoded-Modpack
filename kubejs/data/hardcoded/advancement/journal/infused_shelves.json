@@ -1,0 +1,15 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "apothic_enchanting:hellshelf" },
+    "title": "Enigmatic Journal: Infused Shelves",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "has_shelf": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["apothic_enchanting:hellshelf", "apothic_enchanting:seashelf"] }] } }
+  }
+}

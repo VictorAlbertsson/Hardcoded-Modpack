@@ -1,0 +1,23 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "minecraft:sculk" },
+    "title": "Enigmatic Journal: The Dark",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "bitten": {
+      "trigger": "minecraft:location",
+      "conditions": { "player": { "type_specific": { "type": "minecraft:player", "advancements": { "grendel:grendel/survived_bite": true } } } }
+    },
+    "eaten": {
+      "trigger": "minecraft:location",
+      "conditions": { "player": { "type_specific": { "type": "minecraft:player", "advancements": { "grendel:grendel/eaten": true } } } }
+    }
+  },
+  "requirements": [["bitten", "eaten"]]
+}

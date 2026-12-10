@@ -1,0 +1,25 @@
+{
+  "name": "Other Infusions",
+  "icon": "apothic_enchanting:infused_breath",
+  "category": "patchouli:infusion",
+  "advancement": "hardcoded:journal/infusion",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(item)Dragon's Breath$(): three Infused Dragon's Breath. Eterna 80+, Quanta 15 to 30, Arcana 60+.$(li)$(item)Echo Shard$(): four echo shards. Eterna 70+, Quanta 50+, Arcana 50+."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(item)Inert Trident$(): a trident. Eterna 40+, Quanta 20 to 50, Arcana 35+.$(li)$(item)Carrot$(): a golden carrot. Eterna exactly 20, Quanta 10 to 30.$(li)$(item)Honey Bottle$(): bottles o' enchanting. Quanta 25+, Arcana 25+; one bottle at Eterna 20, eight at 60, thirty-two at 100."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(item)Tome of Scrapping$(): four Tomes of Superior Scrapping. Eterna 45+, Quanta 25 to 50, Arcana 35+.$(li)$(item)Tome of Superior Scrapping$(): four Tomes of Extraction. Eterna 60+, Quanta 25 to 75, Arcana 45+."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(item)Flimsy Ender Lead$(): an Ender Lead. Eterna 45+, Quanta 25+, Arcana 40+.$(li)$(item)Ender Lead$() holding a witch: an Occult Ender Lead. Eterna 75+, Quanta 85+, Arcana 60 to 85.$(li)A $(item)music disc$() a creeper dropped: Eterna 40+ for one disc, Eterna 10+ with Quanta 40+ or Arcana 40+ for the others."
+    }
+  ]
+}

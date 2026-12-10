@@ -1,0 +1,25 @@
+{
+  "name": "Pressing and Mixing",
+  "icon": "create:mechanical_press",
+  "category": "patchouli:machines",
+  "advancement": "hardcoded:journal/pressing",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:iron_sheet,create:golden_sheet,create:copper_sheet,create:brass_sheet",
+      "title": "Sheets",
+      "text": "Sheets come from a $(item)mechanical press$(). Set an iron, gold, copper or brass ingot on a depot or belt under it, and the press flattens it into a sheet."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:brass_ingot",
+      "text": "Brass has no crafting recipe. A $(item)mechanical mixer$() over a basin mixes a copper ingot and a zinc ingot into two brass ingots, but only with a burning $(item)blaze burner$() under the basin."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:polished_rose_quartz",
+      "text": "$(item)Sandpaper$() polishes rose quartz. Its tooltip says how to use it."
+    }
+  ]
+}

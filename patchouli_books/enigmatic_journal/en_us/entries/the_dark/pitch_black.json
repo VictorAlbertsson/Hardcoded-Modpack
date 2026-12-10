@@ -1,0 +1,13 @@
+{
+  "name": "Pitch Black",
+  "icon": "minecraft:sculk",
+  "category": "patchouli:the_dark",
+  "advancement": "hardcoded:journal/the_dark",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "It needs darkness at your feet and at your eyes. Light at either one keeps it off.$(br2)Some nights the sky gives no light at all, and open ground is as dark as a cave. You will be told when one begins."
+    }
+  ]
+}

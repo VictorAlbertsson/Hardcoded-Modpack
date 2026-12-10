@@ -1,0 +1,17 @@
+{
+  "name": "Carried Light",
+  "icon": "minecraft:lantern",
+  "category": "patchouli:the_dark",
+  "advancement": "hardcoded:journal/the_dark",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A light doesn't have to be in your hand. What you wear counts, and so does what hangs from your belt.$(br2)Light passes through walls, but it doesn't reach far."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Light that isn't yours counts too: a friend's torch, one lying on the ground, one in a frame on the wall, anything that burns or glows.$(br2)Water puts out flames."
+    }
+  ]
+}

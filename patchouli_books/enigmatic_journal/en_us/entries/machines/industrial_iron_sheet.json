@@ -1,0 +1,14 @@
+{
+  "name": "Industrial Iron Sheet",
+  "icon": "loconautics:industrial_iron_sheet",
+  "category": "patchouli:machines",
+  "advancement": "hardcoded:journal/industrial_iron_sheet",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "loconautics:industrial_iron_sheet",
+      "text": "Start from an $(item)iron sheet$() on a belt. A $(item)spout$() pours 100 mB of lava on it, then two presses in a row flatten it. One pass makes one sheet."
+    }
+  ]
+}

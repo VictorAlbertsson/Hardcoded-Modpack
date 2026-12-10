@@ -1,0 +1,29 @@
+{
+  "name": "Infused Shelves",
+  "icon": "apothic_enchanting:infused_hellshelf",
+  "category": "patchouli:infusion",
+  "advancement": "hardcoded:journal/infused_shelves",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "apothic_enchanting:infused_hellshelf",
+      "text": "Infuse a $(item)Hellshelf$().$(br)Eterna 45 or more, Quanta 30 or more.$(br2)Fifteen hellshelves around the table are enough."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apothic_enchanting:infused_seashelf",
+      "text": "Infuse a $(item)Seashelf$().$(br)Eterna 45 or more, Quanta 15 or more, Arcana 10 or more.$(br2)Fourteen seashelves and one hellshelf are enough."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apothic_enchanting:deepshelf",
+      "text": "Infuse a $(item)Dormant Deepshelf$().$(br)Eterna 60 or more, Quanta 40 or more, Arcana 40 or more.$(br2)Nine infused seashelves and six infused hellshelves are enough."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apothic_enchanting:ender_library",
+      "text": "Infuse an $(item)Enchantment Library$().$(br)Eterna 100, Quanta 45 to 50, Arcana 100."
+    }
+  ]
+}

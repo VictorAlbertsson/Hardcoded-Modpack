@@ -1,0 +1,17 @@
+{
+  "name": "Infusion",
+  "icon": "minecraft:enchanting_table",
+  "category": "patchouli:infusion",
+  "advancement": "hardcoded:journal/infusion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Some things can't be enchanted, but they can be infused.$(br2)Put one on the enchanting table. If the table's $(thing)Eterna$(), $(thing)Quanta$() and $(thing)Arcana$() all fall inside that item's window, the table offers $(item)Infusion$() in place of enchantments."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The shelves around the table set the three values, and the bars on the table's screen show them. A table with no shelves already has Quanta 15.$(br2)Some windows have a ceiling as well as a floor: too much is as bad as too little."
+    }
+  ]
+}

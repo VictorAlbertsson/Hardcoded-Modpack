@@ -1,0 +1,13 @@
+{
+  "name": "Friend Moon",
+  "icon": "nomansland:moon_carving",
+  "category": "patchouli:the_world",
+  "advancement": "nomansland:main/dream_friend_moon",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Something far above has noticed you. The dream showed you where it waits, but it won't show you for long.$(br2)Go there at night.$(br2)It has been alone for a very long time."
+    }
+  ]
+}
