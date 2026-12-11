@@ -1,12 +1,12 @@
 name = "Hardcoded"
 author = "ShadowLeague"
-version = "1.1.0"
+version = "1.2.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "eb2e2564d7d6309f6e4950a9079d6848ee071705246d68cca5ba6f2b3cef0601"
+hash = "282c6ea73782be0cfc0c390a017465ebe2fac441f775ca1af6afaea307c09564"
 
 [versions]
 minecraft = "1.21.1"

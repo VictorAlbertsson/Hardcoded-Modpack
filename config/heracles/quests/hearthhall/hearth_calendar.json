@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "sereneseasons:calendar",
+        "count": 1
+      }
+    },
+    "title": "\"The Turning Year\"",
+    "subtitle": "\"Serene Seasons\"",
+    "description": [
+      "Every crop has its seasons, and out of them it won't grow. A calendar tells you where the year stands.",
+      "Under a glass roof, or deep underground with no sky above (below Y 48), crops grow in any season."
+    ],
+    "groups": {
+      "Hearth & Hall": {
+        "position": [0, 80]
+      }
+    }
+  },
+  "dependencies": [
+    "night_hardcoded"
+  ],
+  "tasks": {
+    "task": {
+      "type": "heracles:item",
+      "item": "sereneseasons:calendar",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {}
+}

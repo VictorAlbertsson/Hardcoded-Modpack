@@ -61,6 +61,10 @@ file = "config/heracles/quests/hearthhall/hearth_board.json"
 hash = "64d75353ef494787d2556c756e070bbc14035cafe7a4ce5f30aee0b0538dd901"
 
 [[files]]
+file = "config/heracles/quests/hearthhall/hearth_calendar.json"
+hash = "7d31054258c9238be6c3e2e93bdabe74a3f38bbff4ca77e753d2ba302eb8381a"
+
+[[files]]
 file = "config/heracles/quests/hearthhall/hearth_feast.json"
 hash = "3b70ebdaefbb11e6ff96c9b04bb823e4360d8acf938f00a2e560c71db778d447"
 
@@ -123,10 +127,6 @@ hash = "e5200b0b685783f37bcdf93ac33f79e0eed842840e44bf7f7d1a9040649bdd1c"
 [[files]]
 file = "config/heracles/quests/herebedragons/drag_rider.json"
 hash = "9be04f7c148abe8dfcf849078bb941236b3e6be86beb42d81c92aa5761967d43"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_sapphire.json"
-hash = "10d5fb43310dc2966fc6f785f97e0ea509ac09ad9269b89ff6ac69090ce3d001"
 
 [[files]]
 file = "config/heracles/quests/herebedragons/drag_scales.json"
@@ -737,8 +737,20 @@ file = "config/iceandfire/iaf-client.json"
 hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
 
 [[files]]
+file = "config/iceandfire/iaf-common.json"
+hash = "5f4fc47c8dbc379800954a440d530c1b3f4ce0bd5b45d1a16a1db9e2995d0412"
+
+[[files]]
 file = "config/loconautics-server.toml"
 hash = "b01a1c783987cda7e99cb6d4126f3981743c12f30b88b96dd12d70eb16c2ab86"
+
+[[files]]
+file = "config/sereneseasons/fertility.toml"
+hash = "d26d986af2a7d896c39f12752c13fdaa950321ec828ef7f4fbfa919d91e66aae"
+
+[[files]]
+file = "config/sereneseasons/seasons.toml"
+hash = "4328007cc47aa29ed548196c83eafd871e9e07f89e6df67f4d620dddb67aa5ca"
 
 [[files]]
 file = "config/tectonic.json"
@@ -954,6 +966,74 @@ file = "kubejs/data/hexcasting/advancement/grant_patchi_book.json"
 hash = "a7a615e00f0146265ca53a880a59931bb4c03b78b4a2f3998d937ee21e185ab6"
 
 [[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/entity_gen/hippogryph.json"
+hash = "e11c673355690b719e4e1f4364799a4d5087a113438c6a9a6f328a2c27186046"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/entity_gen/hippogryph_brown.json"
+hash = "8269eb5e154f83626f762ef29ab7d28965238262c18070b839a9b1ab606b44e4"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/entity_gen/hippogryph_chestnut.json"
+hash = "a52f95d1b8ee08f9a526765781b7cd9da834194df3e201d0ab1f5c3093aea475"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/entity_gen/hippogryph_dark_brown.json"
+hash = "377977a81a9532c343b8a4c2a9b345715f3d77e94db41f7581610673c2895ddd"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/entity_gen/stymphalian_bird.json"
+hash = "dcf62d20ea83da7ba524cb6ce3257ccb78df6f9f282c64d8f51fcdf092541ab8"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/entity_gen/troll_snowy.json"
+hash = "f5ffe04dbb4574c76418bcb8e255197cb1fcd3d81849653859a62521ae0271e0"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/entity_gen/wandering_cyclops.json"
+hash = "92983831224aec58e8dad07374cc8ac85052ebf2574f38d5f9b6450ac44b462b"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/ore_gen/sapphire.json"
+hash = "d0d12214bc330eb41b61d462e145ac7a221e5ea75ec1ac838eef267dbb70b817"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/cyclops_cave.json"
+hash = "60e0f370dcfefc96da7e66186d2bc50ec8d99879ccdbd34c20b2a8b637964ccc"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/fire.json"
+hash = "e76f87e943e57317f8b68f171af177e0bc03dcb22e22721b07ed1e18a8143992"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/gorgon_temple.json"
+hash = "60e0f370dcfefc96da7e66186d2bc50ec8d99879ccdbd34c20b2a8b637964ccc"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/graveyard.json"
+hash = "00c092be0dfaec4a83f04c207b5e3e14cf25d0e2380889b5d45d084bf4ccfaa7"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/hydra_cave.json"
+hash = "dcf62d20ea83da7ba524cb6ce3257ccb78df6f9f282c64d8f51fcdf092541ab8"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/ice.json"
+hash = "d0d12214bc330eb41b61d462e145ac7a221e5ea75ec1ac838eef267dbb70b817"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/lightning.json"
+hash = "2df1f71a7544241746ced916010e027268c6bf316e4e1a30038176d80cc1345a"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/mausoleum.json"
+hash = "d0d12214bc330eb41b61d462e145ac7a221e5ea75ec1ac838eef267dbb70b817"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/pixie_village.json"
+hash = "2a1f3d439d2d5240daf848df969649aad566ad52a701abab221d2aecd90f1c41"
+
+[[files]]
 file = "kubejs/data/yigd/tags/item/natural_soulbound.json"
 hash = "9b45b1aa6ec02015ed2ee0c0c6c2b0e6094d6733a41516eae975d30e1ab140ef"
 
@@ -964,6 +1044,10 @@ hash = "78091c30b6e0c9ea00cea5eec7133d92c06aeb3c6234bb1f43d84bfee11fe0e3"
 [[files]]
 file = "kubejs/server_scripts/nml_dream.js"
 hash = "fade56aebbcaa58b6d90f5cbfd52a23c0db11d00cce86d612fcabea259260bd7"
+
+[[files]]
+file = "kubejs/server_scripts/rain_douses_flames.js"
+hash = "f7e4247f72db7f15a82c05cfc293ade8c129a2da34549c6a4b25f4e6f41e71ea"
 
 [[files]]
 file = "kubejs/startup_scripts/hardcoded_hex_quests.js"
@@ -1133,6 +1217,11 @@ hash = "496f96a4d4ed8abaf356094ca3622022c1666453c32248262d7ef79973b10329"
 metafile = true
 
 [[files]]
+file = "mods/glitchcore.pw.toml"
+hash = "e53646f88aeb6bd54c38db50da972abdac91e83c145a8f974107b0ca103b15bc"
+metafile = true
+
+[[files]]
 file = "mods/grendel-2.0.1.jar"
 hash = "c92805f56e964ed6796891c2947752f8c9f1807654a1a7f22f207633c3e94a30"
 
@@ -1295,6 +1384,11 @@ metafile = true
 [[files]]
 file = "mods/sable.pw.toml"
 hash = "fc0210472f4f21f9d54c97bf126eb20f85639f63f6f5d16da68fe6857ecabcf0"
+metafile = true
+
+[[files]]
+file = "mods/serene-seasons.pw.toml"
+hash = "bcaac076ac981463ee57b7469430e5fb7ff99f8e2387681e7ac737ca5d22596b"
 metafile = true
 
 [[files]]
