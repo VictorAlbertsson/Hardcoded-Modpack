@@ -159,7 +159,7 @@
     "dragonsteelArmorKnockbackResistance": 0.1
   },
   "worldgen": {
-    "dangerousDistanceLimit": 400.0,
+    "dangerousDistanceLimit": 256.0,
     "generateFireDragonCaveChance": 0.5,
     "generateFireDragonRoostChance": 0.5,
     "generateIceDragonCaveChance": 0.5,

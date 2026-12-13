@@ -738,11 +738,15 @@ hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
 
 [[files]]
 file = "config/iceandfire/iaf-common.json"
-hash = "5f4fc47c8dbc379800954a440d530c1b3f4ce0bd5b45d1a16a1db9e2995d0412"
+hash = "687733d692b8d933bcfbed33feb634255f19de1a45c6f022b1f60ac5415f4179"
 
 [[files]]
 file = "config/loconautics-server.toml"
 hash = "b01a1c783987cda7e99cb6d4126f3981743c12f30b88b96dd12d70eb16c2ab86"
+
+[[files]]
+file = "config/nomansland-common.toml"
+hash = "c2bc2663265f34ddcd2046916a8391e425747746330dd23d9050d0312dabe263"
 
 [[files]]
 file = "config/sereneseasons/fertility.toml"
@@ -770,6 +774,42 @@ hash = "3e156dbb364cc78c21f18916e32c6c0b922f16799d686a7f83ebe976505bae91"
 preserve = true
 
 [[files]]
+file = "kubejs/assets/hardcoded/lang/en_us.json"
+hash = "d1e39f9fdd9639d03d4fcd4a7d6140594ba07ce928dbf80dde9aa9bd08e1fc8b"
+
+[[files]]
+file = "kubejs/assets/hardcoded/models/item/staff/maple.json"
+hash = "81959febc0b2bf977f00e50fefe42b0b28afa872998cd4371cccbb06989f17b5"
+
+[[files]]
+file = "kubejs/assets/hardcoded/models/item/staff/pine.json"
+hash = "2f37fe63565ad2c4f3be39228f9af618b51c35e1ae79077b85bcf60786bfb748"
+
+[[files]]
+file = "kubejs/assets/hardcoded/models/item/staff/walnut.json"
+hash = "dbe4daea34ff94d60ec7206e7dce4fe97bb9c16d1f4b9e6d55fa608879b7a830"
+
+[[files]]
+file = "kubejs/assets/hardcoded/models/item/staff/willow.json"
+hash = "18a867bca65c2300bf53de4da60d6e728d8e19d9a025fc3e5243e000ec3f6bba"
+
+[[files]]
+file = "kubejs/assets/hardcoded/textures/item/staff/maple.png"
+hash = "bd385c41cc9725274571038df592c23bb599035b6b77d38889fafe3c3086c02d"
+
+[[files]]
+file = "kubejs/assets/hardcoded/textures/item/staff/pine.png"
+hash = "372f0e0e0d1aa4218d9e9f91a2258289818ff9ab60d8b2f91ed8cd6484137093"
+
+[[files]]
+file = "kubejs/assets/hardcoded/textures/item/staff/walnut.png"
+hash = "25a05268b9de3ff8c474bccea94097ca62c7233cf37ff46b76f9de2df65930cf"
+
+[[files]]
+file = "kubejs/assets/hardcoded/textures/item/staff/willow.png"
+hash = "c1c0536d1a425fcb2a34a16d80d2d5d596aba416f820b782126db3ba193c616d"
+
+[[files]]
 file = "kubejs/assets/heracles/lang/en_us.json"
 hash = "247b110043f9547fa3f081aa1c50d0a81150831062fb100e9399e700fca0b0e1"
 
@@ -784,6 +824,10 @@ hash = "fc41f97690d7b98edd634a9e9bb4480d944bcaebcaf68a533cbacd33a126de7d"
 [[files]]
 file = "kubejs/data/apothic_enchanting/recipe/infusion/budding_amethyst.json"
 hash = "a738bbd6cddb3a33ddeea502a803f3bb512c17d06e7a90ccd284aa9a80788091"
+
+[[files]]
+file = "kubejs/data/create/worldgen/configured_feature/zinc_ore.json"
+hash = "2fd0cb6fbab81dd742f3e761db6058a2251415905f73f17285f49f3e29e1b538"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/caving/glowstick_thrown.json"
@@ -918,6 +962,22 @@ file = "kubejs/data/hardcoded/advancement/recipes/misc/enigmatic_journal.json"
 hash = "771deaa53c332dddf40beefb792dbdc8f7352b95708867a0cbd24a15858068ce"
 
 [[files]]
+file = "kubejs/data/hardcoded/advancement/recipes/tools/staff/maple.json"
+hash = "5f52ecba56ce7e3810870391d1d7391940266e6657d0ec8c91ce5e06047315b7"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/recipes/tools/staff/pine.json"
+hash = "a35a477d3d002741160a53bf48c7397db822121aec47bcdb25e9045436384f7f"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/recipes/tools/staff/walnut.json"
+hash = "7a93940826d310ea512b64741160b602c1ea5783f1d0629fca9048b3824075ab"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/recipes/tools/staff/willow.json"
+hash = "e7b2343fed7433fc06fb81c1745dda900d0bb6b70346a303e26078d71f382363"
+
+[[files]]
 file = "kubejs/data/hardcoded/advancement/root.json"
 hash = "a7a615e00f0146265ca53a880a59931bb4c03b78b4a2f3998d937ee21e185ab6"
 
@@ -950,6 +1010,30 @@ file = "kubejs/data/hardcoded/recipe/enigmatic_journal.json"
 hash = "0a2350b4ca6ae834ef5fc24706e3682112f5f7a0c9e8c32ab8d2437895e07424"
 
 [[files]]
+file = "kubejs/data/hardcoded/recipe/silver_ingot_from_blasting_spelunkery_silver_ores.json"
+hash = "ef9ea0d67250093789fe8d843479dc0be93a38e7e5ae8363a187b75c3ee25d4c"
+
+[[files]]
+file = "kubejs/data/hardcoded/recipe/silver_ingot_from_smelting_spelunkery_silver_ores.json"
+hash = "5c5e7dfa38dd0c98cd828a4229cfaf6b04f13c6028001ecf080edc746cec7683"
+
+[[files]]
+file = "kubejs/data/hardcoded/recipe/staff/maple.json"
+hash = "24b8c0f773cf08497726e79f21b754f60a711ef3f765f24311de1606a1e0b2e4"
+
+[[files]]
+file = "kubejs/data/hardcoded/recipe/staff/pine.json"
+hash = "4a9148cf84d4f2cffda5eead9794dbada3cef80b08557b67ebc3ac71b65d06ab"
+
+[[files]]
+file = "kubejs/data/hardcoded/recipe/staff/walnut.json"
+hash = "8ec429f5250836ced5d8f80c0184e7f0d07513fa5de0b091514ec05058ebffe1"
+
+[[files]]
+file = "kubejs/data/hardcoded/recipe/staff/willow.json"
+hash = "f46dc1aece5541391967d6fa54646080efe3cff6f11b9cd7337dbbd31cd43889"
+
+[[files]]
 file = "kubejs/data/hardcoded/tags/item/small_combustion_engines.json"
 hash = "72e3bbda63938f3c4bf1fe0a8654d4935bae0a8c19b5d57aec33ecef01ad1ef8"
 
@@ -964,6 +1048,10 @@ hash = "03d88793ef73820946e69be7f7651d599565ab086a4b5bd58d37d461762a81a0"
 [[files]]
 file = "kubejs/data/hexcasting/advancement/grant_patchi_book.json"
 hash = "a7a615e00f0146265ca53a880a59931bb4c03b78b4a2f3998d937ee21e185ab6"
+
+[[files]]
+file = "kubejs/data/hexcasting/tags/item/staves.json"
+hash = "736bbdd2ccc0c45ead01af5978b7822e6ac0e90d35647d2e0fc0ff9d7c5d29bf"
 
 [[files]]
 file = "kubejs/data/iceandfire/tags/worldgen/biome/entity_gen/hippogryph.json"
@@ -1034,6 +1122,82 @@ file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/pixie_village.j
 hash = "2a1f3d439d2d5240daf848df969649aad566ad52a701abab221d2aecd90f1c41"
 
 [[files]]
+file = "kubejs/data/iceandfire/worldgen/configured_feature/silver_ore.json"
+hash = "6b9844e31520f317385f55c46f61d0894a54b771a17a515c997e7bf14586cc4d"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/mineshaft.json"
+hash = "ca3e10054f6a8fbbc977a15ef677b2a302c5144ba792d161b443e9759b888d4b"
+
+[[files]]
+file = "kubejs/data/nomansland/nomansland/worldgen/ore_vein/coal_vein.json"
+hash = "638e65b6ddd3a7afe8badb30a3ec6f6cd8f4362755ad34ba91315f6b441d6e9c"
+
+[[files]]
+file = "kubejs/data/nomansland/nomansland/worldgen/ore_vein/gold_vein_badlands.json"
+hash = "1d007c95a891d31ff86328ee3efecb777b5b5935d153d15d11be6ee0ac251ec2"
+
+[[files]]
+file = "kubejs/data/nomansland/nomansland/worldgen/ore_vein/siltstone_strata_vein.json"
+hash = "ebd7439d0ac13f18c71575bf94b538a73d01c834b7a7e493e894b2d2bd6e2791"
+
+[[files]]
+file = "kubejs/data/nomansland/nomansland/worldgen/ore_vein/siltstone_strata_vein_alchemist_ruins.json"
+hash = "8140d05115ed18a1d8d1c61f1bf4033b587ea03ef25bda716f67116b44fed497"
+
+[[files]]
+file = "kubejs/data/nomansland/nomansland/worldgen/ore_vein/siltstone_strata_vein_sparse.json"
+hash = "349e4e95b5786116961d3f070acd9049740a157bd197d9fc2f7a9ff1d2431f31"
+
+[[files]]
+file = "kubejs/data/spelunkery/loot_table/blocks/andesite_silver_ore.json"
+hash = "c23069675bae0abb74a160ae9214d2e1ae61d84d3e80dc277cea8f9f1c8a4e7e"
+
+[[files]]
+file = "kubejs/data/spelunkery/loot_table/blocks/andesite_zinc_ore.json"
+hash = "b36adca8221862ace0caf2981393442cec49076855b4ff119788911f0069c7ae"
+
+[[files]]
+file = "kubejs/data/spelunkery/loot_table/blocks/diorite_silver_ore.json"
+hash = "123371ab913cd1a919003c4b7db9ba014e85e25e1bb5b21bdada53aa1b886849"
+
+[[files]]
+file = "kubejs/data/spelunkery/loot_table/blocks/diorite_zinc_ore.json"
+hash = "c411dab93069c450dcd99cded790cbcf4bbbd272f82115501cb30a6d041cbd16"
+
+[[files]]
+file = "kubejs/data/spelunkery/loot_table/blocks/granite_silver_ore.json"
+hash = "ffd328d729e44d7ae291b7c857765fdac09d9486cbc722870133b68aa1272837"
+
+[[files]]
+file = "kubejs/data/spelunkery/loot_table/blocks/granite_zinc_ore.json"
+hash = "3b68e278c65358cba205fc1033bbbfa7d73bed069173ff10c6122505a5088052"
+
+[[files]]
+file = "kubejs/data/spelunkery/loot_table/blocks/tuff_silver_ore.json"
+hash = "d961d3328e774cc64b3e5666c477ed1f4caa1962c73a811ba71e7bdcbab10c85"
+
+[[files]]
+file = "kubejs/data/spelunkery/loot_table/blocks/tuff_zinc_ore.json"
+hash = "c9a226e331ab898947497df29fc9757b99a7f8b8a0d8d4f588c7444b365eeac8"
+
+[[files]]
+file = "kubejs/data/spelunkery/tags/worldgen/biome/has_dirt_noise.json"
+hash = "6c48c66ce4a892ea9789d0821cddd910b03025d25511a6f974a1fb07e4ae9890"
+
+[[files]]
+file = "kubejs/data/spelunkery/tags/worldgen/biome/has_salt_noise.json"
+hash = "6cf9f6d293e5737ded146e0f2db0b8c7ccefe354e1591aa59d46742d2635861f"
+
+[[files]]
+file = "kubejs/data/spelunkery/tags/worldgen/biome/has_stone_noise.json"
+hash = "497f4fa56254452f31bd1c5670022128bbdae0701ad357cd98e526ccb86fa1ed"
+
+[[files]]
+file = "kubejs/data/spelunkery/tags/worldgen/biome/has_swamp_noise.json"
+hash = "dcf62d20ea83da7ba524cb6ce3257ccb78df6f9f282c64d8f51fcdf092541ab8"
+
+[[files]]
 file = "kubejs/data/yigd/tags/item/natural_soulbound.json"
 hash = "9b45b1aa6ec02015ed2ee0c0c6c2b0e6094d6733a41516eae975d30e1ab140ef"
 
@@ -1046,8 +1210,8 @@ file = "kubejs/server_scripts/nml_dream.js"
 hash = "fade56aebbcaa58b6d90f5cbfd52a23c0db11d00cce86d612fcabea259260bd7"
 
 [[files]]
-file = "kubejs/server_scripts/rain_douses_flames.js"
-hash = "f7e4247f72db7f15a82c05cfc293ade8c129a2da34549c6a4b25f4e6f41e71ea"
+file = "kubejs/server_scripts/spelunkery_ore_crushing.js"
+hash = "1759dcfd21962908c5d957146b56ea74852c3b2493d6bbb8e1a415898dfe254c"
 
 [[files]]
 file = "kubejs/startup_scripts/hardcoded_hex_quests.js"
@@ -1058,8 +1222,16 @@ file = "kubejs/startup_scripts/hardcoded_quest_book.js"
 hash = "f655204784416c2e23601b16490c729a7e5199cab976f7b0faa6844888f463ef"
 
 [[files]]
+file = "kubejs/startup_scripts/hex_staffs_nml_woods.js"
+hash = "3cc1a0652433aedcd26e9820595554647d61ef2d99fa79d3b610f7c087180c2b"
+
+[[files]]
 file = "kubejs/startup_scripts/hexal_everbook_fix.js"
 hash = "cea7c4a4875d859951767740c57fdc4cff1b0351a621dc3d1b62db56a7c42f64"
+
+[[files]]
+file = "kubejs/startup_scripts/spelunkery_silver_ores.js"
+hash = "a4745c3692e0be704d33e9345bdafdecba05a27f4aeb3727aae63acb40f66d53"
 
 [[files]]
 file = "mods/akashic-tome.pw.toml"
@@ -1167,6 +1339,11 @@ hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
 metafile = true
 
 [[files]]
+file = "mods/distraction-free-recipes.pw.toml"
+hash = "925c4770b4707327808b70b4dad5de1e3aff6a5ef7bdc8dec91d6c1456ef79bc"
+metafile = true
+
+[[files]]
 file = "mods/double-doors.pw.toml"
 hash = "d3c6f05de0c03ad9782c7eeaca201d687a4ea8abeb2d3bff852786e7b00cad13"
 metafile = true
@@ -1259,6 +1436,11 @@ hash = "750f4b552490779af147a9c70a558ab2aa1cbfd8331d5ad69efefa099854dfae"
 metafile = true
 
 [[files]]
+file = "mods/jei.pw.toml"
+hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
+metafile = true
+
+[[files]]
 file = "mods/jupiter.pw.toml"
 hash = "3f44721c554a06b9e922c6102bed6402fed57d6d340de0299ee4237544724c48"
 metafile = true
@@ -1311,6 +1493,11 @@ metafile = true
 [[files]]
 file = "mods/lootr.pw.toml"
 hash = "0d3683a8c533e1fb67bf0b1668089a322fc5f594f9610d441657378ab4f64383"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "31d0eea187dfa6496aaacdba12c638c01faa66f5c3fa7deabb59f024e38e6787"
 metafile = true
 
 [[files]]

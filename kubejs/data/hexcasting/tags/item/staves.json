@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hardcoded:staff/maple",
+    "hardcoded:staff/pine",
+    "hardcoded:staff/walnut",
+    "hardcoded:staff/willow"
+  ]
+}

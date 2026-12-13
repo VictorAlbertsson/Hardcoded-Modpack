@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "group": "silver_ingot",
+  "ingredient": { "tag": "spelunkery:silver_ores" },
+  "result": { "id": "iceandfire:silver_ingot" },
+  "experience": 0.35,
+  "cookingtime": 100
+}
