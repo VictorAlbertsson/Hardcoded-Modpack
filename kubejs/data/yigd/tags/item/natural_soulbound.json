@@ -3,6 +3,7 @@
     "akashictome:tome",
     "patchouli:guide_book",
     "tide:fishing_journal",
-    "iceandfire:bestiary"
+    "iceandfire:bestiary",
+    "#spelunkery:keep_on_death"
   ]
 }

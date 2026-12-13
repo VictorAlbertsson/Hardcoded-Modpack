@@ -1,0 +1,80 @@
+#!/bin/bash
+# Builds or refreshes the test server in tests/work (Windows, Git Bash). Safe to re-run: only what's missing or
+# out of date is fetched. run.sh calls it before every run.
+#   - a Java 21 runtime (Eclipse Temurin JRE);
+#   - the NeoForge server for the version in pack.toml;
+#   - the pack's mods minus client-only ones: Modrinth downloads checked against the hashes in mods/*.pw.toml,
+#     plus the jars bundled in mods/. Jars the pack no longer has are deleted;
+#   - the unpatched Hexal and Akashic Tome jars for run.sh's control run, from ../hardcoded-originals or where
+#     they were released.
+# Set HC_TEST_WORK to keep the work folder elsewhere.
+set -euo pipefail
+HERE=$(cd "$(dirname "$0")" && pwd)
+PACK=$(cd "$HERE/.." && pwd)
+WORK=${HC_TEST_WORK:-$HERE/work}
+SV=$WORK/server
+UA='hardcoded-pack-tests/1.0'
+mkdir -p "$WORK/dl" "$SV/mods"
+
+val() { sed -n "s/^$1 = \"\\(.*\\)\"\\r\\?\$/\\1/p" "$2" | head -1; }
+
+# Java 21
+if ! ls "$WORK"/jre/*/bin/java.exe > /dev/null 2>&1; then
+  echo "setup: downloading a Java 21 runtime"
+  curl -fsSL -A "$UA" -o "$WORK/dl/jre21.zip" 'https://api.adoptium.net/v3/binary/latest/21/ga/windows/x64/jre/hotspot/normal/eclipse'
+  rm -rf "$WORK/jre"; mkdir -p "$WORK/jre"
+  unzip -q "$WORK/dl/jre21.zip" -d "$WORK/jre"
+fi
+JAVA=$(ls -d "$WORK"/jre/*/bin/java.exe | head -1)
+
+# NeoForge server
+NF=$(val neoforge "$PACK/pack.toml")
+if [ ! -f "$SV/libraries/net/neoforged/neoforge/$NF/win_args.txt" ]; then
+  echo "setup: installing the NeoForge $NF server"
+  curl -fsSL -A "$UA" -o "$WORK/dl/neoforge-$NF-installer.jar" \
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/$NF/neoforge-$NF-installer.jar"
+  (cd "$SV" && "$JAVA" -jar "$WORK/dl/neoforge-$NF-installer.jar" --install-server . > "$WORK/install.log" 2>&1) ||
+    { echo "setup: NeoForge install failed, see $WORK/install.log"; exit 1; }
+fi
+
+# Mods
+declare -A WANT=()
+fetched=0
+for f in "$PACK"/mods/*.pw.toml; do
+  [ "$(val side "$f")" = client ] && continue
+  fn=$(val filename "$f"); url=$(val url "$f"); hf=$(val hash-format "$f"); h=$(val hash "$f")
+  WANT[$fn]=1
+  [ -f "$SV/mods/$fn" ] && continue
+  curl -fsSL -A "$UA" -o "$SV/mods/$fn.part" "$url"
+  got=$("${hf}sum" "$SV/mods/$fn.part" | cut -d' ' -f1)
+  if [ "$got" != "$h" ]; then rm -f "$SV/mods/$fn.part"; echo "setup: $fn: $hf mismatch"; exit 1; fi
+  mv "$SV/mods/$fn.part" "$SV/mods/$fn"; fetched=$((fetched + 1))
+done
+for j in "$PACK"/mods/*.jar; do
+  fn=$(basename "$j"); WANT[$fn]=1
+  cmp -s "$j" "$SV/mods/$fn" || { cp "$j" "$SV/mods/$fn"; fetched=$((fetched + 1)); }
+done
+removed=0
+for j in "$SV"/mods/*.jar; do
+  [ -n "${WANT[$(basename "$j")]:-}" ] || { rm -f "$j"; removed=$((removed + 1)); }
+done
+if [ $fetched -gt 0 ] || [ $removed -gt 0 ]; then echo "setup: mods: $fetched added or updated, $removed removed"; fi
+
+# The unpatched Hexal jar (control run)
+HEXAL=hexal-neoforge-1.21.1-0.3.0-4+1.21.1-neoforge.jar
+if [ ! -f "$WORK/dl/$HEXAL" ]; then
+  if [ -f "$PACK/../hardcoded-originals/$HEXAL" ]; then cp "$PACK/../hardcoded-originals/$HEXAL" "$WORK/dl/"
+  else curl -fsSL -A "$UA" -o "$WORK/dl/$HEXAL" "https://github.com/y9dev/Hexal/releases/download/v1.21.1-port.1/$HEXAL"; fi
+fi
+
+# The unpatched Akashic Tome jar (control run), checked against Modrinth's hash
+TOME=AkashicTome-1.8-30.jar
+TOME_SHA512=c0061c263e1d701e71a75355c3db11c9a975dd1e47da0fe6592973bf12d4f5b44aa476f5daaeec42a3146a8d94fe96f1d57f1a4e37dcd18357e4d752b1a194bb
+if [ ! -f "$WORK/dl/$TOME" ]; then
+  if [ -f "$PACK/../hardcoded-originals/$TOME" ]; then cp "$PACK/../hardcoded-originals/$TOME" "$WORK/dl/"
+  else curl -fsSL -A "$UA" -o "$WORK/dl/$TOME" "https://cdn.modrinth.com/data/JBthPdnp/versions/MRro5nPG/$TOME"; fi
+  if [ "$(sha512sum "$WORK/dl/$TOME" | cut -d' ' -f1)" != "$TOME_SHA512" ]; then
+    rm -f "$WORK/dl/$TOME"; echo "setup: $TOME doesn't match Modrinth's hash"; exit 1
+  fi
+fi
+exit 0

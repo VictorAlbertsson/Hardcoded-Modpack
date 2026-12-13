@@ -2,7 +2,7 @@
   "parent": "hardcoded:root",
   "display": {
     "icon": { "id": "create:andesite_alloy" },
-    "title": "Enigmatic Journal: Casings",
+    "title": "Journal of Secrets: Casings",
     "description": "",
     "frame": "task",
     "show_toast": false,

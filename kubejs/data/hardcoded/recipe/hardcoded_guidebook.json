@@ -8,6 +8,6 @@
   "result": {
     "id": "patchouli:guide_book",
     "count": 1,
-    "components": { "patchouli:book": "patchouli:enigmatic_journal" }
+    "components": { "patchouli:book": "patchouli:hardcoded_guidebook" }
   }
 }

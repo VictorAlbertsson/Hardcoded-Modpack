@@ -2,3 +2,6 @@
 # Only root-level zips: a zip deeper down (a resource pack) is pack content.
 *.mrpack
 /*.zip
+
+# Test server work folder (Java, NeoForge, mod jars, worlds, logs): rebuilt by tests/setup.sh.
+/tests/work/

@@ -1,0 +1,5 @@
+# Not part of the pack: maintainer notes and the test suite.
+/README.md
+/tests/
+/TODO.md
+/hardcoded-mod/

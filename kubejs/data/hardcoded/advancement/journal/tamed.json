@@ -2,7 +2,7 @@
   "parent": "hardcoded:root",
   "display": {
     "icon": { "id": "minecraft:bone" },
-    "title": "Enigmatic Journal: Who It Hunts",
+    "title": "Journal of Secrets: Who It Hunts",
     "description": "",
     "frame": "task",
     "show_toast": false,

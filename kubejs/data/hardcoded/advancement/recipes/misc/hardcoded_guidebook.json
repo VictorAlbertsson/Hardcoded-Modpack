@@ -14,7 +14,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "hardcoded:enigmatic_journal"
+        "recipe": "hardcoded:hardcoded_guidebook"
       }
     }
   },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "hardcoded:enigmatic_journal"
+      "hardcoded:hardcoded_guidebook"
     ]
   }
 }

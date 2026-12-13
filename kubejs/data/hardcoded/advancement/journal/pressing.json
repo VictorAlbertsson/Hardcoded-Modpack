@@ -2,7 +2,7 @@
   "parent": "hardcoded:root",
   "display": {
     "icon": { "id": "create:andesite_casing" },
-    "title": "Enigmatic Journal: Pressing and Mixing",
+    "title": "Journal of Secrets: Pressing and Mixing",
     "description": "",
     "frame": "task",
     "show_toast": false,

@@ -1,0 +1,78 @@
+#!/bin/bash
+# Runs the test suite on a local dedicated server (Windows, Git Bash): tests/run.sh [pack|control]
+#   pack (default)  the pack as it is in this folder.
+#   control         Hexal and Akashic Tome unpatched, and without the pack's Hexal data fixes: shows whether the
+#                   patches and fixes are still needed (expect failures).
+# Environment switches:
+#   PROBES=1            also run the measurement scripts in tests/probes (slower; they print [PROBE] lines).
+#                       PROBES=roost_density (comma-separated) picks single ones (tests/probes/zz_<name>.js).
+#   NO_SILT_OVERRIDE=1  drop the pack's No Man's Land ore-vein overrides (siltstone back on), as a control.
+#   NML_CAVES_ON=1      turn No Man's Land's generic cave biomes back on, as a control.
+#   JVM_ARGS="..."      extra Java options for the server, e.g. -XX:MaxJavaStackTraceDepth=100000.
+# Every run starts from a fresh world (seed "hardcoded-selftest"). The scripts in selftest/ print one
+# "[SELFTEST] PASS|FAIL name: ..." line per check, and 00_hexal_selftest.js stops the server when done.
+# Logs are kept in tests/work/logs-<variant>. Exit code 0 only when nothing failed.
+set -u
+V=${1:-pack}
+case $V in pack|control) ;; *) echo "usage: $0 [pack|control]"; exit 2 ;; esac
+HERE=$(cd "$(dirname "$0")" && pwd)
+PACK=$(cd "$HERE/.." && pwd)
+WORK=${HC_TEST_WORK:-$HERE/work}
+SV=$WORK/server
+LOGS=$WORK/logs-$V
+bash "$HERE/setup.sh" || exit 1
+JAVA=$(ls -d "$WORK"/jre/*/bin/java.exe | head -1)
+NF=$(sed -n 's/^neoforge = "\(.*\)"\r\?$/\1/p' "$PACK/pack.toml")
+
+# Test data generated from the pack: this also checks the quest book's and the journal's own structure.
+GEN=$WORK/generated
+rm -rf "$GEN"; mkdir -p "$GEN"
+ps() { powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$@"; }
+ps "$(cygpath -w "$HERE/tools/gen-quest-refs.ps1")" "$(cygpath -w "$PACK/config/heracles/quests")" \
+  "$(cygpath -w "$GEN/zz_quest_refs_data.js")" "$(cygpath -w "$PACK/config/heracles/groups.txt")" \
+  "$(cygpath -w "$GEN/zz_guide_audit_data.js")" || { echo "== quest book check failed"; exit 1; }
+ps "$(cygpath -w "$HERE/tools/gen-journal-refs.ps1")" -Pack "$(cygpath -w "$PACK")" \
+  -Out "$(cygpath -w "$GEN/zz_journal_data.js")" > "$GEN/journal-check.txt" ||
+  { cat "$GEN/journal-check.txt"; echo "== journal check failed"; exit 1; }
+ps "$(cygpath -w "$HERE/tools/check-quest-lines.ps1")" "$(cygpath -w "$PACK/config/heracles/quests")" > "$GEN/quest-lines.txt"
+grep -q '^line problems: 0' "$GEN/quest-lines.txt" || { cat "$GEN/quest-lines.txt"; echo "== quest line check failed"; exit 1; }
+
+cd "$SV" || exit 1
+if [ "$V" = control ]; then
+  rm -f mods/hexal-neoforge-*.jar mods/AkashicTome-*.jar
+  cp "$WORK/dl/hexal-neoforge-1.21.1-0.3.0-4+1.21.1-neoforge.jar" "$WORK/dl/AkashicTome-1.8-30.jar" mods/
+fi
+rm -rf kubejs config defaultconfigs patchouli_books "world-$V" logs crash-reports
+cp -r "$PACK/kubejs" "$PACK/config" .
+[ -d "$PACK/defaultconfigs" ] && cp -r "$PACK/defaultconfigs" .
+[ -d "$PACK/patchouli_books" ] && cp -r "$PACK/patchouli_books" .
+[ "$V" = control ] && rm -r kubejs/data/hexal
+cp "$HERE"/selftest/*.js "$GEN"/*.js kubejs/server_scripts/
+case ${PROBES:-0} in
+  0) ;;
+  1) cp "$HERE"/probes/*.js kubejs/server_scripts/ ;;
+  *) for p in ${PROBES//,/ }; do cp "$HERE/probes/zz_$p.js" kubejs/server_scripts/ || exit 1; done ;;
+esac
+[ "${NO_SILT_OVERRIDE:-0}" = 1 ] && rm -r kubejs/data/nomansland/nomansland/worldgen/ore_vein
+[ "${NML_CAVES_ON:-0}" = 1 ] && sed -i -b 's/genericCavesBiomes = false/genericCavesBiomes = true/' config/nomansland-common.toml
+echo "eula=true" > eula.txt
+printf '%s\n' online-mode=false level-seed=hardcoded-selftest "level-name=world-$V" view-distance=4 simulation-distance=4 \
+  max-tick-time=-1 spawn-protection=0 server-port=25599 enable-status=false > server.properties
+
+echo "== $V: $(ls mods | grep -E 'hexal-neoforge|AkashicTome' | tr '\n' ' '); Hexal data fixes: $(ls kubejs/data/hexal 2>/dev/null | tr '\n' ' ')"
+timeout 1500 "$JAVA" -Xmx4G ${JVM_ARGS:-} "@libraries/net/neoforged/neoforge/$NF/win_args.txt" nogui < /dev/null > "$WORK/run-$V.log" 2>&1
+code=$?
+if [ "$V" = control ]; then
+  rm -f mods/hexal-neoforge-*.jar mods/AkashicTome-*.jar; cp "$PACK"/mods/hexal-neoforge-*.jar "$PACK"/mods/AkashicTome-*.jar mods/
+fi
+rm -rf "$LOGS"; cp -r logs "$LOGS"; cp "$WORK/run-$V.log" "$LOGS/stdout.log"
+
+grep -hE '\[(SELFTEST|PROBE)\]' "$LOGS/kubejs/server.log" 2>/dev/null | sed -E 's/^.*\[(SELFTEST|PROBE)\]/[\1]/'
+echo "== KubeJS script errors:"
+grep -hE '^\[[0-9:]+\] \[ERROR\] ! [^ ]+\.js#[0-9]+: ' "$LOGS"/kubejs/*.log 2>/dev/null | cut -c1-220
+pass=$(grep -cE '\[SELFTEST\] PASS ' "$LOGS/kubejs/server.log" 2>/dev/null); fail=$(grep -cE '\[SELFTEST\] FAIL ' "$LOGS/kubejs/server.log" 2>/dev/null)
+crashes=$(ls crash-reports 2>/dev/null | wc -l)
+stop=clean; grep -q 'Exception stopping the server' "$LOGS/latest.log" && stop='exception while stopping (see latest.log)'
+echo "== $V: ${pass:-0} passed, ${fail:-0} failed; crash reports: $crashes; server exit code $code; shutdown: $stop"
+echo "== logs: $LOGS"
+[ "${fail:-0}" = 0 ] && [ "$crashes" = 0 ] && [ "${pass:-0}" -gt 0 ]
