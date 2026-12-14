@@ -27,28 +27,5 @@
       "type": "heracles:check"
     }
   },
-  "rewards": {
-    "akashic_tome": {
-      "type": "heracles:item",
-      "item": {
-        "id": "akashictome:tome",
-        "count": 1,
-        "components": {
-          "akashictome:tool_content": [
-            { "id": "patchouli:guide_book", "count": 1, "components": { "patchouli:book": "hexcasting:thehexbook", "akashictome:defined_mod": "hexcasting" } },
-            { "id": "tide:fishing_journal", "count": 1, "components": { "akashictome:defined_mod": "tide" } },
-            { "id": "iceandfire:bestiary", "count": 1, "components": { "akashictome:defined_mod": "iceandfire" } },
-            { "id": "patchouli:guide_book", "count": 1, "components": { "patchouli:book": "patchouli:hardcoded_guidebook", "akashictome:defined_mod": "hardcoded" } }
-          ]
-        }
-      }
-    },
-    "recovery_compass": {
-      "type": "heracles:item",
-      "item": {
-        "id": "minecraft:recovery_compass",
-        "count": 1
-      }
-    }
-  }
+  "rewards": {}
 }

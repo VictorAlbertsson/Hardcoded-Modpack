@@ -514,7 +514,7 @@ hash = "a41dee225f4223061b26e5b68992214e4db33e1c418d24a0b93dbfb850e4efc4"
 
 [[files]]
 file = "config/heracles/quests/thefirstnight/night_hardcoded.json"
-hash = "07ecedc3bb510f0844de210cfc05b9778b0fab758cf53e7a7a8664c15098d57f"
+hash = "f92bfe72aed999514f50bbec456b1b68581fb222c6509547940cec7da8772a42"
 
 [[files]]
 file = "config/heracles/quests/thefirstnight/night_lantern.json"
@@ -757,12 +757,44 @@ file = "config/sereneseasons/seasons.toml"
 hash = "4328007cc47aa29ed548196c83eafd871e9e07f89e6df67f4d620dddb67aa5ca"
 
 [[files]]
+file = "config/serilum/starterkit.json"
+hash = "b02f4c7c35d2d167b94da8d6c74906abb66137bb0e01cef3c460177c413ca9dd"
+
+[[files]]
+file = "config/serilum/starterkit/descriptions/adventurer.txt"
+hash = "56a2a5990718e030f0c2256ee2f9f68c8659923f261cfd48871b195692ef110c"
+
+[[files]]
+file = "config/serilum/starterkit/descriptions/fairy.txt"
+hash = "b20a171f6112369544e8211fc7f2db9c70160041d3e88c0d66a38c16ab84b349"
+
+[[files]]
+file = "config/serilum/starterkit/descriptions/wretch.txt"
+hash = "3c6d11faebadca33e24fb1d2ca038a86542b90dace54cb71bed990009ffba7de"
+
+[[files]]
+file = "config/serilum/starterkit/kits/adventurer.txt"
+hash = "d63407dd15bf3757900e9813064b7ea2a0560e884792f58252aa2dcf5225ed12"
+
+[[files]]
+file = "config/serilum/starterkit/kits/fairy.txt"
+hash = "990e79fb7b7606bee423d7bb103ba54c1e5f27cbf7fbb5b41f77fac7ce8e97bc"
+
+[[files]]
+file = "config/serilum/starterkit/kits/wretch.txt"
+hash = "330d9bafe460d269288a6ce0868d39be4902f151cbbf49309dbf6308a14933af"
+
+[[files]]
 file = "config/tectonic.json"
 hash = "30bb665e951fd83403ab3a15747e417640718991a732cfcee1279644f7789edf"
 
 [[files]]
 file = "config/tide/tide_server.json"
 hash = "21637d8c2986c8e786ef18c1cf974f1406127cdf0860122174b2d12dccdee1bf"
+
+[[files]]
+file = "config/trinketsandbaubles-common.toml"
+hash = "7503a0ba1fa8413fe6b90b5c0051b8108cd13b1870a186ab586c3ad3b8cc4c7e"
 
 [[files]]
 file = "config/xaero/world-map/server_profiles/default.cfg"
@@ -816,6 +848,10 @@ hash = "247b110043f9547fa3f081aa1c50d0a81150831062fb100e9399e700fca0b0e1"
 [[files]]
 file = "kubejs/assets/sort_it_out/sort_buttons/reliable_backpacks/backpack.json"
 hash = "5be0192a43b21e8ddff0bf1040d4e5eec11be690f169e658d07b742d4567c01e"
+
+[[files]]
+file = "kubejs/client_scripts/hide_trinkets.js"
+hash = "e6c32183bbbe731aabdf22b369a3faa00067e96c7d797d3399af7b90b24e6401"
 
 [[files]]
 file = "kubejs/data/akashictome/advancement/recipes/misc/tome.json"
@@ -1198,6 +1234,10 @@ file = "kubejs/data/spelunkery/tags/worldgen/biome/has_swamp_noise.json"
 hash = "dcf62d20ea83da7ba524cb6ce3257ccb78df6f9f282c64d8f51fcdf092541ab8"
 
 [[files]]
+file = "kubejs/data/trinketsandbaubles/curios/entities/shipin.json"
+hash = "8dac56d2277d8498bf975d500c2fe9ed3df6c8d41168e8abb61489441de64690"
+
+[[files]]
 file = "kubejs/data/yigd/tags/item/natural_soulbound.json"
 hash = "4fec92cfe45b2b3d2aad5b73b0d29bd5e8191d60a0547e53a8b973346384bd89"
 
@@ -1212,6 +1252,14 @@ hash = "fade56aebbcaa58b6d90f5cbfd52a23c0db11d00cce86d612fcabea259260bd7"
 [[files]]
 file = "kubejs/server_scripts/spelunkery_ore_crushing.js"
 hash = "1759dcfd21962908c5d957146b56ea74852c3b2493d6bbb8e1a415898dfe254c"
+
+[[files]]
+file = "kubejs/server_scripts/starting_kits.js"
+hash = "605da33b0f02d1a8476c9f6cfec46cbb32c980e8f9435eb6bfbbcf14967fac93"
+
+[[files]]
+file = "kubejs/server_scripts/trinkets_and_baubles.js"
+hash = "00450605cae36ff10a42c518140c4471c5c60979e5684336b854c3e31ff23bd1"
 
 [[files]]
 file = "kubejs/startup_scripts/hardcoded_hex_quests.js"
@@ -1289,7 +1337,7 @@ metafile = true
 
 [[files]]
 file = "mods/collective.pw.toml"
-hash = "0378ba7affc918f664e7001d8adeaab5bea39d45a001ddd58a6d4af1123e97e6"
+hash = "aa6f2fc762ead8db113ef926d57016c37cab4bfd2664be46ae57b87e965bf00c"
 metafile = true
 
 [[files]]
@@ -1617,6 +1665,11 @@ hash = "03c32079e39cf21efb8d0b5f0d24f004b9221c1455d460fdcb621821f7285239"
 metafile = true
 
 [[files]]
+file = "mods/starter-kit.pw.toml"
+hash = "77b2d508b48df93ddb98153a3587d708160611ace4bb062f6e8eaa15b7379789"
+metafile = true
+
+[[files]]
 file = "mods/swing-through-grass.pw.toml"
 hash = "388dc1e2e7b6a9ad86519894190d5f1e58a11b4847271f285bb8679aff132b1a"
 metafile = true
@@ -1634,6 +1687,11 @@ metafile = true
 [[files]]
 file = "mods/treechop.pw.toml"
 hash = "da1c1cf28e8d5ffe377998d29d59eae29a2020f2de7a0aea7f7253acdc695cfd"
+metafile = true
+
+[[files]]
+file = "mods/trinkets-and-baubles-reforked.pw.toml"
+hash = "c530cb40d3b01fe0a41ca9c69c9e2ab85f05dca43190b3c5256d98d221324ac0"
 metafile = true
 
 [[files]]

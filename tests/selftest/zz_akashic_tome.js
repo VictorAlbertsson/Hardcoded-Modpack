@@ -1,8 +1,8 @@
 // priority: 0
-// Test server only. The pack's prefilled Akashic Tome (the reward for The First Night's first quest):
+// Test server only. The pack's prefilled Akashic Tome (in the Adventurer and Fairy starting kits):
 // 1. akashic_tome_build: the Tome built by the mod's own attachment recipe from the four guidebooks,
-//    printed as JSON (that is what the quest reward must hold).
-// 2. akashic_tome_reward: the reward Heracles loaded for night_hardcoded is that same Tome, plus a recovery compass.
+//    printed as JSON (that is what the kits must hold; tests/probes/zz_make_kits.js writes them).
+// 2. akashic_tome_kits: the adventurer and fairy kits give that same Tome, and the adventurer a recovery compass.
 // 3. akashic_tome_accepts: every item the attachment recipe accepts, so the blacklist can be checked.
 // 4. akashic_tome_morph: flipping to each book and back keeps all four books; a Patchouli book flips to
 //    itself, not to another Patchouli book.
@@ -26,8 +26,6 @@ const $TomeArrayList = Java.loadClass('java.util.ArrayList')
 const $TomeJsonOps = Java.loadClass('com.mojang.serialization.JsonOps')
 const $TomeEnchHelper = Java.loadClass('net.minecraft.world.item.enchantment.EnchantmentHelper')
 const $TomeMorph = Java.loadClass('vazkii.akashictome.MorphingHandler')
-const $TomeQuests = Java.loadClass('earth.terrarium.heracles.common.handlers.quests.QuestHandler')
-const $TomeItemReward = Java.loadClass('earth.terrarium.heracles.api.rewards.defaults.ItemReward')
 const $TomeBlockPos = Java.loadClass('net.minecraft.core.BlockPos')
 const $TomeUUID = Java.loadClass('java.util.UUID')
 const $TomeProfile = Java.loadClass('com.mojang.authlib.GameProfile')
@@ -94,25 +92,27 @@ function tomeBuild(server, level) {
   }
   TOME.full = tome
   tomeLog('built: ' + tomeDescribe(tome))
-  tomeLog('reward JSON: ' + tomeJson(server, tome))
+  tomeLog('JSON: ' + tomeJson(server, tome))
   report('akashic_tome_build', tomeContents(tome).size() == TOME_BOOK_RECIPES.length, tomeDescribe(tome))
 }
 
-function tomeCheckReward(server) {
-  let quest = $TomeQuests.get('night_hardcoded')
-  if (!quest) { report('akashic_tome_reward', false, 'no quest night_hardcoded'); return }
-  let rewards = quest.rewards().values().iterator()
-  let found = null, compass = false
-  while (rewards.hasNext()) {
-    let reward = rewards.next()
-    if (!(reward instanceof $TomeItemReward)) continue
-    if (tomeId(reward.stack()) == 'akashictome:tome') found = reward.stack()
-    if (tomeId(reward.stack()) == 'minecraft:recovery_compass') compass = true
-  }
-  let same = found != null && $TomeStack.isSameItemSameComponents(found, TOME.full)
-  report('akashic_tome_reward', same && compass, (found == null ? 'night_hardcoded has no Tome reward' :
-    (same ? 'the reward is the recipe-built Tome' : 'the reward differs: ' + tomeJson(server, found))) +
-    (compass ? ', with a recovery compass' : ', but no recovery compass'))
+// The Tome as the adventurer and fairy kits give it (kitGive, in zz_starter_kits.js), and the adventurer's compass.
+function tomeCheckKits(server) {
+  let notes = [], ok = true
+  ;['adventurer', 'fairy'].forEach(kit => {
+    let p = kitGive(server, kit, 'Tome_' + kit)
+    let found = kitFind(p, 'akashictome:tome')
+    let same = found != null && $TomeStack.isSameItemSameComponents(found, TOME.full)
+    let note = kit + ': ' + (found == null ? 'no Tome' : (same ? 'the recipe-built Tome' : 'a different Tome: ' + tomeJson(server, found)))
+    if (kit == 'adventurer') {
+      let compass = kitFind(p, 'minecraft:recovery_compass') != null
+      note += compass ? ', with a recovery compass' : ', but no recovery compass'
+      ok = ok && compass
+    }
+    ok = ok && same
+    notes.push(note)
+  })
+  report('akashic_tome_kits', ok, notes.join('; '))
 }
 
 function tomeSurvey(server, level) {
@@ -254,7 +254,7 @@ ServerEvents.tick(event => {
   if (TOME.tick == 40) {
     guarded('akashic_tome_build', () => tomeBuild(server, level))
     if (TOME.full) {
-      guarded('akashic_tome_reward', () => tomeCheckReward(server))
+      guarded('akashic_tome_kits', () => tomeCheckKits(server))
       guarded('akashic_tome_accepts', () => tomeSurvey(server, level))
       guarded('akashic_tome_morph', () => tomeMorphCheck())
       guarded('akashic_tome_enchant', () => tomeEnchantCheck(server))

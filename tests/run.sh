@@ -9,6 +9,8 @@
 #   NO_SILT_OVERRIDE=1  drop the pack's No Man's Land ore-vein overrides (siltstone back on), as a control.
 #   NML_CAVES_ON=1      turn No Man's Land's generic cave biomes back on, as a control.
 #   JVM_ARGS="..."      extra Java options for the server, e.g. -XX:MaxJavaStackTraceDepth=100000.
+#   TRY_MODS="a.jar b.jar"  try mods that aren't in the pack, for this run only (space-separated paths). Each jar
+#                       replaces the pack's jar for the same mod ID, if there is one; the pack's jars go back after.
 # Every run starts from a fresh world (seed "hardcoded-selftest"). The scripts in selftest/ print one
 # "[SELFTEST] PASS|FAIL name: ..." line per check, and 00_hexal_selftest.js stops the server when done.
 # Logs are kept in tests/work/logs-<variant>. Exit code 0 only when nothing failed.
@@ -42,6 +44,14 @@ if [ "$V" = control ]; then
   rm -f mods/hexal-neoforge-*.jar mods/AkashicTome-*.jar
   cp "$WORK/dl/hexal-neoforge-1.21.1-0.3.0-4+1.21.1-neoforge.jar" "$WORK/dl/AkashicTome-1.8-30.jar" mods/
 fi
+modid() { unzip -p "$1" META-INF/neoforge.mods.toml 2>/dev/null |
+  awk '/^[ \t]*\[\[mods\]\]/{m=1;next} /^[ \t]*\[/{m=0} m && /^[ \t]*modId[ \t]*=/{gsub(/.*=[ \t]*"|".*/,""); print; exit}'; }
+HELD=$WORK/held-mods; rm -rf "$HELD"; mkdir -p "$HELD"
+for t in ${TRY_MODS:-}; do
+  id=$(modid "$t"); [ -n "$id" ] || { echo "== TRY_MODS: no mod ID found in $t"; exit 1; }
+  for j in mods/*.jar; do [ "$(modid "$j")" = "$id" ] && mv "$j" "$HELD/"; done
+  cp "$t" mods/ || exit 1
+done
 rm -rf kubejs config defaultconfigs patchouli_books "world-$V" logs crash-reports
 cp -r "$PACK/kubejs" "$PACK/config" .
 [ -d "$PACK/defaultconfigs" ] && cp -r "$PACK/defaultconfigs" .
@@ -60,11 +70,14 @@ printf '%s\n' online-mode=false level-seed=hardcoded-selftest "level-name=world-
   max-tick-time=-1 spawn-protection=0 server-port=25599 enable-status=false > server.properties
 
 echo "== $V: $(ls mods | grep -E 'hexal-neoforge|AkashicTome' | tr '\n' ' '); Hexal data fixes: $(ls kubejs/data/hexal 2>/dev/null | tr '\n' ' ')"
+[ -n "${TRY_MODS:-}" ] && echo "== trying: $(for t in $TRY_MODS; do basename "$t"; done | tr '\n' ' ')(replacing: $(ls "$HELD" | tr '\n' ' '))"
 timeout 1500 "$JAVA" -Xmx4G ${JVM_ARGS:-} "@libraries/net/neoforged/neoforge/$NF/win_args.txt" nogui < /dev/null > "$WORK/run-$V.log" 2>&1
 code=$?
 if [ "$V" = control ]; then
   rm -f mods/hexal-neoforge-*.jar mods/AkashicTome-*.jar; cp "$PACK"/mods/hexal-neoforge-*.jar "$PACK"/mods/AkashicTome-*.jar mods/
 fi
+for t in ${TRY_MODS:-}; do rm -f "mods/$(basename "$t")"; done
+mv "$HELD"/*.jar mods/ 2>/dev/null; rm -rf "$HELD"
 rm -rf "$LOGS"; cp -r logs "$LOGS"; cp "$WORK/run-$V.log" "$LOGS/stdout.log"
 
 grep -hE '\[(SELFTEST|PROBE)\]' "$LOGS/kubejs/server.log" 2>/dev/null | sed -E 's/^.*\[(SELFTEST|PROBE)\]/[\1]/'

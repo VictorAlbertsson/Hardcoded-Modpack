@@ -41,6 +41,11 @@ run the tests.
   - `config/nomansland-common.toml`: `genericCavesBiomes = false`, so the underground keeps the surface biome.
   - A new NML biome must be added to the Ice and Fire and Spelunkery biome tags in `kubejs/data/` (the tests fail
     until it is). A new NML wood needs a staff in `kubejs/startup_scripts/hex_staffs_nml_woods.js`.
+- **Trinkets and Baubles**: `kubejs/data/trinketsandbaubles/curios/entities/shipin.json` replaces its list of player
+  slots with ring, body, belt, curio, hands and necklace (it would also add bracelet, which none of its items use). If
+  it renames that file, its own list applies again (the tests fail).
+- **Starter Kit**: the kits in `config/serilum/starterkit/kits/` hold the Tome with its books written out. After a
+  guidebook change, rebuild them with `PROBES=make_kits bash tests/run.sh` and copy the files it names.
 - **Spelunkery**:
   - `kubejs/startup_scripts/spelunkery_silver_ores.js` registers silver stone variants under Spelunkery's own IDs.
     If Spelunkery (or Oreganized) ever registers them itself, the game won't start: delete the script and
@@ -56,9 +61,11 @@ run the tests.
 
 - Create's own trains are off (`enableCreateTrains = false`, Loconautics). Every train is a physics train, because
   Grendel only counts lanterns aboard those.
-- New players get no guidebooks on joining. They come in the Akashic Tome from the first quest, along with a
-  recovery compass. Hex Casting's join gift is disabled by an advancement that never fires, Tide's by
-  `giveJournal: false`. Everything in `kubejs/data/yigd/tags/item/natural_soulbound.json` is kept on death, books
+- New players get no guidebooks on joining; they choose a starting kit instead (Starter Kit,
+  `config/serilum/starterkit/`). Adventurer: the Akashic Tome holding the guidebooks, a recovery compass and a worn
+  backpack. Fairy: the Tome and the Ring of Fairies, bound and soulbound. Wretch: nothing. Players from before the
+  kits get none (`kubejs/server_scripts/starting_kits.js`). Hex Casting's join gift is disabled by an advancement
+  that never fires, Tide's by `giveJournal: false`. Everything in `kubejs/data/yigd/tags/item/natural_soulbound.json` is kept on death, books
   crafted on their own included. That tag includes Spelunkery's `spelunkery:keep_on_death` (the recovery
   compass), because the graves mod takes the inventory before Spelunkery's own keep-on-death gets to run.
 - The Journal of Secrets' IDs don't contain its name (book `patchouli:hardcoded_guidebook`, recipe
@@ -71,6 +78,11 @@ run the tests.
 - JEI's item list stays hidden until you search (Distraction Free Recipes). Jade is left out on purpose.
 - Backpack and elytra share one back slot.
 - Spelunkery's silver variants give no XP (Ice and Fire's plain silver ore gives 2), like its other metal ores.
+- Trinkets and Baubles' trinkets are meant as boss loot, added boss by boss as boss mods come in. Until then only
+  the Fairy kit's ring is in play: its recipes are removed (no Glowing Ingots, so no reforging), its chest loot is
+  off (`config/trinketsandbaubles-common.toml`), and JEI doesn't list its items. Players have one slot each for
+  its trinkets. Night vision, free-flight, mana and race-potion items stay out. The Fairy ring's flight is free on
+  purpose; the Fairy pays in health, armor and attack.
 
 ## Known issue: crash on the loading screen
 
@@ -96,4 +108,6 @@ bash tests/run.sh control    # Hexal and Akashic Tome unpatched, no Hexal data f
 - `PROBES=1` also runs the measurements in `tests/probes/` (dragon roost density); `PROBES=roost_density`
   picks single ones by name. `NO_SILT_OVERRIDE=1` and `NML_CAVES_ON=1` are controls with No Man's Land's
   own worldgen back. `JVM_ARGS="..."` passes Java options to the server.
+- `TRY_MODS="a.jar b.jar"` runs with mods that aren't in the pack, each replacing the pack's jar with the same mod
+  ID; the pack's jars go back afterwards.
 - `tests/compare-logs.sh A B` diffs the warnings and errors of two runs.
