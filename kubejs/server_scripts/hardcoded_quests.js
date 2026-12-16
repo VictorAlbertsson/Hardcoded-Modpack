@@ -1,5 +1,7 @@
-// Hardcoded quest book: world conditions the quests check, granted as hidden advancements
-// (kubejs/data/hardcoded/advancement/). Spells are handled in startup_scripts/hardcoded_hex_quests.js.
+// Hidden progress advancements (kubejs/data/hardcoded/advancement/): world conditions a player has met, granted by
+// this script. Spells are handled in startup_scripts/hardcoded_hex_quests.js. They were the quest book's steps; the
+// quest book is gone (2.0.0), and they are kept for the player guide to be rebuilt on advancements (user's
+// decision, 2026-12-16), so players' progress is already recorded when it arrives.
 //
 // Performance: the spawn handlers are filtered to one entity type by KubeJS itself, and the
 // new-moon check runs once a second on the overworld only.

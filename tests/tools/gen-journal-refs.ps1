@@ -1,14 +1,18 @@
 # Usage: gen-journal-refs.ps1 -Pack PACK_DIR -Out OUT_FILE
-# Checks the Journal of Secrets' files (patchouli_books/hardcoded_guidebook in the pack) and writes OUT_FILE
+# Checks the Cryptic Journal's files (patchouli_books/hardcoded_guidebook in the pack) and writes OUT_FILE
 # (zz_journal_data.js): every item and advancement the book names, which zz_journal.js checks against the
 # running game.
-# Static checks: every file parses, every entry names a category that exists, has an advancement lock and
-# only page types used here, formatting codes are closed, and each page's text fits (estimated).
+# Static checks: every file parses, every entry names a category that exists, has an advancement lock (except in
+# the categories open from the start, whose entries must have none) and only page types used here, formatting codes
+# are closed, and each page's text fits (estimated).
 # The fit estimate wraps words at 116 px using vanilla's default font widths, which are wider than the
 # font Patchouli uses by default, so a page that passes here fits in game. Lines per page come from
-# Patchouli's PageText/PageSpotlight: (156 - top offset) / 9.
+# Patchouli's PageText/PageSpotlight: (156 - top offset) / 9. A key code such as $(k:use) shows the player's
+# own key ("Right Button"); the estimate counts it as that wide.
 param([Parameter(Mandatory = $true)][string]$Pack, [Parameter(Mandatory = $true)][string]$Out)
 $ErrorActionPreference = 'Stop'
+# Categories whose entries are open from the start (2.0.0: the intro, which explains the Akashic Tome).
+$OpenCategories = @('patchouli:first_pages')
 $Book = "$Pack\patchouli_books\hardcoded_guidebook"
 $problems = New-Object System.Collections.Generic.List[string]
 $items = New-Object System.Collections.Generic.SortedSet[string]
@@ -32,6 +36,7 @@ function Get-CharWidth([char]$c) {
 # Lines the text takes at 116 px, following $(br), $(br2) and $(li) (a list item starts a line, indented).
 function Get-Lines([string]$text) {
   $t = $text -replace '\$\(br2\)', "`n`n" -replace '\$\(br\)', "`n" -replace '\$\(li\)', "`n  - "
+  $t = $t -replace '\$\(k:[^)]*\)', 'Right Button'
   $t = $t -replace '\$\([^)]*\)', ''
   $t = $t.TrimStart("`n")
   $lines = 0
@@ -60,10 +65,13 @@ foreach ($f in $entries) {
   $rel = $f.FullName.Substring("$Book\en_us\entries\".Length).Replace('\', '/').Replace('.json', '')
   $e = Read-Json $f.FullName
   if (-not $e) { continue }
-  foreach ($k in 'name', 'icon', 'category', 'advancement', 'pages') { if (-not $e.$k) { $problems.Add("$rel has no $k") } }
+  foreach ($k in 'name', 'icon', 'category', 'pages') { if (-not $e.$k) { $problems.Add("$rel has no $k") } }
   if (-not $categories.ContainsKey([string]$e.category)) { $problems.Add("$rel names a missing category $($e.category)") }
+  $open = $OpenCategories -contains [string]$e.category
+  if ($open -and $e.advancement) { $problems.Add("$rel is open from the start (its category) but has an advancement lock") }
+  if (-not $open -and -not $e.advancement) { $problems.Add("$rel has no advancement") }
   [void]$items.Add([string]$e.icon)
-  [void]$advs.Add([string]$e.advancement)
+  if ($e.advancement) { [void]$advs.Add([string]$e.advancement) }
   for ($i = 0; $i -lt $e.pages.Count; $i++) {
     $p = $e.pages[$i]
     switch ($p.type) {

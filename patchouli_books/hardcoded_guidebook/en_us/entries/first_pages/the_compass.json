@@ -1,0 +1,12 @@
+{
+  "name": "The Compass",
+  "icon": "minecraft:recovery_compass",
+  "category": "patchouli:first_pages",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "It points to where you last died, and to the grave that holds what you lost."
+    }
+  ]
+}

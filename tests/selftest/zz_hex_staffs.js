@@ -1,7 +1,7 @@
 // Test server only. Hex staffs for No Man's Land's woods (user's request, 2026-12-13): the pack's
 // kubejs/startup_scripts/hex_staffs_nml_woods.js registers hardcoded:staff/{maple,pine,walnut,willow}.
 // nml_wood_staffs, for each: registered as Hex's own ItemStaff (so it casts), stacks to 1 like Hex's, in
-// #hexcasting:staves (the "craft a staff" quest's tag), crafted by Hex's staff recipe with that wood's NML planks,
+// #hexcasting:staves (Hex's tag for every staff), crafted by Hex's staff recipe with that wood's NML planks,
 // and its recipe-unlock advancement is loaded.
 // Names carry an hs/Hs prefix: KubeJS server scripts share one scope. Inside an if block or a loop, names are let.
 ServerEvents.loaded(event => {

@@ -1,7 +1,6 @@
 // priority: 0
-// Test server only. Double Doors: clicking one door of a pair opens both. Checked for vanilla oak doors
-// and for Create's sliding doors, which already open in pairs by themselves (the two must not cancel
-// each other out). The click goes through ServerPlayerGameMode.useItemOn, as a real player's does.
+// Test server only. Double Doors: clicking one door of a pair opens both. Checked for vanilla oak doors and for a
+// mod's door (No Man's Land's pine door; until 2.0.0 Create's sliding door, which opens in pairs by itself). The click goes through ServerPlayerGameMode.useItemOn, as a real player's does.
 // Names carry a Door prefix: KubeJS server scripts share one scope.
 const $DoorReg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 const $DoorRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
@@ -64,7 +63,7 @@ ServerEvents.tick(event => {
   if (DOOR.tick != 60) return
   DOOR.done = true
   const spawn = level.getSharedSpawnPos()
-  const pairs = [['minecraft:oak_door', 0], ['create:andesite_door', 6]]
+  const pairs = [['minecraft:oak_door', 0], ['nomansland:pine_door', 6]]
   pairs.forEach(pair => {
     let id = pair[0]
     guarded('double_doors_' + id, () => {

@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    { "condition": "neoforge:loot_table_id", "loot_table_id": "cataclysm:entities/amethyst_crab" },
+    { "condition": "minecraft:killed_by_player" },
+    { "condition": "minecraft:random_chance", "chance": 0.05 }
+  ],
+  "table": "hardcoded:boss_trinkets/teddy_bear"
+}

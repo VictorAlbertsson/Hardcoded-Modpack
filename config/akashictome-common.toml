@@ -1,5 +1,5 @@
 "Allow all items to be added" = false
-"Whitelisted Items" = ["patchouli:guide_book", "tide:fishing_journal", "iceandfire:bestiary", "heracles:quest_book"]
+"Whitelisted Items" = ["patchouli:guide_book", "tide:fishing_journal", "iceandfire:bestiary"]
 "Whitelisted Names" = []
 "Blacklisted Mods" = []
 "Blacklisted Items" = ["primalmagick:lore_tablet_dirty", "primalmagick:lore_tablet_fragment"]

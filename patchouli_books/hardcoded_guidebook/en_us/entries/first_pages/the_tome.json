@@ -1,0 +1,16 @@
+{
+  "name": "The Tome",
+  "icon": "akashictome:tome",
+  "category": "patchouli:first_pages",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Tome keeps the other books. Press $(k:use) to open it and choose one, and the Tome becomes that book.$(br2)Press $(k:attack) at empty air, and it is the Tome again."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Craft a book together with the Tome to add it. This journal fits too.$(br2)Drop the Tome while it is one of its books, and that book comes away on its own. Hold $(k:sneak) as you drop it to keep it whole."
+    }
+  ]
+}

@@ -8,9 +8,8 @@ When a task is done the corresponding bullet point is removed.
 
 * Battle Towers (Lootr support?)
 * Dungeon Crawl (Lootr support?)
-* L_Ender's Cataclysm (Lootr support?)
 * Blood moon
 * Passive mobs defend themselves
-* Xaero's World Map vs Antique Atlas vs Other map mods?
 * Replace quests with advancements?
 * Dragon blood from scales: investigate removing the dragonforge scale-to-blood recipes, so blood only comes from corpses (also: brushing a tamed dragon gives scales)
+* No Man's Land biomes may differ between launches: the same seed gave prairie at spawn in one test run and plains in another; investigate

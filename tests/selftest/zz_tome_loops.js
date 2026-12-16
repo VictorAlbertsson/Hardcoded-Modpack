@@ -94,7 +94,7 @@ function loopCheck(server) {
   let problems = [], held = {}
 
   let one = loopClaim(server, 'LoopOne')
-  let flips = ['hexcasting', 'iceandfire', 'minecraft', 'tide', 'hardcoded', 'hexcasting', 'minecraft', 'iceandfire']
+  let flips = ['hexcasting', 'iceandfire', 'minecraft', 'tide', 'hexcasting', 'minecraft', 'iceandfire']
   flips.forEach(mod => loopFlip(one, mod))
   held.one_player = one.getMainHandItem()
 

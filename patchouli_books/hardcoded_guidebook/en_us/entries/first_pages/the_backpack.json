@@ -1,0 +1,16 @@
+{
+  "name": "The Backpack",
+  "icon": "reliable_backpacks:backpack",
+  "category": "patchouli:first_pages",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Press $(k:use) at empty air to wear it. It can't be opened on your back.$(br2)With an empty hand, hold $(k:sneak) and press $(k:use) on the ground to set it down. Press $(k:use) to open it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Hold $(k:sneak) and press $(k:use) on it with an empty hand to wear it again.$(br2)Anyone standing behind you can open it."
+    }
+  ]
+}

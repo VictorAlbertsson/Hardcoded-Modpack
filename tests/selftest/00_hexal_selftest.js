@@ -1,5 +1,5 @@
 // priority: 10
-// Hardcoded: automated checks for the Hexal fixes (and the quest scripts they share a pack with).
+// Hardcoded: automated checks for the Hexal fixes (and the progress-advancement scripts, once the quest triggers, they share a pack with).
 // Test server only; never part of the pack. Once the server is running it prints one "[SELFTEST]"
 // line per check to the KubeJS server log, then stops the server.
 // Note: KubeJS's Rhino ignores re-assignment of a const declared inside a loop, so loops use let.

@@ -20,7 +20,6 @@ const $DtRotation = Java.loadClass('net.minecraft.world.level.block.Rotation')
 const $DtNetwork = Java.loadClass('net.neoforged.neoforge.network.registration.NetworkRegistry')
 const $DtPriority = Java.loadClass('net.neoforged.bus.api.EventPriority')
 const $DtDatapackSync = Java.loadClass('net.neoforged.neoforge.event.OnDatapackSyncEvent')
-const $DtSableConfig = Java.loadClass('dev.ryanhcode.sable.SableConfig')
 const $DtHeightmap = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const $DtVec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
 const $DtLong = Java.loadClass('java.lang.Long')
@@ -43,13 +42,9 @@ NativeEvents.onEvent($DtPriority.HIGHEST, $DtDatapackSync, e => {
 function dtJoin(server, level, name, x, z) {
   const test = new $DtTestFunction('hardcoded', 'nml_dream', 'none', 100, 0, true, helper => {})
   const helper = new $DtTestHelper(new $DtTestInfo(test, $DtRotation.NONE, level, $DtRetry.noRetries()))
-  // Sable starts its UDP handshake (a mod message) earlier in the join than the event above, so it is held off here.
-  const udp = $DtSableConfig.ATTEMPT_UDP_NETWORKING
-  const udpWas = udp.get()
-  udp.set(false)
   DT.joining = true
   let p
-  try { p = helper.makeMockServerPlayerInLevel() } finally { DT.joining = false; udp.set(udpWas) }
+  try { p = helper.makeMockServerPlayerInLevel() } finally { DT.joining = false }
   const y = level.getHeight($DtHeightmap.MOTION_BLOCKING_NO_LEAVES, x, z)
   p.teleportTo(x + 0.5, y, z + 0.5) // the 6-argument form clashes with one KubeJS adds
   DT.p[name] = p

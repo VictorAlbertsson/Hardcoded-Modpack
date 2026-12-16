@@ -8,7 +8,7 @@
 //   kubejs/assets/hardcoded/          textures, models (handheld rod, as Hex's) and names
 //   kubejs/data/hardcoded/recipe/staff/   Hex's staff recipe with the NML planks
 //   kubejs/data/hardcoded/advancement/recipes/tools/staff/   unlocks the recipe with charged amethyst, as Hex's
-//   kubejs/data/hexcasting/tags/item/staves.json   counts them as staffs (the "craft a staff" quest uses this tag)
+//   kubejs/data/hexcasting/tags/item/staves.json   counts them as staffs (Hex's tag for every staff)
 StartupEvents.registry('item', event => {
   let $StaffItem = Java.loadClass('at.petrak.hexcasting.common.items.ItemStaff')
   let $StaffProperties = Java.loadClass('net.minecraft.world.item.Item$Properties')

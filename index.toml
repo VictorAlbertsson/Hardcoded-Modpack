@@ -2,7 +2,15 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/akashictome-common.toml"
-hash = "f47ded8b6b94a3716947da6e9210103110eafb6f838dcfba4efe7467475d19ab"
+hash = "bfe5065f04ba6f3852c7fc3f01f1f010a8d8cc6b4f970a444726cc6435bde364"
+
+[[files]]
+file = "config/artifacts/general.toml"
+hash = "19511a88901e0472eab6286b49e75fbe3a7ba223908bb3d17b34f9ff4cdaf524"
+
+[[files]]
+file = "config/artifacts/items.toml"
+hash = "aac925157fb060324dee154d9afb1d51187651be678fe51a60547c27e9904c57"
 
 [[files]]
 file = "config/grendel-common.toml"
@@ -13,736 +21,12 @@ file = "config/grendel-server.toml"
 hash = "e216de9973199b9da99b74a8b25b64650518cdbc1e358936701f0b610aa28401"
 
 [[files]]
-file = "config/heracles/groups.txt"
-hash = "ee93027bc46e1b1e3ea8c8e939046abe51259d10e9e0482331584b8171523d3b"
-
-[[files]]
-file = "config/heracles/quests/enchanting/ench_deepshelf.json"
-hash = "906c674c3b78d69405dd19d860dec998527fd2532466d092248359b0ff61296e"
-
-[[files]]
-file = "config/heracles/quests/enchanting/ench_ender_library.json"
-hash = "4d276108e464636ca70a2ce6d8c6547147855905d6fec8272a960d4c82dc20ef"
-
-[[files]]
-file = "config/heracles/quests/enchanting/ench_endshelf.json"
-hash = "f81222518db9f9e9e484bc3267407491bf89262b962be7745b1aba33f4f35901"
-
-[[files]]
-file = "config/heracles/quests/enchanting/ench_hellshelf.json"
-hash = "c7752d337c399e44fa319c77cea3daa8551a8fb8e1b20fb5c0871417b2793310"
-
-[[files]]
-file = "config/heracles/quests/enchanting/ench_library.json"
-hash = "25dfdedbf4f51b0a4f35ef1e3c1ff7fbcaa20adc7bdaa1b1505d777a10d949b1"
-
-[[files]]
-file = "config/heracles/quests/enchanting/ench_seashelf.json"
-hash = "069bfc29a07a616b6a7715768887b88b237bb868747ab34dca57258ce4a78616"
-
-[[files]]
-file = "config/heracles/quests/enchanting/ench_stats.json"
-hash = "f99a3d95c075bcae6dfd981ba7ba0bfd9dd28995c0fb8a87aa2e43eeda38da49"
-
-[[files]]
-file = "config/heracles/quests/enchanting/ench_table.json"
-hash = "103ac38309fbfc7ffeea29d968f40347dd9864b271e9c0bc3b8238798595f2ff"
-
-[[files]]
-file = "config/heracles/quests/enchanting/ench_treasure.json"
-hash = "921c021b4eb18db560e7210f28d490e0559730fcd82446f9a774f19709d27a15"
-
-[[files]]
-file = "config/heracles/quests/hearthhall/hearth_angling.json"
-hash = "6cd1d839e06dff4e64796ab66327cdc0d1091bac96b0e604f30b7ce838230654"
-
-[[files]]
-file = "config/heracles/quests/hearthhall/hearth_board.json"
-hash = "64d75353ef494787d2556c756e070bbc14035cafe7a4ce5f30aee0b0538dd901"
-
-[[files]]
-file = "config/heracles/quests/hearthhall/hearth_calendar.json"
-hash = "7d31054258c9238be6c3e2e93bdabe74a3f38bbff4ca77e753d2ba302eb8381a"
-
-[[files]]
-file = "config/heracles/quests/hearthhall/hearth_feast.json"
-hash = "3b70ebdaefbb11e6ff96c9b04bb823e4360d8acf938f00a2e560c71db778d447"
-
-[[files]]
-file = "config/heracles/quests/hearthhall/hearth_journal.json"
-hash = "265bfc7212e2601759a8190864576f44fe70f11cb990fd0b7b1b7e06e31522eb"
-
-[[files]]
-file = "config/heracles/quests/hearthhall/hearth_knife.json"
-hash = "0ed1e20b748881333100f7be1b8ce379f754110066abc9548986433da333e1ac"
-
-[[files]]
-file = "config/heracles/quests/hearthhall/hearth_nmd.json"
-hash = "ab44b76ea1654d0cc7397b23f258b3cb027735707655e2cb56bd2cc6ebc29243"
-
-[[files]]
-file = "config/heracles/quests/hearthhall/hearth_pot.json"
-hash = "50c49939969dfacdec3df29d1fa31c94217e867b2e8a1b0264a9be5af29ba4e2"
-
-[[files]]
-file = "config/heracles/quests/hearthhall/hearth_stove.json"
-hash = "960f440c2216470eec8c828c0d3d68cb823f5a9b3608d13240ba4beb8d389a8a"
-
-[[files]]
-file = "config/heracles/quests/hearthhall/hearth_syrup.json"
-hash = "f66d74350e8f9f100d206213c2a5fcdf12671e4c9335dda69861cfdcf4e366c5"
-
-[[files]]
-file = "config/heracles/quests/hearthhall/hearth_tap.json"
-hash = "b84fb215f9fb4dbbdb056cb689e319054d83c76c38be12709cf4b27a7f709396"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_beasts.json"
-hash = "b5f173af320eecc7733ec6d3f240966744f01e6f1082d30d9d6148275c466480"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_bestiary.json"
-hash = "f379e277c5d543ee3d3e565cb772dce0d421c24c2c0adeb5e8e81308853e8598"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_bone.json"
-hash = "3aac51f526d7dc09445fd362f59e39ee6c51ad8358f81c66dd1f5ba66a57edfb"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_egg.json"
-hash = "fce4f1f9bc0d6421b6bc322e054d62ad646bf55ffb0cd945af77dc66df39a975"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_forge.json"
-hash = "0a3231a61183416f752c2afcf191ae3712153ace1e4eb300b244c59a55811537"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_lair.json"
-hash = "165b913808e9e97062011b036ba10aa62bdbfa8f7ddd9abc1da08d581ea2b1ac"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_nursery.json"
-hash = "e5200b0b685783f37bcdf93ac33f79e0eed842840e44bf7f7d1a9040649bdd1c"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_rider.json"
-hash = "9be04f7c148abe8dfcf849078bb941236b3e6be86beb42d81c92aa5761967d43"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_scales.json"
-hash = "9f9cc9cb76a289fcee6276a1c951356cc0afad7e031614986a352ba6015cc2b3"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_silver.json"
-hash = "26fb2b85e28f41f4aeb8ca21f0a391ee8b17023e756c37c7f6ae2748f37b3afc"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_slay.json"
-hash = "56a41c66f2ec77fd9e12f0a8915908a2755944ef327a05c116e6ace7617205b1"
-
-[[files]]
-file = "config/heracles/quests/herebedragons/drag_steel.json"
-hash = "b1931fe903c6337d3d79525e669492478196bdc6622ce28a49b582c925d1e7d1"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_ancient.json"
-hash = "bfdab0769a39dd89308ab115b81768482dab8f1d794dfacf2463a49c9153cffc"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_descend.json"
-hash = "6475acb29f44403266b870256faaa63c1857ef87723c38ec76787da6e4347d1f"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_diamond.json"
-hash = "1aa135078a4b00144dac26c73e67ebe2e455017772602b20470d117f7f63184a"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_geode.json"
-hash = "744c1dd6a48adbdad95197ecc9faac27ad71c04971f3f2e4ca64206d0abe653b"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_glowstick.json"
-hash = "1dbf8058f30d693cdb4f24c2d54a92b1ee5daba1714f0dbfd1f791b058cfea52"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_grindstone.json"
-hash = "5c331e9cf2a80bdf18fad26ff7b3989badc86d30e95eb33a2626a9fff42f338f"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_ladder.json"
-hash = "30950c9f603ce17fff6fea4ad4d804bbbf21c116f9e546adddc4f06a72277fbb"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_mineshaft.json"
-hash = "4a8893c69404f31a97c94cd62ed240ee13e5b9f177ddfd2c0fdf789eb42983b4"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_obsidian.json"
-hash = "502ce903bef202beb8361ed2e7e23b8f6bca5a4801abb0832fb96e8001d5a5cf"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_rope.json"
-hash = "c7622e509e4f7c3761d26cdd568f48a14e466b7fc34e99df063c51121ce89128"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_rough.json"
-hash = "e383a76fc8e60fd77a14d32fe0edc2544ba2042c7ec36fa2c7b96f2031d22a26"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_waymark.json"
-hash = "b0385a536f4766f4e057bb6b749386a537c4e307f055954c682965dcee231211"
-
-[[files]]
-file = "config/heracles/quests/intothedeep/deep_zinc.json"
-hash = "39bb205eba63f9e9eb701b5a46dfd591f5741a068de514e7bd5ec120564cce44"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_alloy.json"
-hash = "d0bd6fe612dc26634bd6c37f7bd1ec401b5be12b13b807824a8e05999680c2a7"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_arm.json"
-hash = "41423f4c71f07beb978208c098435217fe69adaff3b277a04a63b34acae30174"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_boiler.json"
-hash = "fdec6727e00fe545b47ec4ef07070b9f8d13e0b2e938a09b29cd04345301497b"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_brass.json"
-hash = "ea3fbf3bdbe1f1699dc28dabf65667e613d2c68dca6121fe84c5dcbfb522a4c4"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_burner.json"
-hash = "9a1f0da9d891a16b7401160d8099451b5fe615413605e5cdd288c0365770c5c4"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_contraption.json"
-hash = "5f3176e37243e41df3a5d496e7cf51ce75722b223945e855e09f16aa281de20d"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_coupler.json"
-hash = "cbbe892ce076b75c8b66a6503bbcf6f3b8b1940f6a3aef5abe67aa6f1485faac"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_crafter.json"
-hash = "0186a4d18a8f39b324b8521c8fe02939298e760ef0e45c7d32e09720749027c4"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_crushing.json"
-hash = "4e650a582449ff22972df7ae6eaac85740a3be11b57f852cc48edf426d2c29d9"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_ending.json"
-hash = "c41b11025e374c72a192d67385343c00ba67ade16a402096a6ea0ba06a66a077"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_engine.json"
-hash = "c58197b654b03e866d8274b70c5754be3f6231964bdc94e32caefdf1db47a036"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_fan.json"
-hash = "a50d935df69b06729e7e2ffe6e3ab5d307c0d26402369294a8a0c36b5e28f8c6"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_freezing.json"
-hash = "3cf7ead0e910d217e1fa35f4d23ac1b18472099c531c86bac52e7bc231d78010"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_frogport.json"
-hash = "89b5e54cf558e6afdfdd361ac74ca31680204d4f3509b4aa97614c783c971176"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_gauge.json"
-hash = "50389631d688c6ae47b70edeb5bd143f6df3002dd976b4c8949ac59de640869f"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_goggles.json"
-hash = "44e90b69c43075ce566c4a6b95000ae3a3e3fbb8fbe43de5f02b201e1d3b110c"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_harvester.json"
-hash = "7fbe6a85e4467ecfbe9e5b3ede1821115924cb5a1f072c5e42cadedeb4ec3875"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_hatch.json"
-hash = "24b05f2f37014eb443112b2de50e18ba5a6cb2c997835e2165d42b6b050a56f4"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_kitchen.json"
-hash = "5d5574c1339b3384b5528299f364ac3bfb15d47c2aeb0a7222908ec440a8784a"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_lava_net.json"
-hash = "0bc78652ca0c331e2e085a74bbc8fcc7cfc4baa863794102f7ccd16f0934f939"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_loader.json"
-hash = "e84445b9e937f72f82f02d43c0d7e63b0c42f19a43a60176171fea26a05608dc"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_logistics.json"
-hash = "4a831999390ad5b1bb6fa8667bbe031d6c8c49f55654e51d108fa855cab7eabc"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_mixer.json"
-hash = "9e643f50a457b8c737be83ce37d7bd676b217ed9fe984170130526f020bc3ca4"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_net.json"
-hash = "48b6c077fcf264204a86c8c773bd637cbcbc5c3eb3fbe42163bc9e336397d26b"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_packager.json"
-hash = "68f734d663ffb8a951e878ea18d20c947507e9c65f00a29a05580a1badcaa157"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_precision.json"
-hash = "5f9c7df7e438a5a468b3f1b1cd79940a52dc43d4e9b1ab4cefe4fa41ae141033"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_press.json"
-hash = "eb6c6241f912fc3e05677ec9c1f69a05c879f710fea7f6637bfcaaabade102dc"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_roost.json"
-hash = "17b0ab5758735f146bbfbcbae7121b9e2d1d676c4d87e20cddaf6120fef9c6e9"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_station.json"
-hash = "ac24a0282e7be03848bd42d22c2f1d4d6f9fd19e7101577acb3233b6ff331a87"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_steam.json"
-hash = "7069261074d6cc446ac488da0ee705a9321c17ba645d7346f7a5ee17707ed2c3"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_stock.json"
-hash = "84f8d27e35e1f610c9e9b89dd899a8f0b6320f9cc544204d136dae879213a650"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_torchworks.json"
-hash = "821df152ed3374414ca112fdc4fecb463fd9acc9eac2af33058f201c83464487"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_tunnel.json"
-hash = "c8c01cb208f03aae1aba59b160c4edca34aa1e05a79f7f4d86e5fe2d6450344a"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_turntable.json"
-hash = "afa16ab40a97796f31c2e76854cb99693ddece1cb5687b8a1220f06112ad3614"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_vault.json"
-hash = "3d5e1ed8cf6499aa7020b03a8915fb5c7c5fedd74dd9057f3f778ace39f087db"
-
-[[files]]
-file = "config/heracles/quests/kinetics/kin_wheel.json"
-hash = "bb5449b3c469ebb964cda7c7673808d9d784ae8cf8200fcb2366261dd09acdf4"
-
-[[files]]
-file = "config/heracles/quests/media/hexal_everbook.json"
-hash = "7cbd69d7c965d327d858d100ab5b0ffb127eade3de5041632bc205bd68ebca32"
-
-[[files]]
-file = "config/heracles/quests/media/media_akashic.json"
-hash = "518cb687c9ebccb9f84af3463491f9588ff566300a7a8ad3ed502f3139547f0f"
-
-[[files]]
-file = "config/heracles/quests/media/media_allay.json"
-hash = "caf2f3440e36eac1ad659eb42356c6f1a8f216b1d74d84d74126c8353ada943d"
-
-[[files]]
-file = "config/heracles/quests/media/media_artifact.json"
-hash = "3f0a3efcd5d41f8ba6bbab7e175809c3989dffc659a71fcb148ab20fff9940f1"
-
-[[files]]
-file = "config/heracles/quests/media/media_budding.json"
-hash = "880c1a4c76522e9ac255b8fbaa9405763583affb475f251a0c6dcb32ac49d794"
-
-[[files]]
-file = "config/heracles/quests/media/media_charged.json"
-hash = "36ebb5f7ca92e9843bd92703804a70c96b13776b0d6e24851bb96df8b5e13160"
-
-[[files]]
-file = "config/heracles/quests/media/media_cypher.json"
-hash = "7023aa40bc35cbca2ba463faf176445c1dac439a584a5fa18aee8a17e065270f"
-
-[[files]]
-file = "config/heracles/quests/media/media_dust.json"
-hash = "f5a990103abab54d2042982df9986cc6e4de54ba7fcfc3a1347bb2d69f6e45f7"
-
-[[files]]
-file = "config/heracles/quests/media/media_enlightenment.json"
-hash = "0d49f2fcc328956ab4d82c9f20cac17ca70c12b86fa64a5921db7ff8891d0090"
-
-[[files]]
-file = "config/heracles/quests/media/media_focus.json"
-hash = "325738e72abc38a5b43c2a57d4f61e05cdc67a7ccfb22a9f4a32e90a5d3cf54a"
-
-[[files]]
-file = "config/heracles/quests/media/media_impetus.json"
-hash = "7983613b816113e39ed51d7ab3263c4ef2d7e0c247976e6a9b304600aa35104d"
-
-[[files]]
-file = "config/heracles/quests/media/media_light.json"
-hash = "5d36f708bf63bd3538a4d7984d11b9e0c5222795a6bd2d2f99bde718c531eaeb"
-
-[[files]]
-file = "config/heracles/quests/media/media_nightvision.json"
-hash = "618f4e77063b40844201d292b364fea0f130d00baf66672670b60ab9bb4d9352"
-
-[[files]]
-file = "config/heracles/quests/media/media_scroll.json"
-hash = "7acd43989ad8f52d59c0c9f0fea07395c907149193c9cb779893a54e2760701b"
-
-[[files]]
-file = "config/heracles/quests/media/media_spell.json"
-hash = "9fba882242b2495e2af6f0a7dd15819124e8134f356ff592d52485e884b429a6"
-
-[[files]]
-file = "config/heracles/quests/media/media_spellbook.json"
-hash = "5edd86bceb27153f96eac154b66730bd630bdeef460c643f0442b144c25db14b"
-
-[[files]]
-file = "config/heracles/quests/media/media_staff.json"
-hash = "0a99a8cedd5feab55ef0f909fb2f76ec8bd808378ecc6e580088398eccd7f055"
-
-[[files]]
-file = "config/heracles/quests/media/media_trinket.json"
-hash = "1f2651d8c7946fb701521d0b39506d0d4c8a0dfabd7b00d5e1bc7a88369b2297"
-
-[[files]]
-file = "config/heracles/quests/skyward/sky_assembler.json"
-hash = "939919b8b3e963398751fad5a402ee5ee597d33092794fcca6243c6de7da3b69"
-
-[[files]]
-file = "config/heracles/quests/skyward/sky_burner.json"
-hash = "b614c9bf0247b0838fdee817a3cd37d2f27797991138419b5065f7669d7b8b5d"
-
-[[files]]
-file = "config/heracles/quests/skyward/sky_goggles.json"
-hash = "841947311477cecffe12c46e2376f9710e05ce2054859c694c18721317b83c75"
-
-[[files]]
-file = "config/heracles/quests/skyward/sky_levitite.json"
-hash = "2cb7dd537865ac22ea6c94f6a1644dcc6812d2e20772579555a4a37d6b950a5a"
-
-[[files]]
-file = "config/heracles/quests/skyward/sky_light.json"
-hash = "ba9569462a1285daa4e68939ae0f0024a93e534057d8126aac9cddd75fa671e8"
-
-[[files]]
-file = "config/heracles/quests/skyward/sky_loader.json"
-hash = "1180f2c0c95868c3e18c965afa63c8cc7896474e29d1751a35d9b5e08fa688c2"
-
-[[files]]
-file = "config/heracles/quests/skyward/sky_propeller.json"
-hash = "1b9a812049f056151ed90ba3e0123002e50e826297195a86e7f4f5cdf05eb869"
-
-[[files]]
-file = "config/heracles/quests/skyward/sky_scout.json"
-hash = "b7d3b323b60709da6572c29a8d10cab42db814e1582bf67e58122707f12f6f1d"
-
-[[files]]
-file = "config/heracles/quests/skyward/sky_steering.json"
-hash = "ef4934c931e81c6faf2d22ffa0e01ac3d5954a3f1e2387dade406c33abfe4a80"
-
-[[files]]
-file = "config/heracles/quests/skyward/sky_wheels.json"
-hash = "4096054f03659311644ca05c5b9a3928ebfab9c29a3b93561efaaea11b70d428"
-
-[[files]]
-file = "config/heracles/quests/theend/end_anchor.json"
-hash = "109d6e15f103153e01c787e811fe296b5b3402b4de3a73b529e58fd933511fb3"
-
-[[files]]
-file = "config/heracles/quests/theend/end_breath.json"
-hash = "414f55815f6bb39a51dda5eda15bf06c7e81815876d47cf69fa6923c52d6d23c"
-
-[[files]]
-file = "config/heracles/quests/theend/end_city.json"
-hash = "2a59aa8bd4b6650a09a10a911276a093f7f1e8322bc3041fe520d91a434d7d19"
-
-[[files]]
-file = "config/heracles/quests/theend/end_dragon.json"
-hash = "acf25412a1a6d45da9898147ee3ef94d0f4102bc1ef18237908177a4bcf8fc76"
-
-[[files]]
-file = "config/heracles/quests/theend/end_elytra.json"
-hash = "95ce0be577719fb98f530c70b166a2d60f91c8ab7e198959b7b295401d5619fe"
-
-[[files]]
-file = "config/heracles/quests/theend/end_enter.json"
-hash = "45366bb45758ad6466e8ba4132dffe8edc6b244feab741af9f202daace478be7"
-
-[[files]]
-file = "config/heracles/quests/theend/end_gateway.json"
-hash = "9a3ab6b6da8cb6fabbe84827f249b60b73458a9950b1fe7127f76a82523f7a84"
-
-[[files]]
-file = "config/heracles/quests/theend/end_phantoms.json"
-hash = "df0aa34c550f495ee35bbcfe867a8398c2d3909e58c7ac86d47ed20059297512"
-
-[[files]]
-file = "config/heracles/quests/theend/end_void_fish.json"
-hash = "5ba15f6daf77ec7210121322e9e534b7eb4a9a25b02a6545f121b59619cfca50"
-
-[[files]]
-file = "config/heracles/quests/thefirstnight/night_backpack.json"
-hash = "1771ed429af1debaea9d27ff4df0aadee7b7f7a14f594db4deb5c13ec7f0804a"
-
-[[files]]
-file = "config/heracles/quests/thefirstnight/night_bed.json"
-hash = "b5bc5cf2d6fb24f27fe3b0545f2963d3942f8878cad7bc3b43754644777e88d9"
-
-[[files]]
-file = "config/heracles/quests/thefirstnight/night_bite.json"
-hash = "39ef2da813ebcb8636042b5d6ccae6e3cd364c0b83cf3e2e3209017d14b0f1b4"
-
-[[files]]
-file = "config/heracles/quests/thefirstnight/night_charcoal.json"
-hash = "280948bbe37014ab969312555a1c5bab0e68e4e931d2b2dc5660aa135c69a0ac"
-
-[[files]]
-file = "config/heracles/quests/thefirstnight/night_eaten.json"
-hash = "c84e00812701d0b48590d0801ae1862587815065a6ad510139358604c0fb95f4"
-
-[[files]]
-file = "config/heracles/quests/thefirstnight/night_grave.json"
-hash = "a41dee225f4223061b26e5b68992214e4db33e1c418d24a0b93dbfb850e4efc4"
-
-[[files]]
-file = "config/heracles/quests/thefirstnight/night_hardcoded.json"
-hash = "f92bfe72aed999514f50bbec456b1b68581fb222c6509547940cec7da8772a42"
-
-[[files]]
-file = "config/heracles/quests/thefirstnight/night_lantern.json"
-hash = "3423ec01b2040c427ae2585b2a8d7b49184525c739f42cb06c1da534d466a074"
-
-[[files]]
-file = "config/heracles/quests/thefirstnight/night_newmoon.json"
-hash = "a99b497b24c52f07f65d8a2740071f0089085d86880d07ba3fb85062aff0bba5"
-
-[[files]]
-file = "config/heracles/quests/thefirstnight/night_torch.json"
-hash = "873ca624378198ac8dfc72d18d179139b077f5e9a0944bbcb5f32ff2c8e14d14"
-
-[[files]]
-file = "config/heracles/quests/thelastvillagers/vill_breed.json"
-hash = "57e15e06df37ffb6779ad0caf481c6c9360c06336ce2a5048a8fcd8ce2a15f30"
-
-[[files]]
-file = "config/heracles/quests/thelastvillagers/vill_cure.json"
-hash = "d5c07c48a97af952fce59cb9e8507de19f15aa009617ff9def789a0f2ffb2a0b"
-
-[[files]]
-file = "config/heracles/quests/thelastvillagers/vill_find.json"
-hash = "8b5bad9702e55224303cd86bac640c078088a1979b0fdc99eceaba254e174ea2"
-
-[[files]]
-file = "config/heracles/quests/thelastvillagers/vill_level.json"
-hash = "9b8bb24076fc73fec92c26a0f7b01d161e8f5c782933756648fe375eeeea7202"
-
-[[files]]
-file = "config/heracles/quests/thelastvillagers/vill_light.json"
-hash = "9c52c231ed8ab103382dc187c9c70a5f0d3fb57295df3b92b1bb0a9a61d2cd22"
-
-[[files]]
-file = "config/heracles/quests/thelastvillagers/vill_master.json"
-hash = "d95388b8e13d147dc0d8c019bdfd0d624218007e8d110446f71364888c047bba"
-
-[[files]]
-file = "config/heracles/quests/thelastvillagers/vill_trade.json"
-hash = "8970352ea1a269e9e6ff3e1a0a7395665aa38a117b96ed5c29339a224120aa37"
-
-[[files]]
-file = "config/heracles/quests/thelastvillagers/vill_weakness.json"
-hash = "f2aa5f977714defff876cba445d43fcb2fa758ec6ef16d7755540b175f1c34d2"
-
-[[files]]
-file = "config/heracles/quests/thenether/nether_bastion.json"
-hash = "807572ecb44ff92386fde2e04fa0d62e19600205cefd50011c5e31ce64c09fca"
-
-[[files]]
-file = "config/heracles/quests/thenether/nether_blaze.json"
-hash = "f9d2a8df8b72f4307701b4a9cdb82031af60277e226f360c2ee75899201d2740"
-
-[[files]]
-file = "config/heracles/quests/thenether/nether_enter.json"
-hash = "fc632825d5a465e4ce29433d7e78b4dc412bf16255b423a407237e74d4a9fa39"
-
-[[files]]
-file = "config/heracles/quests/thenether/nether_expansion.json"
-hash = "5bd23cec46e4d35cf0f3fb210b59df6508f323e9ceb8a012fa02c669db7563ca"
-
-[[files]]
-file = "config/heracles/quests/thenether/nether_fortress.json"
-hash = "7a2695a5f8b23a282ed8424fdf248dd56f408d53deccd3d37182e01635a66c5d"
-
-[[files]]
-file = "config/heracles/quests/thenether/nether_lava_fish.json"
-hash = "2445b69ea5bfc709e9db0b3e3c21f2f5545a8f28dfa7aa13a852240eff48fc21"
-
-[[files]]
-file = "config/heracles/quests/thenether/nether_safe.json"
-hash = "959a5f950ea2854ebacdf7ab3e8a872e809b7363b158585831e25bf2184381d6"
-
-[[files]]
-file = "config/heracles/quests/thenether/nether_wither.json"
-hash = "e07260ee837c8be339770d57d88eed58652e44583682e237980d9b437685d4df"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_black.json"
-hash = "dacfad7c395ea1d50aff59e988d505c264886a13a633e484f6565ddc90f4fe99"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_cold.json"
-hash = "ac4b0e70bb74d22ed100f15a6a1db51a1dce93ca2542b4f79508e44610c95724"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_corrupted.json"
-hash = "4c045653b4fefd6a95a1e0abc7c88a7410aa55a2aad36c9b1b3bcc4a951037ab"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_cryptic.json"
-hash = "043ec0f3fb75989c4898efe54cf940074e93864a4190b80edb9f17be38dbcc36"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_cursed.json"
-hash = "f8bbff09b63b6e1d82a656823f36bb15c446d99f4a73f503414feedfd8cd2665"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_evil.json"
-hash = "f7e9a2d8684b4b5540666423c3d3be687ddd48d981a311af3d422416b3fd0c34"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_exotic.json"
-hash = "b888eed81450a8bbaacdf441f4bf4718e4ed295e53d47a721c08560f06d779d1"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_guardian.json"
-hash = "c9379c1836321d8fd13c6783e5c45c72541dfb8cbd77159de943813e6b8afdc5"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_lost.json"
-hash = "6a3992bd8d9a56424fde8a95162438844d92088a8728b5d2ca1412aceb228823"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_magical.json"
-hash = "36b431376797ebe9809feed8a997041dadd465560448b90d4b10daba92142e99"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_nether.json"
-hash = "4085dfc7c0b473193396618ae791d7d4857d82fe26b2508498d9bf8bbe1cfa61"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_old.json"
-hash = "d47e0ab5fb7df15308740f61e3ae2532f7d2fd35db1647ce92dcc4a7af8f97c4"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_road.json"
-hash = "e440253bcf96d84e006d6193cc0bcb7584f70d2e67e6178a81579db18f09f9b0"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_rogue.json"
-hash = "8f7f9f73ee3053a0a9c5e27f12806ff98327bec642850c5c465b27bfc7e199d1"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_twelve.json"
-hash = "dec79bfa1f79aa50e64a41a166541f6c44fba14938121e8791479fdd16231ae0"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_undead.json"
-hash = "6345e1422f2e24995d97365c91766fb02941d22075ae7c23874974619b56b390"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_witch.json"
-hash = "66aa3f0b1e4b4ba73c797dde11eaf22b2b36f64489513ce6322e81154c484f17"
-
-[[files]]
-file = "config/heracles/quests/theroadofeyes/eyes_wither.json"
-hash = "a0e8c3faad4098e9504d25f70244f7617abfdd528f5f4003f9fed4a0c4cf1b1d"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_accelerate.json"
-hash = "4f69fb4ede231c2376fa2a423a730b31993fd4b1eaada31584f3de44e28576db"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_cyclic.json"
-hash = "3c37a883eed9d0bbd038148ab63a709b52e52edfa4ea3009ce9718b402ef3a99"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_familiar.json"
-hash = "174070683b66873a86f98ab8af39f334b16b3484be19d85b9afccfe244c0d531"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_filing.json"
-hash = "4b634c356f54e748d478e7633b91741d1eba438fe3d40c8e9073d168e9e3d8ef"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_gates.json"
-hash = "f88fab6959b395222e22ffb62573e30d70338f51c68fe0776f916b878a637a44"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_lamp.json"
-hash = "9ffa384362f8f4eefbc3b6a8b46ada841536059bb95607cd44723ea19db3e785"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_link.json"
-hash = "09517d02ff2ab38bc27c57ce79af9ed4e96106c413778d8f60ba3d41fd4ebe3e"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_mote_craft.json"
-hash = "075f6984dd6df053f99ba6d7ca98ba651479c7edec611e40a40974ecfa2d3156"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_mote_trade.json"
-hash = "3267526f6812afaf49c8e5fe1bd493fd9a147c4198e52005423149d69bc867cd"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_motes.json"
-hash = "7a20acefc7652091cce32d98af2ab2b8afb5ad47dfacd43879ed5546ab85ed39"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_nexus.json"
-hash = "1e600d223b05c71235c2c10ba5417387ef79c9381ba012f473b9919bb9dce3fc"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_relay.json"
-hash = "08214bc4d65d6f4693062ea7e233c6db9e0cfc462171a33c4a061f7163719d4d"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_slipway.json"
-hash = "6a55ec8e60c2dc4273107835f73160ef961f8c66710295c26e290de6a5c4d72d"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_smelt.json"
-hash = "001361256ddc67879ab0e5f3127075257e9ef595b4ebe98985c8da39fe8facdd"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_tending.json"
-hash = "184b3ca5fc68691562453f80d1ca5895cdf413998fd6dac6e60d393801f0dbe7"
-
-[[files]]
-file = "config/heracles/quests/wispmote/hexal_wisp.json"
-hash = "ccce79f36be7415db32a24ea9cae3f72bcc4aae9ba4048cfb934cb82de7b026e"
-
-[[files]]
-file = "config/heracles/tutorial.html"
-hash = "447d790979e74b8e4a3640e0edf032ccd503887df3b5a447aac43a0316c13e6d"
-
-[[files]]
 file = "config/iceandfire/iaf-client.json"
 hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
 
 [[files]]
 file = "config/iceandfire/iaf-common.json"
 hash = "687733d692b8d933bcfbed33feb634255f19de1a45c6f022b1f60ac5415f4179"
-
-[[files]]
-file = "config/loconautics-server.toml"
-hash = "b01a1c783987cda7e99cb6d4126f3981743c12f30b88b96dd12d70eb16c2ab86"
 
 [[files]]
 file = "config/nomansland-common.toml"
@@ -766,7 +50,7 @@ hash = "56a2a5990718e030f0c2256ee2f9f68c8659923f261cfd48871b195692ef110c"
 
 [[files]]
 file = "config/serilum/starterkit/descriptions/fairy.txt"
-hash = "b20a171f6112369544e8211fc7f2db9c70160041d3e88c0d66a38c16ab84b349"
+hash = "bb790cb9522f5760b6ae71ad8367644bfc866d6011a8786ff82bf073e811a31c"
 
 [[files]]
 file = "config/serilum/starterkit/descriptions/wretch.txt"
@@ -774,11 +58,11 @@ hash = "3c6d11faebadca33e24fb1d2ca038a86542b90dace54cb71bed990009ffba7de"
 
 [[files]]
 file = "config/serilum/starterkit/kits/adventurer.txt"
-hash = "d63407dd15bf3757900e9813064b7ea2a0560e884792f58252aa2dcf5225ed12"
+hash = "eeeb28fd60076775455a1023e197d7f663049b486612fe8fdc2a2812b397f5b3"
 
 [[files]]
 file = "config/serilum/starterkit/kits/fairy.txt"
-hash = "990e79fb7b7606bee423d7bb103ba54c1e5f27cbf7fbb5b41f77fac7ce8e97bc"
+hash = "6f15485e38517be9e424fda987f725dfeb2a3805f246f044037a8157886f7461"
 
 [[files]]
 file = "config/serilum/starterkit/kits/wretch.txt"
@@ -795,15 +79,6 @@ hash = "21637d8c2986c8e786ef18c1cf974f1406127cdf0860122174b2d12dccdee1bf"
 [[files]]
 file = "config/trinketsandbaubles-common.toml"
 hash = "7503a0ba1fa8413fe6b90b5c0051b8108cd13b1870a186ab586c3ad3b8cc4c7e"
-
-[[files]]
-file = "config/xaero/world-map/server_profiles/default.cfg"
-hash = "5dd1eb6423864b236d309ee9ccd4833df17de81a6bb8ac86e42a21e5b554de23"
-
-[[files]]
-file = "heracles_options.json"
-hash = "3e156dbb364cc78c21f18916e32c6c0b922f16799d686a7f83ebe976505bae91"
-preserve = true
 
 [[files]]
 file = "kubejs/assets/hardcoded/lang/en_us.json"
@@ -842,16 +117,8 @@ file = "kubejs/assets/hardcoded/textures/item/staff/willow.png"
 hash = "c1c0536d1a425fcb2a34a16d80d2d5d596aba416f820b782126db3ba193c616d"
 
 [[files]]
-file = "kubejs/assets/heracles/lang/en_us.json"
-hash = "247b110043f9547fa3f081aa1c50d0a81150831062fb100e9399e700fca0b0e1"
-
-[[files]]
 file = "kubejs/assets/sort_it_out/sort_buttons/reliable_backpacks/backpack.json"
 hash = "5be0192a43b21e8ddff0bf1040d4e5eec11be690f169e658d07b742d4567c01e"
-
-[[files]]
-file = "kubejs/client_scripts/hide_trinkets.js"
-hash = "e6c32183bbbe731aabdf22b369a3faa00067e96c7d797d3399af7b90b24e6401"
 
 [[files]]
 file = "kubejs/data/akashictome/advancement/recipes/misc/tome.json"
@@ -862,8 +129,16 @@ file = "kubejs/data/apothic_enchanting/recipe/infusion/budding_amethyst.json"
 hash = "a738bbd6cddb3a33ddeea502a803f3bb512c17d06e7a90ccd284aa9a80788091"
 
 [[files]]
-file = "kubejs/data/create/worldgen/configured_feature/zinc_ore.json"
-hash = "2fd0cb6fbab81dd742f3e761db6058a2251415905f73f17285f49f3e29e1b538"
+file = "kubejs/data/artifacts/curios/slots/hands.json"
+hash = "a5d3056fef888d341014a1739e885c35c55a1b3c8c3cf810916edbbe9eefd123"
+
+[[files]]
+file = "kubejs/data/cataclysm/curios/entities/slots.json"
+hash = "5b83e637c8c6f5f860d1a38d938450a3645aceae320b9856a14e6a18abafd959"
+
+[[files]]
+file = "kubejs/data/cataclysm/curios/slots/hands.json"
+hash = "f18e9de7379f4a6aae97140f786b404af733d206831d2c7a4170a7831269610f"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/caving/glowstick_thrown.json"
@@ -962,36 +237,20 @@ file = "kubejs/data/hardcoded/advancement/hexal/wisp_use.json"
 hash = "3f90d090dd9bd80fc0bfd04c3211cd7f1ffe6ed3913271375b7f5c991b88c055"
 
 [[files]]
-file = "kubejs/data/hardcoded/advancement/journal/casings.json"
-hash = "820965dc2dad8700eb45739400a845155ee759a19364f185915850ef425778d6"
-
-[[files]]
-file = "kubejs/data/hardcoded/advancement/journal/industrial_iron_sheet.json"
-hash = "6b9f05b62c55d3080c5cbe5a9af0eb463e2b395304c60aea942055019a6a98f9"
-
-[[files]]
 file = "kubejs/data/hardcoded/advancement/journal/infused_shelves.json"
-hash = "8ffb57f3ec656cf66965ce3a2e3f7fc86c74702fa6a705d6f5124d9bcfff5c0c"
+hash = "cef92fc1c5f66d479e9c42dd1e64801b7700d7dfd79c798dff5d8550b9b75a4c"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/infusion.json"
-hash = "d7ba7b8d80da2fde066c5408469445021735d00d9038b9fd6f78344041958490"
-
-[[files]]
-file = "kubejs/data/hardcoded/advancement/journal/precision_mechanism.json"
-hash = "9fce65027db96eba024a7933081f0d24ffac762e15bfee7ddacc44a247678e27"
-
-[[files]]
-file = "kubejs/data/hardcoded/advancement/journal/pressing.json"
-hash = "e930bee5d20ea341d8d2407346d9de4a0f4345a45f056d2fcd2cced8070ebc93"
+hash = "c24e69bb73b208cc7a33a7960b1aa803e633dfdcebad5fb03e9a62933dce2c57"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/tamed.json"
-hash = "d240b0f2c878fa321e2118cdf3724b0261dc2d1445d6a6ba952b82e8bf7f8012"
+hash = "b9c1fbbf1edf125746b312d3419ca051c339fb6c8b7993f50530451e6538f726"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/the_dark.json"
-hash = "ec6aef6e7f0530e1d302d2a4a055a4dc637e7d6b1020c0c20c0191ab02e3e898"
+hash = "206ccc0d179ba966d5623d4deb9f7c721e977fcc5d9164223ffdb467302c1808"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/recipes/misc/hardcoded_guidebook.json"
@@ -1042,6 +301,78 @@ file = "kubejs/data/hardcoded/advancement/world/new_moon.json"
 hash = "53ff5d7ba3d7e195c561c7a87f82ddd14fa645acf79aa46c4abeb8535bb770ea"
 
 [[files]]
+file = "kubejs/data/hardcoded/loot_modifiers/boss_trinkets/amethyst_crab.json"
+hash = "81dd8b6a0afdfe984c6a9c0f66cd4fe7ea4d34a2a3c3e48952f98bfd07487a8f"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_modifiers/boss_trinkets/ancient_remnant.json"
+hash = "12652e32ad35aa832d5259ed271c810a5005e59ceab5edaa16a30da593e316d6"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_modifiers/boss_trinkets/ender_guardian.json"
+hash = "0f2f3610c38291302429e82cb6b124219efdddee96d22acd285896a4e2612dd6"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_modifiers/boss_trinkets/ignis.json"
+hash = "d754677a5b4777af3da6a96e66ee89b6c6ec5e204465fd2e4e40eb8f66b89a9d"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_modifiers/boss_trinkets/maledictus.json"
+hash = "d3e5d19a57a6fae40f555df30c660e3dd05cdba7d2107e8ee219be0491ccd5cb"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_modifiers/boss_trinkets/netherite_monstrosity.json"
+hash = "459cde754d6ea4f725e936e75c7ea366e6ec6f790db4f86f1f5d8f5121c23082"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_modifiers/boss_trinkets/scylla.json"
+hash = "07c99f2663f0019081cc8e3043d83ceb3bd8e90b6f6dda06515dbff2a0fa7413"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_modifiers/boss_trinkets/the_harbinger.json"
+hash = "4ba195a025631843e49ae82812396da10ae3554516f1dd2c87093fea54eda7ad"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_modifiers/boss_trinkets/the_leviathan.json"
+hash = "45ce62923a4684b08168dc799787a57538d8d61da2bda6ce42242820630f57fe"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_table/boss_trinkets/damage_shield.json"
+hash = "8a83112622b54ed8199cab16f27894a6a03f9f9f58dccdb5170ca613dd9e9455"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_table/boss_trinkets/ender_tiara.json"
+hash = "5ecfbe4ca972bd8c3cbf11c82d4f3abe5ea532b09027af83795ab5b9d3a82d61"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_table/boss_trinkets/faelis_claw.json"
+hash = "abcae97985c5f1e2ccd4038dd4031df9e57fd3e45b1e8c24d1a8babbbcdaa6c6"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_table/boss_trinkets/greater_inertia_stone.json"
+hash = "f578b560734a53990a7dfb0052a58bf47dfe0eb6455252d4297f98419ed7a896"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_table/boss_trinkets/inertia_null_stone.json"
+hash = "ce440ca36889dcc11bc916b907ed492e46507e8c048afa41e77bad285a2895ef"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_table/boss_trinkets/poison_stone.json"
+hash = "ef16a7debbeb7959a8c83d564b73891c91b94485d196140d60f95b9ee39dad4f"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_table/boss_trinkets/sea_stone.json"
+hash = "dabd8362095cb09c91b36480755df4add8bcf3aab317d7f220430629807da3bc"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_table/boss_trinkets/teddy_bear.json"
+hash = "575ad46c9995179237baa815db2b3e143d35211b5d18c71cb254a9a4e03371d9"
+
+[[files]]
+file = "kubejs/data/hardcoded/loot_table/boss_trinkets/wither_ring.json"
+hash = "d4394917f2497295da9a6e9948f3dc88dc0f577b69597cfbbc5fba34bff46ef4"
+
+[[files]]
 file = "kubejs/data/hardcoded/recipe/hardcoded_guidebook.json"
 hash = "2e1b6204854e68c2296e7799f7d7e402b024dd628ad62f3b3475d2f7b916829c"
 
@@ -1068,10 +399,6 @@ hash = "8ec429f5250836ced5d8f80c0184e7f0d07513fa5de0b091514ec05058ebffe1"
 [[files]]
 file = "kubejs/data/hardcoded/recipe/staff/willow.json"
 hash = "f46dc1aece5541391967d6fa54646080efe3cff6f11b9cd7337dbbd31cd43889"
-
-[[files]]
-file = "kubejs/data/hardcoded/tags/item/small_combustion_engines.json"
-hash = "72e3bbda63938f3c4bf1fe0a8654d4935bae0a8c19b5d57aec33ecef01ad1ef8"
 
 [[files]]
 file = "kubejs/data/hexal/loot_table/blocks/relay.json"
@@ -1166,6 +493,10 @@ file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/mineshaft.json"
 hash = "ca3e10054f6a8fbbc977a15ef677b2a302c5144ba792d161b443e9759b888d4b"
 
 [[files]]
+file = "kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json"
+hash = "8e3e18258225fe4bbe67364a4ed4abd3487d10f3b73e8f0392e1fab55f64aed9"
+
+[[files]]
 file = "kubejs/data/nomansland/nomansland/worldgen/ore_vein/coal_vein.json"
 hash = "638e65b6ddd3a7afe8badb30a3ec6f6cd8f4362755ad34ba91315f6b441d6e9c"
 
@@ -1190,32 +521,16 @@ file = "kubejs/data/spelunkery/loot_table/blocks/andesite_silver_ore.json"
 hash = "c23069675bae0abb74a160ae9214d2e1ae61d84d3e80dc277cea8f9f1c8a4e7e"
 
 [[files]]
-file = "kubejs/data/spelunkery/loot_table/blocks/andesite_zinc_ore.json"
-hash = "b36adca8221862ace0caf2981393442cec49076855b4ff119788911f0069c7ae"
-
-[[files]]
 file = "kubejs/data/spelunkery/loot_table/blocks/diorite_silver_ore.json"
 hash = "123371ab913cd1a919003c4b7db9ba014e85e25e1bb5b21bdada53aa1b886849"
-
-[[files]]
-file = "kubejs/data/spelunkery/loot_table/blocks/diorite_zinc_ore.json"
-hash = "c411dab93069c450dcd99cded790cbcf4bbbd272f82115501cb30a6d041cbd16"
 
 [[files]]
 file = "kubejs/data/spelunkery/loot_table/blocks/granite_silver_ore.json"
 hash = "ffd328d729e44d7ae291b7c857765fdac09d9486cbc722870133b68aa1272837"
 
 [[files]]
-file = "kubejs/data/spelunkery/loot_table/blocks/granite_zinc_ore.json"
-hash = "3b68e278c65358cba205fc1033bbbfa7d73bed069173ff10c6122505a5088052"
-
-[[files]]
 file = "kubejs/data/spelunkery/loot_table/blocks/tuff_silver_ore.json"
 hash = "d961d3328e774cc64b3e5666c477ed1f4caa1962c73a811ba71e7bdcbab10c85"
-
-[[files]]
-file = "kubejs/data/spelunkery/loot_table/blocks/tuff_zinc_ore.json"
-hash = "c9a226e331ab898947497df29fc9757b99a7f8b8a0d8d4f588c7444b365eeac8"
 
 [[files]]
 file = "kubejs/data/spelunkery/tags/worldgen/biome/has_dirt_noise.json"
@@ -1242,36 +557,32 @@ file = "kubejs/data/yigd/tags/item/natural_soulbound.json"
 hash = "4fec92cfe45b2b3d2aad5b73b0d29bd5e8191d60a0547e53a8b973346384bd89"
 
 [[files]]
+file = "kubejs/server_scripts/cataclysm.js"
+hash = "724ac6627a90e0e334bc932e55279251bc5060bcdc396d5a5918ed2b0a359f3c"
+
+[[files]]
 file = "kubejs/server_scripts/hardcoded_quests.js"
-hash = "78091c30b6e0c9ea00cea5eec7133d92c06aeb3c6234bb1f43d84bfee11fe0e3"
+hash = "308dda18d019d6d31f88525818f07154848219502be06a47dc3114ebb3eb4039"
 
 [[files]]
 file = "kubejs/server_scripts/nml_dream.js"
 hash = "fade56aebbcaa58b6d90f5cbfd52a23c0db11d00cce86d612fcabea259260bd7"
 
 [[files]]
-file = "kubejs/server_scripts/spelunkery_ore_crushing.js"
-hash = "1759dcfd21962908c5d957146b56ea74852c3b2493d6bbb8e1a415898dfe254c"
-
-[[files]]
 file = "kubejs/server_scripts/starting_kits.js"
-hash = "605da33b0f02d1a8476c9f6cfec46cbb32c980e8f9435eb6bfbbcf14967fac93"
+hash = "04e64392a2c3f1d95a375a4993f0e148912696e0e9ac67ee04fe74064791f3d0"
 
 [[files]]
 file = "kubejs/server_scripts/trinkets_and_baubles.js"
-hash = "00450605cae36ff10a42c518140c4471c5c60979e5684336b854c3e31ff23bd1"
+hash = "0918a04e0b2f96d96e8678e8f5a1e315d31832b54dec7a186c4a7ec1609e78e2"
 
 [[files]]
 file = "kubejs/startup_scripts/hardcoded_hex_quests.js"
-hash = "174df11580bacac5e11d6838e5e3290ac1976b7fa4622b0057a75a0c00bd6252"
-
-[[files]]
-file = "kubejs/startup_scripts/hardcoded_quest_book.js"
-hash = "f655204784416c2e23601b16490c729a7e5199cab976f7b0faa6844888f463ef"
+hash = "b6f9a28836f2addd0dacb8eeaff35acedb85cbbbe6f147f6e24004d0c097e6b1"
 
 [[files]]
 file = "kubejs/startup_scripts/hex_staffs_nml_woods.js"
-hash = "3cc1a0652433aedcd26e9820595554647d61ef2d99fa79d3b610f7c087180c2b"
+hash = "3e8dac5fbfb72328f18fc6d1e01978ae52dff6a3b102bbf9b3a6f2126960a09b"
 
 [[files]]
 file = "kubejs/startup_scripts/hexal_everbook_fix.js"
@@ -1279,7 +590,7 @@ hash = "cea7c4a4875d859951767740c57fdc4cff1b0351a621dc3d1b62db56a7c42f64"
 
 [[files]]
 file = "kubejs/startup_scripts/spelunkery_silver_ores.js"
-hash = "a4745c3692e0be704d33e9345bdafdecba05a27f4aeb3727aae63acb40f66d53"
+hash = "a42f312bc61d2cca78f37fe0a683294fbcee91c1d9bbc154fdb7aff76245a609"
 
 [[files]]
 file = "mods/AkashicTome-1.8-30-loopfix.jar"
@@ -1289,6 +600,10 @@ hash = "b2aef1a34533a4b6c0bdb0068ea23b873e45b3e865b4ec79f66de842b70e321e"
 file = "mods/ambientsounds.pw.toml"
 hash = "1801f6f6bf0bd7eaf33544c0ad137f9162aa35239a030efe29a899f5c28bddfa"
 metafile = true
+
+[[files]]
+file = "mods/antiqueatlas-1.21.1-8.0.1-neoforge.jar"
+hash = "0128868830189a490f2f667dff8bf150e121f9711c7a7c07c4873a232b89c675"
 
 [[files]]
 file = "mods/apothic-attributes.pw.toml"
@@ -1308,6 +623,11 @@ metafile = true
 [[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "21347d7f9c96cebacb7238dbef2670e2906a11572606016c8184e9485947dacc"
+metafile = true
+
+[[files]]
+file = "mods/artifacts.pw.toml"
+hash = "416b7f130791397fb2ceb9e89ce3fd0e870f207c8e40b759c069cb58b7544314"
 metafile = true
 
 [[files]]
@@ -1341,41 +661,6 @@ hash = "aa6f2fc762ead8db113ef926d57016c37cab4bfd2664be46ae57b87e965bf00c"
 metafile = true
 
 [[files]]
-file = "mods/create-aeronautics.pw.toml"
-hash = "e30b34d68d306510bf7925c88a1d01201523040a432e780d1ef3508f63f1c77c"
-metafile = true
-
-[[files]]
-file = "mods/create-central-kitchen.pw.toml"
-hash = "3752b1dcdfebbb1e79c97c847095153155d64636576a9c0ac11ffa6506c62922"
-metafile = true
-
-[[files]]
-file = "mods/create-dragons-plus.pw.toml"
-hash = "dcbb37e828a2f915e64a2ef839a742761a553a2e3b923b000ffba95db7503ac3"
-metafile = true
-
-[[files]]
-file = "mods/create-integrated-farming.pw.toml"
-hash = "c9506b73dff84761324a0248757ebe255164a8c92f759360a4191e53e6228466"
-metafile = true
-
-[[files]]
-file = "mods/create-power-loader.pw.toml"
-hash = "d1a7402cc94a8a857d380f68bb9a19d8981a2b3223068a53d9054e97232f4167"
-metafile = true
-
-[[files]]
-file = "mods/create-xaeros-map.pw.toml"
-hash = "34fc08837336e7f5b3e97b43fc0f8df9dfe4456f764bcae2c9736413d2454205"
-metafile = true
-
-[[files]]
-file = "mods/create.pw.toml"
-hash = "b9aaadff5300ec35b0f4b62f9d9f5cd08aedf0e6c9ebd8d746b06dfd8a755577"
-metafile = true
-
-[[files]]
 file = "mods/creativecore.pw.toml"
 hash = "1eb81b032d31a3e8985cff247e8318dce7993883c32f6f2a37fe0011e16f4105"
 metafile = true
@@ -1383,11 +668,6 @@ metafile = true
 [[files]]
 file = "mods/curios.pw.toml"
 hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
-metafile = true
-
-[[files]]
-file = "mods/distraction-free-recipes.pw.toml"
-hash = "925c4770b4707327808b70b4dad5de1e3aff6a5ef7bdc8dec91d6c1456ef79bc"
 metafile = true
 
 [[files]]
@@ -1451,7 +731,7 @@ hash = "c92805f56e964ed6796891c2947752f8c9f1807654a1a7f22f207633c3e94a30"
 
 [[files]]
 file = "mods/hardcoded-1.0.0.jar"
-hash = "084ce80062127c097822b401d60263bedc929b726c68a50a32211733a389666a"
+hash = "fa4b8f53f1000dae30d1f5ac5d678b79e3624dcad57741f06d1c151cd2482261"
 
 [[files]]
 file = "mods/hexal-neoforge-1.21.1-0.3.0-4+1.21.1-neoforge-motefix.jar"
@@ -1487,11 +767,6 @@ hash = "750f4b552490779af147a9c70a558ab2aa1cbfd8331d5ad69efefa099854dfae"
 metafile = true
 
 [[files]]
-file = "mods/jei.pw.toml"
-hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
-metafile = true
-
-[[files]]
 file = "mods/jupiter.pw.toml"
 hash = "3f44721c554a06b9e922c6102bed6402fed57d6d340de0299ee4237544724c48"
 metafile = true
@@ -1512,13 +787,13 @@ hash = "0546b1ffff8f721de68cf4e8963390b37de255d9c117bbb0370ae645e68839ca"
 metafile = true
 
 [[files]]
-file = "mods/kubejs-create.pw.toml"
-hash = "531aa276b74eabc24566c57412527767238c74ee16b9c646dff511f56dba990c"
+file = "mods/kubejs.pw.toml"
+hash = "be9f3f981dd69822b4a3e5ab6fd677ec69a4e01dcf66c62e239b6ef65f31f0fd"
 metafile = true
 
 [[files]]
-file = "mods/kubejs.pw.toml"
-hash = "be9f3f981dd69822b4a3e5ab6fd677ec69a4e01dcf66c62e239b6ef65f31f0fd"
+file = "mods/l_enders-cataclysm.pw.toml"
+hash = "f262b49b1038ef9f67704e0629da6aafa84cf4f760273589f5d73530ca5d74b5"
 metafile = true
 
 [[files]]
@@ -1527,13 +802,13 @@ hash = "87761c7546a40d43764d7a53253267530b3be88ddc248006e173de1311e26b03"
 metafile = true
 
 [[files]]
-file = "mods/lithostitched.pw.toml"
-hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
+file = "mods/lionfish-api.pw.toml"
+hash = "64acab1580ca6edd8b1dd185e914aeee7aa551a88a7cd7f0f9370a82aaadfef6"
 metafile = true
 
 [[files]]
-file = "mods/loconautics.pw.toml"
-hash = "d064ba6adfd58fc6346d445c33b93a016240a5d360707f4927d234cee46a3655"
+file = "mods/lithostitched.pw.toml"
+hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
 metafile = true
 
 [[files]]
@@ -1544,11 +819,6 @@ metafile = true
 [[files]]
 file = "mods/lootr.pw.toml"
 hash = "0d3683a8c533e1fb67bf0b1668089a322fc5f594f9610d441657378ab4f64383"
-metafile = true
-
-[[files]]
-file = "mods/mezzconfig.pw.toml"
-hash = "31d0eea187dfa6496aaacdba12c638c01faa66f5c3fa7deabb59f024e38e6787"
 metafile = true
 
 [[files]]
@@ -1573,11 +843,6 @@ metafile = true
 [[files]]
 file = "mods/no-mans-land.pw.toml"
 hash = "d5cef080d071a3e9dcc3514417fd8eedbaa1da5c79a28a0989b2beaa7164835f"
-metafile = true
-
-[[files]]
-file = "mods/odyssey-quests.pw.toml"
-hash = "df20b79b0e4023d872f0cdbc3b144648b590eac66947a110d2d6b0ad1028b9cb"
 metafile = true
 
 [[files]]
@@ -1610,18 +875,8 @@ hash = "a25d2818d59ab92c92512efba68d6891eea663c15d4d19c82d79981a3150e5ff"
 metafile = true
 
 [[files]]
-file = "mods/resourceful-lib.pw.toml"
-hash = "c0b066684294c33972d562e0cb08ea17b2d31bcf86cd1d6c63b8e968f0eac7a2"
-metafile = true
-
-[[files]]
 file = "mods/rhino.pw.toml"
 hash = "e55ca32b338a0e0540f4fec5170675d860566255ae0f45692a00cb4ebf2eb535"
-metafile = true
-
-[[files]]
-file = "mods/sable.pw.toml"
-hash = "fc0210472f4f21f9d54c97bf126eb20f85639f63f6f5d16da68fe6857ecabcf0"
 metafile = true
 
 [[files]]
@@ -1695,13 +950,13 @@ hash = "c530cb40d3b01fe0a41ca9c69c9e2ab85f05dca43190b3c5256d98d221324ac0"
 metafile = true
 
 [[files]]
-file = "mods/uranus.pw.toml"
-hash = "c16ee91eeb20999c83deedbf93ce3787bb9bfefad56abd242d90a94dc0534ca0"
+file = "mods/unionlib.pw.toml"
+hash = "f76864e44e24ed8e0b6f35ab6dc47ecf900defce664a62b10c60f697851599ef"
 metafile = true
 
 [[files]]
-file = "mods/xaeros-world-map.pw.toml"
-hash = "3a8e91aecdb602039ba1f7445bbf6b64cc5a46344339a3ffaf3b2e3eb2f5bcbc"
+file = "mods/uranus.pw.toml"
+hash = "c16ee91eeb20999c83deedbf93ce3787bb9bfefad56abd242d90a94dc0534ca0"
 metafile = true
 
 [[files]]
@@ -1716,23 +971,35 @@ metafile = true
 
 [[files]]
 file = "patchouli_books/hardcoded_guidebook/book.json"
-hash = "264b77ccaa05a0a8cb3094ab9a1bf442c7fbc02095c52202e8eacf3a34885115"
+hash = "75f13e026ca1e41dbe4bc6d80b77885716145d04400eca775dc231d2a330d678"
+
+[[files]]
+file = "patchouli_books/hardcoded_guidebook/en_us/categories/first_pages.json"
+hash = "b7011139d5f99035165073dbcf5574ef154ca61c2863948a1309ae67dd28a9d3"
 
 [[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/categories/infusion.json"
 hash = "9b7d9c0e8d7b595da3e00a6a0d2af21e96cc572dc21565cdeb65885b90f62d19"
 
 [[files]]
-file = "patchouli_books/hardcoded_guidebook/en_us/categories/machines.json"
-hash = "bf13c08b3c508d9fb454a484ae8a08796fb79c54b0aaa692d6af9659e83f0976"
-
-[[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/categories/the_dark.json"
-hash = "31777440449fb8462e0dd6b0354e4e631e06f61d47eb9649b64b1089e36b72b1"
+hash = "32ce852962948362bbb98fedc965f0f70203d1b84171ae41df7e7acd5991d8b8"
 
 [[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/categories/the_world.json"
 hash = "1e2de750d4e61bf80514c4e5d6bb8bb52d6c1cd507cc0054566d868e8396245c"
+
+[[files]]
+file = "patchouli_books/hardcoded_guidebook/en_us/entries/first_pages/the_backpack.json"
+hash = "46680052f20bc7402027cf20a7d3fb32e8e92b7073108a9ca1c7a1e0a37c98f7"
+
+[[files]]
+file = "patchouli_books/hardcoded_guidebook/en_us/entries/first_pages/the_compass.json"
+hash = "44d3b978e2b1048b250493b4c567b0b194a2f75ec0d0eff3ef12380118cb4733"
+
+[[files]]
+file = "patchouli_books/hardcoded_guidebook/en_us/entries/first_pages/the_tome.json"
+hash = "aa9154ba89c32414c6c6ed04d3b912acc8c71ca94aeab32a51c2dcd2d573981b"
 
 [[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/entries/infusion/infused_shelves.json"
@@ -1745,22 +1012,6 @@ hash = "5aa17c127e7818548c0fe4e1e5d46f08925fc5274d44c7d03ea2d5290688f13f"
 [[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/entries/infusion/other_infusions.json"
 hash = "d90f9abb575ef1feff371b42907fe96f9484dbff4588eef4b932f6ba36c639ac"
-
-[[files]]
-file = "patchouli_books/hardcoded_guidebook/en_us/entries/machines/casings.json"
-hash = "28057f8de3ef50033fe666c4f694b0a9c0a4cdfb76c7585d051c849271f2c852"
-
-[[files]]
-file = "patchouli_books/hardcoded_guidebook/en_us/entries/machines/industrial_iron_sheet.json"
-hash = "550f33bc52d648fb1fc5e176016ee88b9e3747da24a51e44186cb403e01ed4ea"
-
-[[files]]
-file = "patchouli_books/hardcoded_guidebook/en_us/entries/machines/precision_mechanism.json"
-hash = "9d5483a820c876b6a8544c6a85e252ecd6bf9e8bea4e290ad483b1bc5fa089b0"
-
-[[files]]
-file = "patchouli_books/hardcoded_guidebook/en_us/entries/machines/pressing_and_mixing.json"
-hash = "0321bf37bbe8b825e0d09c77f45b5b91ae19a839ce98a60624b8ad2c41ebc5cd"
 
 [[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/entries/the_dark/carried_light.json"

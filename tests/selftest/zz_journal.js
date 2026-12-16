@@ -1,5 +1,5 @@
 // priority: 0
-// Test server only. The Journal of Secrets: a Patchouli book in the pack's patchouli_books folder, its hidden
+// Test server only. The Cryptic Journal: a Patchouli book in the pack's patchouli_books folder, its hidden
 // unlock advancements (kubejs/data/hardcoded/advancement/journal), and its recipe. Page contents only load on a
 // client, so tools/gen-journal-refs.ps1 checks the files and lists what they name in zz_journal_data.js.
 // 1. journal_book_loaded: Patchouli loaded the book from the patchouli_books folder.
@@ -38,10 +38,6 @@ const JR = { tick: 0, a: null, b: null }
 const JR_BOOK = 'patchouli:hardcoded_guidebook'
 // Each unlock that comes from holding an item, with that item.
 const JR_HELD = [
-  ['create:andesite_alloy', 'hardcoded:journal/casings'],
-  ['create:andesite_casing', 'hardcoded:journal/pressing'],
-  ['create:golden_sheet', 'hardcoded:journal/precision_mechanism'],
-  ['create:iron_sheet', 'hardcoded:journal/industrial_iron_sheet'],
   ['minecraft:enchanting_table', 'hardcoded:journal/infusion'],
   ['apothic_enchanting:seashelf', 'hardcoded:journal/infused_shelves']
 ]
@@ -96,7 +92,7 @@ ServerEvents.tick(event => {
   if (JR.tick == 85) {
     guarded('journal_book_loaded', () => {
       let book = $JrBooks.INSTANCE.books.get($JrRL.parse(JR_BOOK))
-      report('journal_book_loaded', book != null && book.isExternal && String(book.name) == 'Journal of Secrets',
+      report('journal_book_loaded', book != null && book.isExternal && String(book.name) == 'Cryptic Journal',
         book == null ? 'Patchouli has no book ' + JR_BOOK : String(book.name) + ', from the patchouli_books folder: ' + book.isExternal)
     })
     guarded('journal_refs', () => {
@@ -115,7 +111,7 @@ ServerEvents.tick(event => {
     guarded('journal_unlocks', () => {
       let before = JR_HELD.filter(h => jrDone(server, JR.a, h[1])).map(h => h[1])
       JR.before = before
-      JR.sentBefore = jrSent(server, JR.b, 'hardcoded:journal/casings')
+      JR.sentBefore = jrSent(server, JR.b, 'hardcoded:journal/infusion')
       JR_HELD.forEach(h => jrGive(JR.a, h[0]))
       jrGive(JR.a, 'minecraft:book')
       // The Dark: Grendel grants its own advancements; the unlock checks for them once a second.

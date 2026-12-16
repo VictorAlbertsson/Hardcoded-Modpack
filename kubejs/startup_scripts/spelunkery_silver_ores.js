@@ -13,7 +13,6 @@
 //   iceandfire/worldgen/configured_feature/silver_ore.json   puts them in the world
 //   spelunkery/loot_table/blocks/*_silver_ore.json            makes them drop Ice and Fire's raw silver
 //   hardcoded/recipe/silver_ingot_from_*_spelunkery_silver_ores.json   smelting and blasting
-// Create's crushing of silver ore takes the c:ores/silver tag, so it covers them already.
 //
 // If Oreganized is ever added (or Spelunkery starts registering these itself), the game will refuse
 // to start with a duplicate registration: then delete this file and the loot tables.

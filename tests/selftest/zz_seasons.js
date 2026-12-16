@@ -1,13 +1,13 @@
 // priority: 0
 // Test server only. Serene Seasons with the pack's config/sereneseasons/*.toml. (Until 2026-12-13 this was
 // zz_rain_douse.js, which also tested the rain-puts-out-flames script; the user removed that mechanic.)
-// Its own window, ticks 81-82: after the ship-seat test and before the journal test. The crops stand on a stone
+// Its own window, ticks 81-82: before the journal test. The crops stand on a stone
 // platform in the air near spawn.
 // 1. seasons_loaded: Serene Seasons runs with the pack's seasons.toml (a new world starts in late spring, sub-seasons
 //    last 24 days), and /season set changes the season.
 // 2. seasons_crops_stop: the pack's fertility.toml (out_of_season_crop_behavior = 1) is in effect: in winter, wheat
 //    (a summer and autumn crop) in the open doesn't grow at all over 600 random ticks, while wheat with glass 3 blocks
-//    above it grows, as the calendar quest says.
+//    above it grows.
 //    Also printed, not checked: whether bone meal applied the way a dispenser does it (no player) grows the open
 //    wheat. Serene Seasons only stops bone meal from players.
 // Names carry an Ss prefix: KubeJS server scripts share one scope.

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "entries": [
+    "hardcoded:boss_trinkets/ender_guardian",
+    "hardcoded:boss_trinkets/netherite_monstrosity",
+    "hardcoded:boss_trinkets/the_harbinger",
+    "hardcoded:boss_trinkets/the_leviathan",
+    "hardcoded:boss_trinkets/ancient_remnant",
+    "hardcoded:boss_trinkets/scylla",
+    "hardcoded:boss_trinkets/maledictus",
+    "hardcoded:boss_trinkets/ignis",
+    "hardcoded:boss_trinkets/amethyst_crab"
+  ]
+}

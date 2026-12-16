@@ -45,7 +45,8 @@ for f in "$PACK"/mods/*.pw.toml; do
   fn=$(val filename "$f"); url=$(val url "$f"); hf=$(val hash-format "$f"); h=$(val hash "$f")
   WANT[$fn]=1
   [ -f "$SV/mods/$fn" ] && continue
-  curl -fsSL -A "$UA" -o "$SV/mods/$fn.part" "$url"
+  # From inside mods/: Git Bash rewrites an absolute /c/... path for curl, and mangles names like "L_Ender's ...".
+  (cd "$SV/mods" && curl -fsSL -A "$UA" -o "$fn.part" "$url")
   got=$("${hf}sum" "$SV/mods/$fn.part" | cut -d' ' -f1)
   if [ "$got" != "$h" ]; then rm -f "$SV/mods/$fn.part"; echo "setup: $fn: $hf mismatch"; exit 1; fi
   mv "$SV/mods/$fn.part" "$SV/mods/$fn"; fetched=$((fetched + 1))

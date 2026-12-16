@@ -1,17 +1,21 @@
 // priority: 0
 // Tool, not a measurement: writes the pack's starting kits. Starter Kit saves a kit from a player's inventory
 // (/starterkit add), so a test player is dressed as each kit and the command run for it:
-// - adventurer: the prefilled Akashic Tome, a recovery compass, and a backpack worn in the Curios back slot;
-// - fairy: the Tome, and the Ring of Fairies with Curse of Binding and Soulbound worn in the ring slot;
+// - adventurer: the Cryptic Journal in the first hotbar slot (in hand on joining; its first chapter explains the
+//   Tome), the prefilled Akashic Tome, an empty Antique Atlas, a recovery compass, and a backpack on the hotbar, not
+//   worn, so it isn't missed (user's decision, 2026-12-16);
+// - fairy: the journal, the Tome and an empty Antique Atlas (the Fairy race comes from
+//   kubejs/server_scripts/starting_kits.js, keyed on the kit's player tag);
 // - wretch: nothing.
-// The Tome is built from the guidebook list in tests/selftest/zz_akashic_tome.js (TOME_BOOK_RECIPES) by the Akashic
-// Tome's own attachment recipe, so after a guidebook change, update that list and rerun this.
+// The atlas goes in empty: each player numbers their own by using it. A numbered one would give every player the same
+// map.
+// The Tome is built from the guidebook list in tests/selftest/zz_akashic_tome.js (KIT_TOME_BOOKS: every guidebook
+// but the journal) by the Akashic Tome's own attachment recipe, so after a guidebook change, update that list and
+// rerun this. The journal is the one its own recipe makes.
 // Run:   PROBES=make_kits bash tests/run.sh
 // Then:  copy tests/work/server/config/serilum/starterkit/kits/{adventurer,fairy,wretch}.txt to config/serilum/starterkit/kits/.
 const $MkRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const $MkReg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
-const $MkRegistries = Java.loadClass('net.minecraft.core.registries.Registries')
-const $MkResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey')
 const $MkStack = Java.loadClass('net.minecraft.world.item.ItemStack')
 const $MkUUID = Java.loadClass('java.util.UUID')
 const $MkProfile = Java.loadClass('com.mojang.authlib.GameProfile')
@@ -23,21 +27,14 @@ const MK = { tick: 0, done: false }
 
 function mkSay(msg) { console.info('[PROBE] make_kits ' + msg) }
 function mkItem(id) { return new $MkStack($MkReg.ITEM.get($MkRL.parse(id)), 1) }
-function mkEnchant(server, stack, id) {
-  let key = $MkResourceKey.create($MkRegistries.ENCHANTMENT, $MkRL.parse(id))
-  stack.enchant(server.registryAccess().lookupOrThrow($MkRegistries.ENCHANTMENT).getOrThrow(key), 1)
-}
 
 function mkRun(server) {
-  // The Tome as tests/selftest/zz_akashic_tome.js builds it (KubeJS scripts share one scope): its guidebook list
-  // TOME_BOOK_RECIPES, each attached in turn by the Akashic Tome's own recipe.
+  // The Tome as tests/selftest/zz_akashic_tome.js builds it (KubeJS scripts share one scope): its list
+  // KIT_TOME_BOOKS, each attached in turn by the Akashic Tome's own recipe.
   let level = server.overworld()
-  let tome = mkItem('akashictome:tome')
-  TOME_BOOK_RECIPES.forEach(id => {
-    tome = tomeAttach(server, level, tome, tomeRecipe(server, id).getResultItem(server.registryAccess()).copy())
-    if (!tome) throw new Error('the Tome refused the book from ' + id)
-  })
+  let tome = tomeBuildFrom(server, level, KIT_TOME_BOOKS)
   mkSay('tome built: ' + tomeDescribe(tome))
+  let journal = tomeRecipe(server, 'hardcoded:hardcoded_guidebook').getResultItem(server.registryAccess()).copy()
 
   let p = new $MkServerPlayer(server, level, new $MkProfile($MkUUID.randomUUID(), 'KitMaker'), $MkClientInfo.createDefault())
   p.connection = $MkFakePlayers.getMinecraft(level).connection
@@ -54,17 +51,17 @@ function mkRun(server) {
   let reset = () => { inv.clearContent(); curios.setEquippedCurio('back', 0, $MkStack.EMPTY); curios.setEquippedCurio('ring', 0, $MkStack.EMPTY) }
 
   reset()
-  inv.setItem(0, tome.copy())
-  inv.setItem(1, mkItem('minecraft:recovery_compass'))
-  curios.setEquippedCurio('back', 0, mkItem('reliable_backpacks:backpack'))
+  inv.setItem(0, journal.copy())
+  inv.setItem(1, tome.copy())
+  inv.setItem(2, mkItem('antiqueatlas:empty_antique_atlas'))
+  inv.setItem(3, mkItem('minecraft:recovery_compass'))
+  inv.setItem(4, mkItem('reliable_backpacks:backpack'))
   save('adventurer')
 
   reset()
-  inv.setItem(0, tome.copy())
-  let ring = mkItem('trinketsandbaubles:fairies_ring')
-  mkEnchant(server, ring, 'minecraft:binding_curse')
-  mkEnchant(server, ring, 'yigd:soulbound')
-  curios.setEquippedCurio('ring', 0, ring)
+  inv.setItem(0, journal.copy())
+  inv.setItem(1, tome.copy())
+  inv.setItem(2, mkItem('antiqueatlas:empty_antique_atlas'))
   save('fairy')
 
   reset()

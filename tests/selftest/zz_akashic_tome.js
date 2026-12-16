@@ -1,15 +1,18 @@
 // priority: 0
-// Test server only. The pack's prefilled Akashic Tome (in the Adventurer and Fairy starting kits):
-// 1. akashic_tome_build: the Tome built by the mod's own attachment recipe from the four guidebooks,
-//    printed as JSON (that is what the kits must hold; tests/probes/zz_make_kits.js writes them).
-// 2. akashic_tome_kits: the adventurer and fairy kits give that same Tome, and the adventurer a recovery compass.
+// Test server only. The pack's prefilled Akashic Tome (in the Adventurer and Fairy starting kits). Since 2.0.0 the kits'
+// Tome holds three guidebooks and the Cryptic Journal comes as its own item (its first chapter explains the Tome);
+// players can still file the journal in, so the checks below use a Tome holding all four.
+// 1. akashic_tome_build: the Tome built by the mod's own attachment recipe from the four guidebooks, and the kits'
+//    Tome from KIT_TOME_BOOKS, printed as JSON (that is what the kits must hold; tests/probes/zz_make_kits.js writes
+//    them).
+// 2. akashic_tome_kits: the adventurer and fairy kits give the kits' Tome, and the adventurer a recovery compass.
 // 3. akashic_tome_accepts: every item the attachment recipe accepts, so the blacklist can be checked.
 // 4. akashic_tome_morph: flipping to each book and back keeps all four books; a Patchouli book flips to
 //    itself, not to another Patchouli book.
 // 5. akashic_tome_enchant: whether an enchantment on the Tome survives a flip (it should not; the
 //    pack relies on the yigd:natural_soulbound tag instead).
 // 6. akashic_tome_death: a player who dies holding the Tome flipped to the Bestiary, the Tome flipped to the
-//    Journal of Secrets, a journal crafted on its own and a recovery compass gets all four back on respawn, while
+//    Cryptic Journal, a journal crafted on its own and a recovery compass gets all four back on respawn, while
 //    an ordinary item goes to the grave. The compass is kept through spelunkery:keep_on_death inside the yigd tag;
 //    Spelunkery's own keep-on-death never runs, because the graves mod takes the inventory first.
 // 7. akashic_tome_mod_name: the Tome files the journal under "hardcoded" and its tooltip names that mod; the pack's
@@ -36,9 +39,11 @@ const $TomeRemoval = Java.loadClass('net.minecraft.world.entity.Entity$RemovalRe
 const $TomeDeathInfo = Java.loadClass('com.b1n_ry.yigd.data.DeathInfoManager')
 const $TomeResolvableProfile = Java.loadClass('net.minecraft.world.item.component.ResolvableProfile')
 
-// The guidebooks in the prefilled Tome, by the recipe that makes each one.
+// Every guidebook the Tome takes, by the recipe that makes each one.
 const TOME_BOOK_RECIPES = ['hexcasting:patchi_book', 'tide:fishing_journal', 'iceandfire:bestiary', 'hardcoded:hardcoded_guidebook']
-const TOME = { tick: 0, full: null, dead: null, done: false }
+// The ones in the kits' Tome: all but the journal, which the kits give on its own.
+const KIT_TOME_BOOKS = TOME_BOOK_RECIPES.filter(id => id != 'hardcoded:hardcoded_guidebook')
+const TOME = { tick: 0, full: null, kit: null, dead: null, done: false }
 
 function tomeLog(msg) { console.info('[SELFTEST]   akashic tome: ' + msg) }
 function tomeId(stack) { return String($TomeReg.ITEM.getKey(stack.getItem())) }
@@ -81,29 +86,37 @@ function tomeDescribe(stack) {
   return tomeId(stack) + ' holding [' + parts.join(', ') + ']'
 }
 
-function tomeBuild(server, level) {
+// A Tome holding the books the recipes make, attached in turn by the Tome's own recipe.
+function tomeBuildFrom(server, level, books) {
   let tome = new $TomeStack($TomeReg.ITEM.get($TomeRL.parse('akashictome:tome')))
-  let books = TOME_BOOK_RECIPES
   for (let i = 0; i < books.length; i++) {
     let book = tomeRecipe(server, books[i]).getResultItem(server.registryAccess()).copy()
     let next = tomeAttach(server, level, tome, book)
     if (!next) throw new Error('the Tome refused ' + tomeId(book) + ' from recipe ' + books[i])
     tome = next
   }
-  TOME.full = tome
-  tomeLog('built: ' + tomeDescribe(tome))
-  tomeLog('JSON: ' + tomeJson(server, tome))
-  report('akashic_tome_build', tomeContents(tome).size() == TOME_BOOK_RECIPES.length, tomeDescribe(tome))
+  return tome
+}
+
+function tomeBuild(server, level) {
+  TOME.full = tomeBuildFrom(server, level, TOME_BOOK_RECIPES)
+  TOME.kit = tomeBuildFrom(server, level, KIT_TOME_BOOKS)
+  tomeLog('built: ' + tomeDescribe(TOME.full))
+  tomeLog('kit Tome: ' + tomeDescribe(TOME.kit))
+  tomeLog('kit Tome JSON: ' + tomeJson(server, TOME.kit))
+  report('akashic_tome_build', tomeContents(TOME.full).size() == TOME_BOOK_RECIPES.length &&
+    tomeContents(TOME.kit).size() == KIT_TOME_BOOKS.length, tomeDescribe(TOME.full) + '; kits: ' + tomeDescribe(TOME.kit))
 }
 
 // The Tome as the adventurer and fairy kits give it (kitGive, in zz_starter_kits.js), and the adventurer's compass.
+// The journal next to it is checked by zz_starter_kits.js's starter_kits_given.
 function tomeCheckKits(server) {
   let notes = [], ok = true
   ;['adventurer', 'fairy'].forEach(kit => {
     let p = kitGive(server, kit, 'Tome_' + kit)
     let found = kitFind(p, 'akashictome:tome')
-    let same = found != null && $TomeStack.isSameItemSameComponents(found, TOME.full)
-    let note = kit + ': ' + (found == null ? 'no Tome' : (same ? 'the recipe-built Tome' : 'a different Tome: ' + tomeJson(server, found)))
+    let same = found != null && $TomeStack.isSameItemSameComponents(found, TOME.kit)
+    let note = kit + ': ' + (found == null ? 'no Tome' : (same ? 'the recipe-built Tome of ' + KIT_TOME_BOOKS.length + ' books' : 'a different Tome: ' + tomeJson(server, found)))
     if (kit == 'adventurer') {
       let compass = kitFind(p, 'minecraft:recovery_compass') != null
       note += compass ? ', with a recovery compass' : ', but no recovery compass'
@@ -127,7 +140,7 @@ function tomeSurvey(server, level) {
   }
   tomeLog('accepts ' + accepted.length + ' items: ' + accepted.join(' '))
   // config/akashictome-common.toml lists exactly these, and no names.
-  let wanted = ['patchouli:guide_book', 'tide:fishing_journal', 'iceandfire:bestiary', 'heracles:quest_book']
+  let wanted = ['patchouli:guide_book', 'tide:fishing_journal', 'iceandfire:bestiary']
   let missing = wanted.filter(id => accepted.indexOf(id) < 0)
   let unwanted = accepted.filter(id => wanted.indexOf(id) < 0)
   report('akashic_tome_accepts', missing.length == 0 && unwanted.length == 0,
@@ -219,8 +232,8 @@ function tomeKill(server, level) {
 }
 
 // What the graves mod does on respawn (ServerEventHandler.afterRespawn, on PlayerEvent.Clone): hand the
-// new player the respawn data it stored at death. PlayerList.respawn itself can't be used: Xaero's map
-// only sets up players that logged in for real and throws for a test player.
+// new player the respawn data it stored at death. PlayerList.respawn itself couldn't be used while Xaero's
+// map was in the pack (until 2.0.0): it only set up players that logged in for real and threw for a test player.
 function tomeRespawn(server) {
   let level = server.overworld()
   let fresh = new $TomeServerPlayer(server, level, TOME.dead.getGameProfile(), $TomeClientInfo.createDefault())

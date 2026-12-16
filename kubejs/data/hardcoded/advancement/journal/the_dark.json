@@ -2,7 +2,7 @@
   "parent": "hardcoded:root",
   "display": {
     "icon": { "id": "minecraft:sculk" },
-    "title": "Journal of Secrets: The Dark",
+    "title": "Cryptic Journal: The Dark",
     "description": "",
     "frame": "task",
     "show_toast": false,

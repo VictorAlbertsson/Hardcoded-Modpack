@@ -9,9 +9,9 @@
 // 2. ores_match_stone: for the ore blocks within 5 chunks of world spawn that have stone of some kind beside them, a
 //    "mismatch" is one with none of its own kind beside it (stone iron ore with only granite around it...).
 //    - None may sit beside siltstone: Spelunkery has no siltstone ores, so with NML's siltstone on they came out as
-//      plain stone ores (the NO_SILT_OVERRIDE control shows coal, silver and zinc ore in siltstone).
+//      plain stone ores (the NO_SILT_OVERRIDE control showed coal, silver and Create's zinc ore in siltstone).
 //    - For the ores with stone variants (coal, iron, copper, gold, redstone, lapis, diamond, emerald, and since
-//      2026-12-13 Create's zinc and Ice and Fire's silver: see zz_zinc_silver.js), under 5% per ore. Not 0: NML's
+//      2026-12-13 Ice and Fire's silver: see zz_silver_ores.js), under 5% per ore. Not 0: NML's
 //      strata are granite (etc.) and stone mixed block by block, and the stone/deepslate boundary and geode shells
 //      are speckled too, so an ore that matches the block it replaced can still have only the other kind beside it.
 //    - Other ores are printed, not judged: Ice and Fire's sapphire has no stone variants anywhere.
@@ -43,7 +43,7 @@ ServerEvents.loaded(event => {
   })
 
   guarded('ores_match_stone', () => {
-    // Stone kinds an ore can sit in; each ore block's own kind and its material (iron, zinc...), from its name.
+    // Stone kinds an ore can sit in; each ore block's own kind and its material (iron, silver...), from its name.
     const osHost = new $OsHashMap(), osKindOf = new $OsHashMap(), osMatOf = new $OsHashMap()
     ;['stone', 'deepslate', 'granite', 'andesite', 'diorite', 'tuff', 'calcite', 'smooth_basalt', 'sandstone'].forEach(k =>
       osHost.put($OsReg.BLOCK.get($OsRL.parse('minecraft:' + k)), k))
@@ -58,7 +58,7 @@ ServerEvents.loaded(event => {
       osKindOf.put(osBlock, osM ? osM[1] : (osPath.indexOf('deepslate') >= 0 ? 'deepslate' : 'stone'))
       osMatOf.put(osBlock, osPath.replace(osStoneRe, '').replace('deepslate_', '').replace(/_ore$/, ''))
     })
-    const osJudged = { coal: 1, iron: 1, copper: 1, gold: 1, redstone: 1, lapis: 1, diamond: 1, emerald: 1, zinc: 1, silver: 1 }
+    const osJudged = { coal: 1, iron: 1, copper: 1, gold: 1, redstone: 1, lapis: 1, diamond: 1, emerald: 1, silver: 1 }
     const osIsOre = state => osKindOf.containsKey(state.getBlock())
     const osSpawn = osLevel.getSharedSpawnPos()
     const osCx0 = osSpawn.getX() >> 4, osCz0 = osSpawn.getZ() >> 4, osR = 5

@@ -1,5 +1,5 @@
 // priority: 0
-// Test server only. A new player's guidebooks come only from the first quest's Akashic Tome:
+// Test server only. A new player's guidebooks come only from the starting kit's Akashic Tome:
 // 1. join_books_hex: Hex Casting's hexcasting:grant_patchi_book advancement (a tick trigger whose reward is
 //    the Hex Notebook) fires for a fresh player and must not hand out a notebook.
 // 2. join_books_tide: Tide's login handler (what its PlayerLoggedInEvent listener calls) must not hand out a
