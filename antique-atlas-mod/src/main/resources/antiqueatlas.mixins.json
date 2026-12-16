@@ -5,14 +5,14 @@
   "compatibilityLevel": "JAVA_19",
   "plugin": "hunternif.mc.impl.atlas.mixin.VolatileMixinPlugin",
   "mixins": [
-  	"MixinPlayerEntity"
+  	"MixinPlayerEntity",
+  	"MixinPlayerEntityDeath"
   ],
   "client": [
     "HeldItemRendererMixin",
     "MinecraftClientMixin",
     "MixinEntity",
-    "GlDebugMixin",
-    "MixinPlayerEntityDeath"
+    "GlDebugMixin"
   ],
   "injectors": {
     "defaultRequire": 1
