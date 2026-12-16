@@ -848,6 +848,28 @@ public class GuiAtlas extends GuiComponent {
     }
 
 
+    private static boolean warnedZoomLimits = false;
+
+    /**
+     * Hardcoded: the zoom limits and default scale from the config, or the built-in ones (1/32, 4, 0.5) for any that
+     * can't be used (zero, negative, not a number, or a minimum above the maximum). Warns once with the bad values.
+     */
+    private static double[] zoomLimits() {
+        double min = AntiqueAtlas.CONFIG.minScale, max = AntiqueAtlas.CONFIG.maxScale, def = AntiqueAtlas.CONFIG.defaultScale;
+        boolean badLimits = !(min > 0) || !(max > 0) || !Double.isFinite(min) || !Double.isFinite(max) || min > max;
+        boolean badDefault = !(def > 0) || !Double.isFinite(def);
+        if ((badLimits || badDefault) && !warnedZoomLimits) {
+            AntiqueAtlas.LOG.warn("Antique Atlas: unusable zoom settings (minScale {}, maxScale {}, defaultScale {}); using the built-in ones", min, max, def);
+            warnedZoomLimits = true;
+        }
+        if (badLimits) {
+            min = 1.0 / 32.0;
+            max = 4;
+        }
+        if (badDefault) def = 0.5;
+        return new double[]{min, max, def};
+    }
+
     /**
      * Set the pixel-to-block ratio, maintaining the current center of the screen.
      */
@@ -860,19 +882,27 @@ public class GuiAtlas extends GuiComponent {
      */
     private void setMapScale(double scale, int addOffsetX, int addOffsetY) {
         double oldScale = mapScale;
-        mapScale = Math.min(Math.max(scale, AntiqueAtlas.CONFIG.minScale), AntiqueAtlas.CONFIG.maxScale);
-
-        // Scaling not needed
-        if (oldScale == mapScale) {
-            return;
+        double[] limits = zoomLimits();
+        if (!Double.isFinite(scale)) {
+            AntiqueAtlas.LOG.warn("Antique Atlas: map scale {} is not a number; using {}", scale, limits[2]);
+            scale = limits[2];
         }
+        mapScale = Math.min(Math.max(scale, limits[0]), limits[1]);
 
+        // Hardcoded: the tile step is set whether or not the scale changed, and is at least 1. Upstream returned
+        // first, so a scale that never left its starting value (0) kept tile2ChunkScale at 0, and render() divided
+        // by it (ArithmeticException in MathUtil.roundToBase).
         if (mapScale >= MIN_SCALE_THRESHOLD) {
             tileHalfSize = (int) Math.round(8 * mapScale);
             tile2ChunkScale = 1;
         } else {
             tileHalfSize = (int) Math.round(8 * MIN_SCALE_THRESHOLD);
-            tile2ChunkScale = (int) Math.round(MIN_SCALE_THRESHOLD / mapScale);
+            tile2ChunkScale = Math.max(1, (int) Math.round(MIN_SCALE_THRESHOLD / mapScale));
+        }
+
+        // Scaling not needed
+        if (oldScale == mapScale) {
+            return;
         }
 
         // Times 2 because the contents of the Atlas are rendered at resolution 2 times smaller:

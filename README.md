@@ -40,6 +40,17 @@ It replaced Xaero's World Map in 2.0.0. Our changes to the upstream source:
 - `src/main/resources/antiqueatlas.mixins.json`: `MixinPlayerEntityDeath` moved from the `client` list to `mixins`.
   Upstream loads it on clients only, so on a dedicated server a death left no grave marker on the map (single-player
   worked).
+- `AntiqueAtlasConfig`, `GuiAtlas.setMapScale` and `MathUtil.roundToBase`: opening an atlas crashed every client
+  with upstream's code and its default config (`/ by zero` in `roundToBase`, found in 2.0.0).
+  - Cause: UnionLib 12.0.18 loads a `double` setting that has no `@UnionConfig.Range` as 0, whatever the file says.
+    Upstream had commented out the range on `minScale` and `maxScale`, so the zoom was clamped to 0. The tile step
+    `tile2ChunkScale` was set only when the zoom changed, and the zoom starts at 0, so the step stayed 0 and drawing
+    divided by it.
+  - Fix: both settings have the range again (1/512 to 16, as `defaultScale`), so the file's values load.
+  - Safeguards: the step is always set and is at least 1. Unusable zoom settings fall back to the built-in ones
+    (1/32 to 4, default 0.5), with one warning in the log. `roundToBase` treats a step of 0 as no rounding.
+  - Checked in a dev client (`gradlew runClient`): the upstream code crashes with the same stack, and the fixed code
+    loads 1/32 and 4 and opens the atlas.
 - `build.ps1` (ours): builds with Gradle (Java 21) and copies the jar to `mods/` as
   `antiqueatlas-<minecraft>-<version>-neoforge.jar`; `-OutDir <folder>` puts it elsewhere (to try a change
   with the tests' `TRY_MODS`). Run `packwiz refresh` after a rebuild.

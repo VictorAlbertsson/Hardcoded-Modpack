@@ -53,13 +53,15 @@ public class AntiqueAtlasConfig implements ConfigObject {
     @UnionConfig.Entry(group = "userInterface", name = "minScale", 
     		translatable = "text.autoconfig.antiqueatlas.option.minScale", side = ConfigSide.Shared)
     @UnionConfig.Comment(comment = {"Minimum zoom level. The number corresponds to the size of a block on the map relative to the size of a GUI pixel. Preferrably a power of 2. Smaller values may decrease performance!"})
-    //@Setting.Constrain.Range(min = 0.001953125, max = 16.0)
+    // Hardcoded: UnionLib (12.0.18) loads a double setting without a Range as 0, whatever the file says, and a zoom
+    // limit of 0 crashed the atlas screen. Upstream's range, from the Fabric config library, was commented out here.
+    @UnionConfig.Range(min = 0.001953125, max = 16.0)
     public double minScale = 1.0 / 32.0;
 
     @UnionConfig.Entry(group = "userInterface", name = "maxScale", 
     		translatable = "text.autoconfig.antiqueatlas.option.maxScale", side = ConfigSide.Shared)
     @UnionConfig.Comment(comment = {"Maximum zoom level. The number corresponds to the size of a block on the map relative to the size of a GUI pixel. Preferrably a power of 2."})
-    //@Setting.Constrain.Range(min = 0.001953125, max = 16.0)
+    @UnionConfig.Range(min = 0.001953125, max = 16.0) // Hardcoded: see minScale
     public double maxScale = 4;
 
     @UnionConfig.Entry(group = "User Interface", name = "doReverseWheelZoom", 

@@ -9,6 +9,7 @@ public class MathUtil {
      * Returns the nearest number to a multiple of a given number.
      */
     public static int roundToBase(int a, int base) {
+        if (base <= 0) return a; // Hardcoded: a base of 0 crashed the atlas screen (division by zero)
         return a - a % base;
     }
 
