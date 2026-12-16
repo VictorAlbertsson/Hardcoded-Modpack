@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "hunternif.mc.impl.atlas.mixin",
+  "refmap": "antiqueatlas.refmap.json",
+  "compatibilityLevel": "JAVA_19",
+  "plugin": "hunternif.mc.impl.atlas.mixin.VolatileMixinPlugin",
+  "mixins": [
+  	"MixinPlayerEntity"
+  ],
+  "client": [
+    "HeldItemRendererMixin",
+    "MinecraftClientMixin",
+    "MixinEntity",
+    "GlDebugMixin",
+    "MixinPlayerEntityDeath"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.1"
+}
