@@ -1,0 +1,13 @@
+{
+  "name": "Monstrous Helm",
+  "icon": "cataclysm:monstrous_helm",
+  "category": "patchouli:spoils",
+  "advancement": "hardcoded:journal/monstrous_helm",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:smithing",
+      "recipe": "cataclysm:smithing/monstrous_helm"
+    }
+  ]
+}

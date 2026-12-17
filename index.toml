@@ -81,6 +81,10 @@ file = "config/trinketsandbaubles-common.toml"
 hash = "7503a0ba1fa8413fe6b90b5c0051b8108cd13b1870a186ab586c3ad3b8cc4c7e"
 
 [[files]]
+file = "config/unionlib-client.toml"
+hash = "83a3c7736da7cdb36544927fba08960266a5d49d0f07c753f05c0015b7437ffe"
+
+[[files]]
 file = "kubejs/assets/hardcoded/lang/en_us.json"
 hash = "d1e39f9fdd9639d03d4fcd4a7d6140594ba07ce928dbf80dde9aa9bd08e1fc8b"
 
@@ -237,12 +241,52 @@ file = "kubejs/data/hardcoded/advancement/hexal/wisp_use.json"
 hash = "3f90d090dd9bd80fc0bfd04c3211cd7f1ffe6ed3913271375b7f5c991b88c055"
 
 [[files]]
+file = "kubejs/data/hardcoded/advancement/journal/amethyst_blessing.json"
+hash = "bfaaebb577f1f3a7f9a5bb61eca8239495e2fa4c613742179c0abd7ea177bf10"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/fusion.json"
+hash = "31d481e35264ea1bad614b4b8757af16786e28b1375f361e58b3b3279e073f75"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/fusion/brontes.json"
+hash = "1bddbeb9f24e8b05eee9b4885f0056e93c93e7e6a5be116a196c02848e99b4dd"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/fusion/gauntlet_of_bulwark.json"
+hash = "914ce62882ee2c627345c4a64ae68ec7c6edc15493c9993b86059dc5461b0b66"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/fusion/gauntlet_of_maelstrom.json"
+hash = "c5dc496a47644a5e139ecb264fbdf41a828c807523c2df505bdbf0ae06f509db"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/fusion/the_immolator.json"
+hash = "9bd9a6ae39109ea9533b2f9f23f0f2c95ff0cc2add4c20fa810e765ad5ca7aa2"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/fusion/void_assault_shoulder_weapon.json"
+hash = "c0dba1903297a44cc1a3a15f05ac6b8a566a2e039c7651bd35f2c5421a00cb1e"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/fusion/void_forge.json"
+hash = "a959934f3b7f9dd4aac36780212b27db248cc15630d74e7609e25ed92c102446"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/fusion/wrath_of_the_desert.json"
+hash = "1678ab4d36ded35c4f6542b4d49bff8d57d77ef007fc0987409f8d082bed6c60"
+
+[[files]]
 file = "kubejs/data/hardcoded/advancement/journal/infused_shelves.json"
 hash = "cef92fc1c5f66d479e9c42dd1e64801b7700d7dfd79c798dff5d8550b9b75a4c"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/infusion.json"
 hash = "c24e69bb73b208cc7a33a7960b1aa803e633dfdcebad5fb03e9a62933dce2c57"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/monstrous_helm.json"
+hash = "7727da37c34226dc145881e7fe3cb520a571b1b235ff4109a7905936b31b22a1"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/tamed.json"
@@ -603,7 +647,7 @@ metafile = true
 
 [[files]]
 file = "mods/antiqueatlas-1.21.1-8.0.1-neoforge.jar"
-hash = "a46d11a8d755b04d9f6193935e149741ee360b38748ee9ad9d4c0bd233d344a2"
+hash = "5135f36ca3924d9f45b9b5ee547288a9f82bc46029b8a0a17f2fb7da1b8e4a31"
 
 [[files]]
 file = "mods/apothic-attributes.pw.toml"
@@ -982,6 +1026,10 @@ file = "patchouli_books/hardcoded_guidebook/en_us/categories/infusion.json"
 hash = "9b7d9c0e8d7b595da3e00a6a0d2af21e96cc572dc21565cdeb65885b90f62d19"
 
 [[files]]
+file = "patchouli_books/hardcoded_guidebook/en_us/categories/spoils.json"
+hash = "d24ea61178d53165604e665e97e844491cddfbf8719738d270962ef6a9d85f40"
+
+[[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/categories/the_dark.json"
 hash = "32ce852962948362bbb98fedc965f0f70203d1b84171ae41df7e7acd5991d8b8"
 
@@ -1012,6 +1060,18 @@ hash = "5aa17c127e7818548c0fe4e1e5d46f08925fc5274d44c7d03ea2d5290688f13f"
 [[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/entries/infusion/other_infusions.json"
 hash = "d90f9abb575ef1feff371b42907fe96f9484dbff4588eef4b932f6ba36c639ac"
+
+[[files]]
+file = "patchouli_books/hardcoded_guidebook/en_us/entries/spoils/amethyst_blessing.json"
+hash = "b9827efe8f23882f10e9dc30185f04b2d319f4c774ef5afd685bcf9ffdc614d5"
+
+[[files]]
+file = "patchouli_books/hardcoded_guidebook/en_us/entries/spoils/fusion.json"
+hash = "77e10e3dc64d47115101969f92a9d1f5f75a190e2abc4b652582cca0fcb03298"
+
+[[files]]
+file = "patchouli_books/hardcoded_guidebook/en_us/entries/spoils/monstrous_helm.json"
+hash = "d78db2f1812fa39017dceedac2d11a9c83dd2fad3768726b5f29a8c5b70a8e6d"
 
 [[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/entries/the_dark/carried_light.json"

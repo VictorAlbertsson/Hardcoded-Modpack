@@ -1,6 +1,7 @@
-# Not part of the pack: maintainer notes, the test suite and the source of our own builds.
+# Not part of the pack: maintainer notes, the test suite and the source of our own builds (Git submodules).
 /README.md
 /tests/
 /TODO.md
 /hardcoded-mod/
 /antique-atlas-mod/
+/.gitmodules

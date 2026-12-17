@@ -1,0 +1,59 @@
+{
+  "name": "Fusion",
+  "icon": "cataclysm:mechanical_fusion_anvil",
+  "category": "patchouli:spoils",
+  "advancement": "hardcoded:journal/fusion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Some spoils can be joined into one.$(br2)Open a $(item)Mechanical Fusion Anvil$(), put the first in the left slot and the second beside it, and take what comes out.$(br2)The result keeps whatever the first carried, enchantments too."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "cataclysm:mechanical_fusion_anvil"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:brontes",
+      "advancement": "hardcoded:journal/fusion/brontes",
+      "text": "$(item)Infernal Forge$() first, then $(item)Astrape$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:void_forge",
+      "advancement": "hardcoded:journal/fusion/void_forge",
+      "text": "$(item)Infernal Forge$() first, then $(item)Void Core$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:the_immolator",
+      "advancement": "hardcoded:journal/fusion/the_immolator",
+      "text": "$(item)The Annihilator$() first, then $(item)Ignitium Ingot$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:gauntlet_of_bulwark",
+      "advancement": "hardcoded:journal/fusion/gauntlet_of_bulwark",
+      "text": "$(item)Gauntlet of Guard$() first, then $(item)Bulwark of the Flame$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:gauntlet_of_maelstrom",
+      "advancement": "hardcoded:journal/fusion/gauntlet_of_maelstrom",
+      "text": "$(item)Gauntlet of Guard$() first, then $(item)Sandstorm in a Bottle$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:wrath_of_the_desert",
+      "advancement": "hardcoded:journal/fusion/wrath_of_the_desert",
+      "text": "$(item)Cursed Bow$() first, then $(item)Sandstorm in a Bottle$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:void_assault_shoulder_weapon",
+      "advancement": "hardcoded:journal/fusion/void_assault_shoulder_weapon",
+      "text": "$(item)Wither Assault Shoulder Weapon$() first, then $(item)Void Core$()."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "cataclysm:wrath_of_the_desert" },
+    "title": "Cryptic Journal: Fusion (Wrath of the Desert)",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "has_item": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["cataclysm:cursed_bow", "cataclysm:sandstorm_in_a_bottle"] }] } }
+  }
+}

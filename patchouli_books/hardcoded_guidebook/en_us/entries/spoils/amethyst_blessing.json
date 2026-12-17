@@ -1,0 +1,14 @@
+{
+  "name": "Amethyst Blessing",
+  "icon": "cataclysm:blessed_amethyst_crab_meat",
+  "category": "patchouli:spoils",
+  "advancement": "hardcoded:journal/amethyst_blessing",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:blessed_amethyst_crab_meat",
+      "text": "Lay $(item)Amethyst Crab Meat$() on the $(item)Altar of Amethyst$() in a sunken city's temple, and wait."
+    }
+  ]
+}

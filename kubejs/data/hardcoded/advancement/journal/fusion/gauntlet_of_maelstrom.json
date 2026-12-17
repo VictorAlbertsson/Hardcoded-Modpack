@@ -1,0 +1,15 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "cataclysm:gauntlet_of_maelstrom" },
+    "title": "Cryptic Journal: Fusion (Gauntlet of Maelstrom)",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "has_item": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["cataclysm:gauntlet_of_guard", "cataclysm:sandstorm_in_a_bottle"] }] } }
+  }
+}

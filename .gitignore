@@ -5,8 +5,3 @@
 
 # Test server work folder (Java, NeoForge, mod jars, worlds, logs): rebuilt by tests/setup.sh.
 /tests/work/
-
-# Antique Atlas build output (its own .gitignore covers build/, .gradle/ and run*/ too).
-/antique-atlas-mod/build/
-/antique-atlas-mod/.gradle/
-/antique-atlas-mod/runs/

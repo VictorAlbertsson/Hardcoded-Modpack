@@ -31,11 +31,31 @@ the slipway geode biome modifier, which the port's jar lacks. `tests/run.sh cont
 mote patch are still needed. Before shipping a new Hex Casting build, run `tests/tools/linkcheck.ps1` on each Hex
 add-on.
 
+## Submodules
+
+`antique-atlas-mod/` and `hardcoded-mod/` are Git submodules: each is its own repository on GitHub, and this repo
+records which commit of each the pack uses.
+
+- Clone with `git clone --recurse-submodules <url>`, or run `git submodule update --init` in an existing clone.
+  `.gitmodules` uses HTTPS URLs (both repos are public).
+- To change a mod, commit in its folder and push there. Then `git add <folder>` here and commit, so the pack points
+  at the new commit. Rebuild the jar with the folder's `build.ps1` and run `packwiz refresh`: the jar in `mods/` is
+  what ships.
+- Pushes from the submodules go over SSH (each has a `pushurl`), through Windows' SSH client (`core.sshCommand`):
+  Git Bash's own SSH can't reach the key in Windows' agent. Fetches use HTTPS.
+- `git submodule update --remote` moves both to the latest commit of their branch (`hardcoded` and `main`, set in
+  `.gitmodules`).
+- Neither folder, nor `.gitmodules`, is part of the pack (`.packwizignore`).
+
 ## Antique Atlas source
 
 `antique-atlas-mod/` holds the source of Antique Atlas 8.0.1 for NeoForge 1.21.1: Stereowalker's port of the original
 mod, published on CurseForge only (github.com/Stereowalker/AntiqueAtlas, branch `1.21-neoforge`, commit `bc66ade`).
-It replaced Xaero's World Map in 2.0.0. Our changes to the upstream source:
+It replaced Xaero's World Map in 2.0.0. The folder is a submodule: our fork, github.com/VictorAlbertsson/AntiqueAtlas,
+branch `hardcoded`, which is upstream's `1.21-neoforge` plus our commits. Its remote `upstream` is Stereowalker's,
+with pushing blocked. For an upstream update, fetch `upstream 1.21-neoforge` and rebase `hardcoded` onto it.
+GitHub's "Sync fork" would merge upstream's default branch, `1.21`, which is the Forge port. Earlier commits of this
+repo hold the upstream source and the first fixes, from before the submodule. Our changes to the upstream source:
 
 - `src/main/resources/antiqueatlas.mixins.json`: `MixinPlayerEntityDeath` moved from the `client` list to `mixins`.
   Upstream loads it on clients only, so on a dedicated server a death left no grave marker on the map (single-player
@@ -51,6 +71,10 @@ It replaced Xaero's World Map in 2.0.0. Our changes to the upstream source:
     (1/32 to 4, default 0.5), with one warning in the log. `roundToBase` treats a step of 0 as no rounding.
   - Checked in a dev client (`gradlew runClient`): the upstream code crashes with the same stack, and the fixed code
     loads 1/32 and 4 and opens the atlas.
+- `GuiAtlas.mouseScrolled`, `AGuiScrollbar.mouseScrolled` (and `GuiComponent`'s parameter names): the mouse wheel did
+  nothing, neither zooming the map nor scrolling the marker list. Since 1.20.2, `mouseScrolled` gets sideways
+  scrolling and then the wheel; the port read the first as the wheel, which a normal mouse always sends as 0. They
+  now read the wheel. `GuiAtlas.getMapScale()` was added for the client tests (scene `atlas` checks the wheel).
 - `build.ps1` (ours): builds with Gradle (Java 21) and copies the jar to `mods/` as
   `antiqueatlas-<minecraft>-<version>-neoforge.jar`; `-OutDir <folder>` puts it elsewhere (to try a change
   with the tests' `TRY_MODS`). Run `packwiz refresh` after a rebuild.
@@ -58,6 +82,18 @@ It replaced Xaero's World Map in 2.0.0. Our changes to the upstream source:
 The code is GPL v3 and the textures CC BY-NC-SA 3.0 (`antique-atlas-mod/LICENSE`). The pack ships a modified
 build, so our changes stay published here. It needs UnionLib 12.0.x (12.0.18 on Modrinth), not 13. Upstream has
 issues switched off and was last updated in August 2025: fixes are ours to make.
+
+UnionLib is in the pack only for the atlas. Its cosmetics and config buttons, beside the title and pause menus, are
+switched off in `config/unionlib-client.toml` (`Show Cosmetic Button`, `Show Config Button`). The rest of that file
+is UnionLib 12.0.18's defaults.
+
+## The pack's own mod
+
+`hardcoded-mod/` is the source of `mods/hardcoded-<version>.jar`, the pack's own mod with the mod ID `hardcoded`. It
+has no code (NeoForge's `lowcodefml` loader) and only gives the pack's namespace (its KubeJS items, the Cryptic
+Journal in the Akashic Tome's tooltip) the display name "Hardcoded". The folder is a submodule:
+github.com/VictorAlbertsson/Hardcoded-Mod, branch `main`. Build the jar with `hardcoded-mod/build.ps1`, then run
+`packwiz refresh`.
 
 ## Overrides that can break when a mod updates
 
@@ -123,6 +159,11 @@ run the tests.
   (show, don't tell), and name keys with Patchouli's key codes (`$(k:use)`), so they show each player's own
   bindings. The journal comes on its own, not inside the Tome, so the Tome's instructions aren't locked inside the
   Tome; players can file it in themselves.
+- Cataclysm recipes that nothing in game shows are in the journal's Spoils chapter: the Mechanical Fusion Anvil's
+  fusions, the anvil's own crafting recipe (Cataclysm gives no recipe-book unlocks), the Altar of Amethyst's
+  blessing and the Monstrous Helm's smithing. Each fusion has its own page, locked until the player has held one of
+  its two parts (`kubejs/data/hardcoded/advancement/journal/fusion/`), so the entry fills in as they find things.
+  The tests fail if a Cataclysm update adds, drops or changes a fusion the pages don't match.
 - Budding amethyst comes only from Flay a Mind on a villager. Apothic's infusion recipe is switched off by an
   override whose load condition is always false.
 - Ice and Fire's safe zone around world spawn is 256 blocks (`config/iceandfire/iaf-common.json`; its default
@@ -180,3 +221,30 @@ bash tests/run.sh control    # Hexal and Akashic Tome unpatched, no Hexal data f
 - `PROBES=cataclysm_trial` measures Cataclysm and Artifacts: hits per armor set (dragons and bosses), slots, how
   often chests hold an artifact, structures near spawn, and Lootr in their chests.
 - `tests/compare-logs.sh A B` diffs the warnings and errors of two runs.
+
+### Client harness
+
+`tests/run-client.sh` runs the pack's real client on this PC (a Minecraft window opens for a few minutes) and
+plays scripted scenes, taking screenshots:
+
+```
+bash tests/run-client.sh                  # every scene; exit code 0 when no check failed and nothing crashed
+SCENES=journal,atlas bash tests/run-client.sh
+```
+
+- `setup.sh client` builds `tests/work/client/`: NeoForge's client installed by its own installer, Minecraft's
+  libraries and assets (SHA-1 checked), and the pack's mods minus server-only ones. The client is launched the
+  way a launcher does it, with an offline player called Tester.
+- Each run copies the pack's `config`, `kubejs` and `patchouli_books` fresh into the game folder, adds the scripts
+  in `tests/client/`, and creates a new world (seed `hardcoded-selftest`, peaceful, commands on).
+- `tests/client/00_harness.js` plays the scenes in the `scene_NN_<name>.js` files. They cover the title and pause
+  screens (no UnionLib buttons), the first-join kit screen and the Adventurer kit, the Cryptic Journal (its locks
+  for a new player, then every spread with every entry unlocked), the Akashic Tome and Hex Casting's guide, the
+  Antique Atlas (opening it, and zooming with the mouse wheel), and the dark at night with and without a torch in
+  hand. `SCENES` picks scene files by name; the kit scene always runs, as Starter Kit's screen opens on every first
+  join. The harness never moves the mouse (that would move this PC's cursor), so screenshots show no tooltips;
+  scenes check tooltip text instead, and send wheel and clicks to the screen directly.
+- Output goes to `tests/work/client-out/`: screenshots named `NN-<scene>-<name>.png`, the client and harness logs,
+  any crash report, and `log-scan.txt` (the client log's errors and warnings, grouped). Checks print
+  `[CLIENTTEST] PASS|FAIL` lines.
+- `CLIENT_SIZE=WxH` (default 2560x1440) and `GUI_SCALE=n` (default 4) set the window; `JVM_ARGS` as for run.sh.

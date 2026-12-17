@@ -1,0 +1,15 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": { "id": "cataclysm:void_assault_shoulder_weapon" },
+    "title": "Cryptic Journal: Fusion (Void Assault Shoulder Weapon)",
+    "description": "",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "has_item": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["cataclysm:wither_assault_shoulder_weapon", "cataclysm:void_core"] }] } }
+  }
+}

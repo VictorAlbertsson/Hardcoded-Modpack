@@ -1,0 +1,8 @@
+[submodule "antique-atlas-mod"]
+	path = antique-atlas-mod
+	url = https://github.com/VictorAlbertsson/AntiqueAtlas.git
+	branch = hardcoded
+[submodule "hardcoded-mod"]
+	path = hardcoded-mod
+	url = https://github.com/VictorAlbertsson/Hardcoded-Mod.git
+	branch = main
