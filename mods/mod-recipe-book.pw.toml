@@ -1,0 +1,13 @@
+name = "Mod Recipe Book"
+filename = "modrecipebook-neoforge-2.4.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/U5vnT3Hq/versions/fLqk6u3C/modrecipebook-neoforge-2.4.0.jar"
+hash-format = "sha512"
+hash = "cc04a94f380c5aac701897576901b891d4cbd354ac52caf280a4c2baeaedc3588b07cf32d70e89c59d9c536df351fa2a6d30947fc27e02c7b5c2d6af69fb92da"
+
+[update]
+[update.modrinth]
+mod-id = "U5vnT3Hq"
+version = "fLqk6u3C"

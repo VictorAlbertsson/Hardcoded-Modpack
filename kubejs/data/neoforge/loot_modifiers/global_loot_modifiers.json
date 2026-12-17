@@ -9,6 +9,9 @@
     "hardcoded:boss_trinkets/scylla",
     "hardcoded:boss_trinkets/maledictus",
     "hardcoded:boss_trinkets/ignis",
-    "hardcoded:boss_trinkets/amethyst_crab"
+    "hardcoded:boss_trinkets/amethyst_crab",
+    "hardcoded:hex_loot/scrolls",
+    "hardcoded:hex_loot/cyphers",
+    "hardcoded:hex_loot/lore"
   ]
 }

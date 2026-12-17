@@ -3,8 +3,8 @@
 # out of date is fetched. run.sh calls it before every run.
 #   - a Java 21 runtime (Eclipse Temurin JRE);
 #   - the NeoForge server for the version in pack.toml;
-#   - the pack's mods minus client-only ones: Modrinth downloads checked against the hashes in mods/*.pw.toml,
-#     plus the jars bundled in mods/. Jars the pack no longer has are deleted;
+#   - the pack's mods minus client-only ones: Modrinth and CurseForge downloads checked against the hashes in
+#     mods/*.pw.toml, plus the jars bundled in mods/. Jars the pack no longer has are deleted;
 #   - the unpatched Hexal and Akashic Tome jars for run.sh's control run, from ../hardcoded-originals or where
 #     they were released.
 # "setup.sh client" (run-client.sh) also builds the test client in tests/work/client: the pack's mods minus
@@ -43,12 +43,17 @@ fi
 # Mods: sync_mods DIR SKIP_SIDE [SHARED_DIR] fills DIR with the pack's mods except those for SKIP_SIDE only. A jar
 # already in SHARED_DIR (the server's) is copied from there; the hash check is the same either way.
 sync_mods() {
-  local dir=$1 skip=$2 shared=${3:-} f fn url hf h got j fetched=0 removed=0
+  local dir=$1 skip=$2 shared=${3:-} f fn url fid hf h got j fetched=0 removed=0
   local -A want=()
   mkdir -p "$dir"
   for f in "$PACK"/mods/*.pw.toml; do
     [ "$(val side "$f")" = "$skip" ] && continue
     fn=$(val filename "$f"); url=$(val url "$f"); hf=$(val hash-format "$f"); h=$(val hash "$f")
+    # CurseForge metadata has no url, only a file-id; its CDN path is files/<id / 1000>/<id % 1000>/<filename>.
+    if [ -z "$url" ] && [ "$(val mode "$f")" = "metadata:curseforge" ]; then
+      fid=$(sed -n 's/^file-id = \([0-9]*\).*/\1/p' "$f")
+      url="https://edge.forgecdn.net/files/$((fid / 1000))/$((fid % 1000))/$fn"
+    fi
     want[$fn]=1
     [ -f "$dir/$fn" ] && continue
     if [ -n "$shared" ] && [ -f "$shared/$fn" ]; then cp "$shared/$fn" "$dir/$fn.part"

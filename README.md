@@ -31,6 +31,15 @@ the slipway geode biome modifier, which the port's jar lacks. `tests/run.sh cont
 mote patch are still needed. Before shipping a new Hex Casting build, run `tests/tools/linkcheck.ps1` on each Hex
 add-on.
 
+## From CurseForge
+
+Ice and Fire CE (`mods/iceandfire-ce.pw.toml`, 2.2.2) comes from CurseForge, as packwiz metadata. Modrinth's newest
+1.21.1 build is 2.1-beta.1, which crashes the world when a Hippocampus loses its swim target (upstream issues
+#246, #250 and #251). `packwiz modrinth export` puts the jar into the `.mrpack`'s overrides, which its LGPL-3.0
+license allows; that adds about 20 MB. `tests/setup.sh` fetches it from CurseForge's CDN by its file ID. It is
+pinned, so `packwiz update --all` leaves it alone. Once Modrinth has a fixed release, go back with
+`packwiz modrinth add VpmCsizY`.
+
 ## Submodules
 
 `antique-atlas-mod/` and `hardcoded-mod/` are Git submodules: each is its own repository on GitHub, and this repo
@@ -127,12 +136,21 @@ run the tests.
     `kubejs/data/spelunkery/loot_table/blocks/*_silver_ore.json`.
   - Its zinc ores generate only with Create, so since 2.0.0 there is no zinc (the tests fail if any appears).
 - **Ice and Fire**: silver ore placement (`kubejs/data/iceandfire/worldgen/`) and its biome tags. Its config's
-  spawn weights do nothing; the weights live in its biome modifiers.
+  spawn weights do nothing; the weights live in its biome modifiers. Our tag files add to its own lists; since 2.2.2
+  those also take in biomes by their `c:` tags (`c:is_cold`, `c:is_hot`, `c:is_swamp`, ...), so an update that
+  changes them can change the NML biomes too (`tests/selftest/zz_iaf_biomes.js` lists what each one gets).
+
+- **Hex Casting loot in every chest**: the three files in `kubejs/data/hardcoded/loot_modifiers/hex_loot/` list
+  chest tables by ID. A new mod with chests, or an update that adds or renames chest tables, leaves them without Hex
+  loot until they are added there (or, if they aren't chests a player finds, to `HEX_SKIP` in
+  `tests/selftest/zz_hex_loot.js`). The test `hex_loot_everywhere` names them. If Hex starts covering one of them
+  itself, the test fails too (two scrolls or cyphers at once).
 
 ## Deliberate, though they look like mistakes
 
 - No Create, no recipe viewer and no quest book (removed in 2.0.0). Create didn't fit the pack's mysterious, eerie
-  mood, and JEI was only there for Create. The player guide is to be rebuilt on the Cryptic Journal and advancements:
+  mood, and JEI was only there for Create. JEI is back, but only as Mod Recipe Book's engine (below),
+  with nothing of its own on screen. The player guide is to be rebuilt on the Cryptic Journal and advancements:
   the hidden advancements in `kubejs/data/hardcoded/advancement/` (caving, dragons, gear, hex, hexal, villagers,
   world) are the old quest book's steps, still granted by `kubejs/server_scripts/hardcoded_quests.js` and
   `kubejs/startup_scripts/hardcoded_hex_quests.js`, so players' progress is recorded for that guide.
@@ -159,15 +177,45 @@ run the tests.
   (show, don't tell), and name keys with Patchouli's key codes (`$(k:use)`), so they show each player's own
   bindings. The journal comes on its own, not inside the Tome, so the Tome's instructions aren't locked inside the
   Tome; players can file it in themselves.
+- Mod Recipe Book is the recipe book (inventory, crafting table, furnaces, brewing stand). A recipe appears once the
+  player has held every ingredient and the block it is made in (its defaults), so it also shows mods' recipes that
+  never reach the vanilla book, like Cataclysm's. It draws recipes with JEI, which is why JEI is installed. Its
+  `hideJei` setting (on by default, in `config/modrecipebook-categories.json`, which the pack doesn't ship) gives
+  container screens no JEI screen properties, so JEI shows no item list or buttons and its lookup keys and click
+  areas do nothing. A player can switch that off in the book's settings and get JEI's full list back. The client
+  scene `recipebook` checks that JEI stays hidden and that a held Cataclysm ingot unlocks its nugget recipe.
 - Cataclysm recipes that nothing in game shows are in the journal's Spoils chapter: the Mechanical Fusion Anvil's
-  fusions, the anvil's own crafting recipe (Cataclysm gives no recipe-book unlocks), the Altar of Amethyst's
+  fusions, the anvil's own crafting recipe (Cataclysm gives no recipe-book unlocks, though Mod Recipe Book now shows
+  it once its ingredients have been held), the Altar of Amethyst's
   blessing and the Monstrous Helm's smithing. Each fusion has its own page, locked until the player has held one of
   its two parts (`kubejs/data/hardcoded/advancement/journal/fusion/`), so the entry fills in as they find things.
   The tests fail if a Cataclysm update adds, drops or changes a fusion the pages don't match.
+- Hex Casting's chest loot (scrolls of great spells, ancient cyphers, lore pages) is in every chest a player can find,
+  from any mod, at Hex's default rates. Hex itself fills 17 vanilla tables, each with some of the three kinds;
+  `kubejs/data/hardcoded/loot_modifiers/hex_loot/` add every missing kind to the other tables: scrolls at count
+  range 1 (a scroll in one chest in three, Hex's value for its ordinary chests), cyphers and lore pages at 40% (Hex's
+  `DEFAULT_CYPHER_CHANCE` and `DEFAULT_LORE_CHANCE`). Hex's richer scroll tables keep their 2 to 5. Left out: pools
+  that other tables pull in (adding there would double up), dispensers, pots (No Man's Land's cave pots are in every
+  cave), trial spawner drops, Lootr's own tables, the bonus chest and Tide's fishing crates.
 - Budding amethyst comes only from Flay a Mind on a villager. Apothic's infusion recipe is switched off by an
   override whose load condition is always false.
 - Ice and Fire's safe zone around world spawn is 256 blocks (`config/iceandfire/iaf-common.json`; its default
   is 1000).
+- Ice and Fire 2.2.2's wider biome lists are kept as they are, for playtesting: ice dragons in taigas and windswept
+  hills, and dragons in some NML rivers, the Bog and the Tropical Beach (NML tags them cold, hot or swampy). On the
+  test seed that is about 3.1 roosts per km², up from 1.4 with 2.1-beta.1 (`PROBES=roost_density`).
+- Nine of the ten switches Ice and Fire 2.2.2 added off by default are on, for playtesting (`iaf-common.json`; the
+  values that go with them are the mod's defaults, written out so they can be tuned; the tests check all ten):
+  - Ridden dragons and hippogryphs have flight stamina: climbing and hovering drain it, diving gives some back, it
+    refills on the ground. Amphitheres fly at a constant speed with forced glides and climbs.
+  - Sirens spawn on beaches (`#c:is_beach`) at night, at least 48 blocks from players and outside the safe zone, and
+    are gone by morning.
+  - Dragons on foot path around water. Sea horses ignore bubble columns.
+  - The hydra heart's regeneration is one level weaker, and nothing above 75% health.
+  - The deathworm gauntlet hits only what the player aims at, not everything in front of them.
+  - Not unbreakable cosmetic armor (`armors.cosmeticArmorUnbreakable`, off): it would make silver, copper and
+    deathworm armor unbreakable. It is read when items register, so changing it needs a restart.
+  - Soft-block griefing (dragons break soft blocks when full griefing is off) does nothing here: griefing is on.
 - Jade is left out on purpose.
 - Backpack and elytra share one back slot.
 - Spelunkery's silver variants give no XP (Ice and Fire's plain silver ore gives 2), like its other metal ores.
@@ -240,10 +288,11 @@ SCENES=journal,atlas bash tests/run-client.sh
 - `tests/client/00_harness.js` plays the scenes in the `scene_NN_<name>.js` files. They cover the title and pause
   screens (no UnionLib buttons), the first-join kit screen and the Adventurer kit, the Cryptic Journal (its locks
   for a new player, then every spread with every entry unlocked), the Akashic Tome and Hex Casting's guide, the
-  Antique Atlas (opening it, and zooming with the mouse wheel), and the dark at night with and without a torch in
-  hand. `SCENES` picks scene files by name; the kit scene always runs, as Starter Kit's screen opens on every first
-  join. The harness never moves the mouse (that would move this PC's cursor), so screenshots show no tooltips;
-  scenes check tooltip text instead, and send wheel and clicks to the screen directly.
+  Antique Atlas (opening it, and zooming with the mouse wheel), Mod Recipe Book (scene `recipebook`: JEI hidden, a
+  recipe unlocked by a held item, the book open in the inventory), and the dark at night with and without a torch
+  in hand. `SCENES` picks scene files by name; the kit scene always runs, as Starter Kit's screen opens on every
+  first join. The harness never moves the mouse (that would move this PC's cursor), so screenshots show no
+  tooltips; scenes check tooltip text instead, and send wheel and clicks to the screen directly.
 - Output goes to `tests/work/client-out/`: screenshots named `NN-<scene>-<name>.png`, the client and harness logs,
   any crash report, and `log-scan.txt` (the client log's errors and warnings, grouped). Checks print
   `[CLIENTTEST] PASS|FAIL` lines.

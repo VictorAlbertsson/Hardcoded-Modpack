@@ -10,6 +10,7 @@
     "generate.denGoldAmount": 0.25,
     "generate.oreRatio": 0.022222222222222223,
     "griefing": true,
+    "softBlockGriefing": true,
     "tamedGriefing": true,
     "flapNoiseDistance": 4,
     "fluteDistance": 8,
@@ -39,12 +40,25 @@
     "brushTimesMul": 1.0,
     "loot.skull": true,
     "loot.heart": true,
-    "loot.blood": true
+    "loot.blood": true,
+    "avoidWaterPathfinding": true,
+    "flightStamina": true,
+    "staminaPerStage": 100.0,
+    "staminaDrainIdlePerTick": 0.25,
+    "staminaDrainPerClimbUnit": 2.0,
+    "staminaRefundPerFallUnit": 1.0,
+    "staminaRegenGrounded": 4.0
   },
   "hippogryphs": {
     "spawn": true,
     "spawnWeight": 2,
-    "fightSpeedMod": 1.0
+    "fightSpeedMod": 1.0,
+    "flightStamina": true,
+    "maxStamina": 200.0,
+    "staminaDrainIdlePerTick": 0.25,
+    "staminaDrainPerClimbUnit": 2.0,
+    "staminaRefundPerFallUnit": 1.0,
+    "staminaRegenGrounded": 4.0
   },
   "pixie": {
     "size": 5,
@@ -61,7 +75,13 @@
   "siren": {
     "maxHealth": 50.0,
     "maxSingTime": 12000,
-    "timeBetweenSongs": 2000
+    "timeBetweenSongs": 2000,
+    "beachSpawns": true,
+    "beachSpawnWeight": 10,
+    "beachMinGroupSize": 1,
+    "beachMaxGroupSize": 1,
+    "beachMinPlayerDistance": 48.0,
+    "despawnAtMorning": true
   },
   "gorgon": {
     "maxHealth": 100.0
@@ -104,7 +124,21 @@
     "tameTime": 400,
     "flightSpeed": 1.75,
     "maxHealth": 50.0,
-    "attackDamage": 7.0
+    "attackDamage": 7.0,
+    "flightRework": true,
+    "constantFlightSpeed": 0.8,
+    "maxStamina": 200.0,
+    "staminaDrainIdlePerTick": 0.25,
+    "staminaDrainPerClimbUnit": 2.0,
+    "staminaRegenGrounded": 4.0,
+    "glideEnterStamina": 0.0,
+    "forcedGlideAngleDegrees": 30.0,
+    "forcedClimbAngleDegrees": 45.0,
+    "ignoreTakeoffInputPitchDegrees": 20.0,
+    "wanderMinDistance": 15.0,
+    "wanderMaxDistance": 30.0,
+    "wanderMinAltitude": 8,
+    "wanderMaxAltitude": 20
   },
   "seaSerpent": {
     "spawnChance": 0.004,
@@ -122,7 +156,8 @@
   },
   "hippocampus": {
     "spawnChance": 0.025,
-    "swimSpeedMod": 1.0
+    "swimSpeedMod": 1.0,
+    "bubbleColumnImmunity": true
   },
   "ghost": {
     "maxHealth": 30.0,
@@ -141,7 +176,9 @@
     "phantasmalBladeAbility": true,
     "dragonLightningSearchRange": 10.0,
     "dragonLightningDamageReduction": 0.5,
-    "dragonLightningMaxSearchCount": 10
+    "dragonLightningMaxSearchCount": 10,
+    "hydraHeartNerfedBrackets": true,
+    "deathwormGauntletRayTargeting": true
   },
   "armors": {
     "dragonSteelBaseDamage": 25.0,
@@ -156,7 +193,8 @@
     "dragonsteelBootsArmor": 6,
     "dragonsteelBootsDurability": 2080,
     "dragonsteelArmorEnchantability": 30,
-    "dragonsteelArmorKnockbackResistance": 0.1
+    "dragonsteelArmorKnockbackResistance": 0.1,
+    "cosmeticArmorUnbreakable": false
   },
   "worldgen": {
     "dangerousDistanceLimit": 256.0,
