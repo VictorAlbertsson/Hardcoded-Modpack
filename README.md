@@ -104,7 +104,7 @@ is UnionLib 12.0.18's defaults.
 Until 1.1.0 it had no code (NeoForge's `lowcodefml` loader) and only gave the pack's namespace (its KubeJS items,
 the Cryptic Journal in the Akashic Tome's tooltip) the display name "Hardcoded". The mod is meant to hold the pack's
 own code from now on, custom spells, items and blocks included. The folder is a submodule:
-github.com/VictorAlbertsson/Hardcoded-Mod, branch `main`. The built jar in `mods/` is what the pack ships.
+github.com/VictorAlbertsson/Hardcoded-Mod, branch `master`. The built jar in `mods/` is what the pack ships.
 
 Build it with `hardcoded-mod/build.ps1`. It builds with Gradle and Java 21 (ModDevGradle, NeoForge 21.1.268) and
 copies the jar to `mods/`, replacing the older build. `-OutDir <folder>` puts the jar elsewhere, for the tests'
