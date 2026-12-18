@@ -6,19 +6,34 @@
 // order JEI loads plugins in, so it is checked here.
 // Mod Recipe Book unlocks a recipe once the player has held its ingredients, which reaches the crafting recipes of mods
 // that ship no recipe-unlock advancements (Cataclysm has none, so the vanilla book never showed them).
+// Anvil recipes (JEI makes them; they aren't data recipes) show among an item's uses (Shift + right-click in the book)
+// once the player has held an anvil. Apothic Enchanting's anvil recipe for the Scrap Tome has the same ID as the
+// tome's crafting recipe, so Mod Recipe Book hid it until that crafting recipe unlocked; the pack's own mod gives
+// anvil recipes no ID in the book (hardcoded-mod, JeiRecipeLookupMixin).
 // Screenshots: the inventory with the recipe book open.
 // Checks: JEI's runtime is up; holding an ancient metal ingot unlocks Cataclysm's ingot-to-nuggets recipe, and the
-// black steel one stays locked; the inventory has no JEI screen properties and no JEI item list; the inventory has
-// Mod Recipe Book's book, which opens.
+// black steel one stays locked; after holding an anvil, the Scrap Tome's and the Prismatic Web's uses include their
+// anvil recipes while the Scrap Tome's crafting recipe is still locked; the inventory has no JEI screen properties
+// and no JEI item list; the inventory has Mod Recipe Book's book, which opens.
 // Names carry an Mrb prefix: KubeJS startup scripts share one scope.
 const $MrbJei = Java.loadClass('mezz.jei.common.Internal')
 const $MrbInventoryScreen = Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen')
 const $MrbUnlocked = Java.loadClass('com.minemod.modrecipebook.client.ClientUnlockedRecipes')
+const $MrbLookup = Java.loadClass('com.minemod.modrecipebook.client.jei.JeiRecipeLookup')
 const $MrbRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+const $MrbStack = Java.loadClass('net.minecraft.world.item.ItemStack')
+const $MrbReg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 
 function mrbRuntime() { return $MrbJei.getOptionalJeiRuntime().orElse(null) }
 function mrbBook(mc) { return mc.screen['modrecipebook$component']() }
 function mrbUnlocked(id) { return $MrbUnlocked.isUnlocked($MrbRL.parse(id)) }
+function mrbItem(id) { return $MrbReg.ITEM.get($MrbRL.parse(id)) }
+// The recipe categories of an item's uses page in the book, as Shift + right-click opens it.
+function mrbUses(id) {
+  let out = []
+  $MrbLookup.lookupUses(new $MrbStack(mrbItem(id))).pages().forEach(p => out.push(String(p.category().getRecipeType().getUid())))
+  return out
+}
 hcScene('recipebook', 'world', [
   hc.until('JEI runtime', mc => mrbRuntime() != null, 600),
   hc.command('give @s cataclysm:ancient_metal_ingot'),
@@ -26,6 +41,18 @@ hcScene('recipebook', 'world', [
   hc.check('recipe_unlocks_from_items', mc => {
     const got = mrbUnlocked('cataclysm:ancient_metal_nugget'), other = mrbUnlocked('cataclysm:black_steel_nugget')
     return { ok: got && !other, detail: 'ancient metal nuggets ' + got + ', black steel nuggets (no ingot held) ' + other }
+  }),
+  hc.command('give @s minecraft:anvil'),
+  hc.until('the anvil known to the book', mc => $MrbUnlocked.isItemKnown(mrbItem('minecraft:anvil')), 200),
+  hc.wait(10),
+  hc.check('anvil_uses_shown', mc => {
+    let tome = mrbUses('apothic_enchanting:scrap_tome'), web = mrbUses('apothic_enchanting:prismatic_web')
+    let craftLocked = !mrbUnlocked('apothic_enchanting:scrap_tome')
+    return {
+      ok: tome.indexOf('minecraft:anvil') >= 0 && web.indexOf('minecraft:anvil') >= 0 && craftLocked,
+      detail: 'Scrap Tome uses [' + tome.join(', ') + '], Prismatic Web uses [' + web.join(', ') + ']; the tome\'s ' +
+        'crafting recipe ' + (craftLocked ? 'still locked' : 'unlocked, so this no longer tests the ID clash')
+    }
   }),
   hc.run('open the inventory', mc => mc.setScreen(new $MrbInventoryScreen(mc.player))),
   hc.until('the inventory screen', mc => hcScreen(mc).indexOf('InventoryScreen') >= 0, 60),

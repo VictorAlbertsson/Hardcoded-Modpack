@@ -1,0 +1,12 @@
+{
+  "mapping": {
+    "nomansland:autumnal_forest": [{ "key": "dungeoncrawl:forest/default" }],
+    "nomansland:boreal_forest": [{ "key": "dungeoncrawl:forest/default" }],
+    "nomansland:dark_swamp": [{ "key": "dungeoncrawl:forest/default" }],
+    "nomansland:maple_forest": [{ "key": "dungeoncrawl:forest/default" }],
+    "nomansland:maple_grove": [{ "key": "dungeoncrawl:mountains/default" }],
+    "nomansland:old_growth_forest": [{ "key": "dungeoncrawl:forest/default" }],
+    "nomansland:old_growth_forest_clearing": [{ "key": "dungeoncrawl:forest/default" }],
+    "nomansland:old_growth_forest_edge": [{ "key": "dungeoncrawl:forest/default" }]
+  }
+}

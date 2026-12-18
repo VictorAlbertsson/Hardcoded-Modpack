@@ -1,0 +1,11 @@
+{
+  "mapping": {
+    "nomansland:dark_swamp": [{ "key": "dungeoncrawl:vanilla/dark_oak" }],
+    "nomansland:dark_taiga": [{ "key": "dungeoncrawl:vanilla/spruce" }],
+    "nomansland:frozen_woods": [{ "key": "dungeoncrawl:vanilla/spruce" }],
+    "nomansland:maple_grove": [{ "key": "dungeoncrawl:vanilla/mountains/default", "weight": 3 }, { "key": "dungeoncrawl:vanilla/spruce" }],
+    "nomansland:old_growth_forest": [{ "key": "dungeoncrawl:vanilla/birch" }],
+    "nomansland:old_growth_forest_clearing": [{ "key": "dungeoncrawl:vanilla/birch" }],
+    "nomansland:old_growth_forest_edge": [{ "key": "dungeoncrawl:vanilla/birch" }]
+  }
+}

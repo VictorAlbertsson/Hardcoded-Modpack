@@ -6,3 +6,7 @@
 	path = hardcoded-mod
 	url = https://github.com/VictorAlbertsson/Hardcoded-Mod.git
 	branch = main
+[submodule "planchette-mod"]
+	path = planchette-mod
+	url = https://github.com/VictorAlbertsson/Planchette.git
+	branch = master

@@ -1,0 +1,10 @@
+{
+  "mapping": {
+    "nomansland:bayou": [{ "key": "dungeoncrawl:vanilla/catacombs/mossy" }],
+    "nomansland:bog": [{ "key": "dungeoncrawl:vanilla/catacombs/mossy" }],
+    "nomansland:dark_swamp": [{ "key": "dungeoncrawl:vanilla/catacombs/mossy" }],
+    "nomansland:dark_taiga": [{ "key": "dungeoncrawl:vanilla/mountains/default" }, { "key": "dungeoncrawl:vanilla/default", "weight": 2 }],
+    "nomansland:frozen_woods": [{ "key": "dungeoncrawl:vanilla/mountains/default" }, { "key": "dungeoncrawl:vanilla/default", "weight": 2 }],
+    "nomansland:maple_grove": [{ "key": "dungeoncrawl:vanilla/mountains/default", "weight": 2 }, { "key": "dungeoncrawl:vanilla/default" }]
+  }
+}

@@ -1,18 +1,21 @@
 // Test server only. Hex Casting's chest loot (scrolls of great spells, ancient cyphers, lore pages) in every chest a
-// player can find, at Hex's default rates. Hex's own loot modifiers cover 17 vanilla tables; the pack's
+// player can find, at half Hex's default rates (HEX_SHARE; since 2026-12-18). Hex's own loot modifiers cover 17 vanilla
+// tables; kubejs/data/hexcasting/loot_modifiers/ replaces them with halved copies, and the pack's
 // kubejs/data/hardcoded/loot_modifiers/hex_loot/ add each kind to every other chest table:
-//   scrolls  count range 1 (0 to 1 scroll, one chest in three), Hex's value for ordinary chests (dungeon, mineshaft,
-//            fortress); its richer tables keep their own 2 to 5
-//   cyphers  40% (Hex's DEFAULT_CYPHER_CHANCE)
-//   lore     40% (Hex's DEFAULT_LORE_CHANCE)
+//   scrolls  count range 1 (0 to 1 scroll), Hex's value for ordinary chests (dungeon, mineshaft, fortress); its richer
+//            tables keep their own 2 to 5. Every scroll modifier also has a 50% chance condition: a scroll in one
+//            ordinary chest in six instead of three (a count range can't be halved, it's a whole number).
+//   cyphers  20%, half Hex's DEFAULT_CYPHER_CHANCE
+//   lore     20%, half Hex's DEFAULT_LORE_CHANCE
 // A chest table is any loaded loot table with the chest parameter set, whatever mod it comes from, or one with no
 // parameter set declared whose path says chest or barrel (Ice and Fire, Artifacts and Nether Expansion leave the type
 // out of their chest tables; such a table loads with the generic set, like many mob and item tables), minus HEX_SKIP.
 // hex_loot_everywhere: for every chest table, the loot modifiers for its ID are applied HEX_ROLLS times, as NeoForge
 // applies them to every roll of it. Each kind must turn up; no single application may give more scrolls than the
 // table's count range or more than one cypher or lore page (that would mean two modifiers cover it); each kind's hit
-// rate must be within five standard deviations of its default. A new mod's chest tables fail this until they are
-// added to the hex_loot files or to HEX_SKIP.
+// rate must be within five standard deviations of HEX_SHARE of its default. HEX_ROLLS is high enough that the full
+// default rate falls outside that (an override that stopped applying shows). A new mod's chest tables fail this
+// until they are added to the hex_loot files or to HEX_SKIP.
 // Also printed, for reading: one line per chest table with what it got, and the skipped ones.
 // Names carry an Hl prefix: KubeJS server scripts share one scope.
 const $HlRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
@@ -21,7 +24,8 @@ const $HlRegs = Java.loadClass('net.minecraft.core.registries.Registries')
 const $HlItems = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 const $HlSets = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParamSets')
 
-const HEX_ROLLS = 100
+const HEX_ROLLS = 1000
+const HEX_SHARE = 0.5 // of Hex's default rates
 // Chest tables a player never finds as a chest of their own (an entry ending in /, : or _ is a prefix):
 const HEX_SKIP = [
   // pools that other tables pull in, never rolled on their own (Hex loot here would come on top of the table's own)
@@ -58,7 +62,8 @@ ServerEvents.loaded(event => {
   // Hex's own scroll count ranges; every other table gets 1.
   const scrollRange = {}
   Hex.DEFAULT_SCROLL_INJECTS.forEach(inj => { scrollRange[String(inj.injectee())] = Number(inj.countRange()) })
-  const cypherChance = Number(Hex.DEFAULT_CYPHER_CHANCE), loreChance = Number(Hex.DEFAULT_LORE_CHANCE)
+  const cypherRate = HEX_SHARE * Number(Hex.DEFAULT_CYPHER_CHANCE)
+  const loreRate = HEX_SHARE * Number(Hex.DEFAULT_LORE_CHANCE)
 
   const loot = server.reloadableRegistries()
   const chests = [], skipped = [], untyped = []
@@ -102,13 +107,14 @@ ServerEvents.loaded(event => {
     if (most.cypher > 1 || most.lore > 1) {
       problems.push(name + ': ' + most.cypher + ' cyphers, ' + most.lore + ' lore pages at once')
     }
-    if (!within(hits.scroll, r / (2 * r + 1))) problems.push(name + ': scrolls in ' + hits.scroll + ' of ' + HEX_ROLLS)
-    if (!within(hits.cypher, cypherChance)) problems.push(name + ': cyphers in ' + hits.cypher + ' of ' + HEX_ROLLS)
-    if (!within(hits.lore, loreChance)) problems.push(name + ': lore in ' + hits.lore + ' of ' + HEX_ROLLS)
+    const scrollRate = HEX_SHARE * r / (2 * r + 1)
+    if (!within(hits.scroll, scrollRate)) problems.push(name + ': scrolls in ' + hits.scroll + ' of ' + HEX_ROLLS)
+    if (!within(hits.cypher, cypherRate)) problems.push(name + ': cyphers in ' + hits.cypher + ' of ' + HEX_ROLLS)
+    if (!within(hits.lore, loreRate)) problems.push(name + ': lore in ' + hits.lore + ' of ' + HEX_ROLLS)
   })
   if (chests.length < 50) problems.push('only ' + chests.length + ' chest tables found')
   console.info('[SELFTEST] ' + (problems.length == 0 ? 'PASS' : 'FAIL') + ' hex_loot_everywhere: ' + chests.length +
     ' chest tables (' + skipped.length + ' skipped), ' + HEX_ROLLS + ' rolls each' + (problems.length ?
       '; ' + problems.length + ' problems: ' + problems.join('; ') :
-      '; scrolls, cyphers and lore in every one at the default rates'))
+      '; scrolls, cyphers and lore in every one at ' + HEX_SHARE + ' of the default rates'))
 })

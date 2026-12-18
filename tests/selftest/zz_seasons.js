@@ -4,7 +4,7 @@
 // Its own window, ticks 81-82: before the journal test. The crops stand on a stone
 // platform in the air near spawn.
 // 1. seasons_loaded: Serene Seasons runs with the pack's seasons.toml (a new world starts in late spring, sub-seasons
-//    last 24 days), and /season set changes the season.
+//    last 16 days), and /season set changes the season.
 // 2. seasons_crops_stop: the pack's fertility.toml (out_of_season_crop_behavior = 1) is in effect: in winter, wheat
 //    (a summer and autumn crop) in the open doesn't grow at all over 600 random ticks, while wheat with glass 3 blocks
 //    above it grows.
@@ -33,8 +33,8 @@ ServerEvents.tick(event => {
       const before = ssSeason(level), days = state.getSubSeasonDuration() / state.getDayDuration()
       server.runCommandSilent('season set mid_winter')
       SS.seasonWas = before
-      // config/sereneseasons/seasons.toml: 24-day sub-seasons, new worlds starting in late spring.
-      report('seasons_loaded', before == 'LATE_SPRING' && days == 24 && ssSeason(level) == 'MID_WINTER',
+      // config/sereneseasons/seasons.toml: 16-day sub-seasons, new worlds starting in late spring.
+      report('seasons_loaded', before == 'LATE_SPRING' && days == 16 && ssSeason(level) == 'MID_WINTER',
         'a new world starts in ' + before + ' (day ' + state.getDay() + '), sub-seasons last ' + days + ' days (a year ' +
         state.getCycleDuration() / state.getDayDuration() + '); after /season set mid_winter: ' + ssSeason(level))
     })

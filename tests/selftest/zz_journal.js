@@ -55,7 +55,8 @@ const JR_HELD = [
   ['apothic_enchanting:seashelf', 'hardcoded:journal/infused_shelves'],
   ['cataclysm:mechanical_fusion_anvil', JR_FUSION],
   ['cataclysm:amethyst_crab_meat', 'hardcoded:journal/amethyst_blessing'],
-  ['cataclysm:monstrous_horn', 'hardcoded:journal/monstrous_helm']
+  ['cataclysm:monstrous_horn', 'hardcoded:journal/monstrous_helm'],
+  ['hexal:mediafied_storage', 'hardcoded:journal/mote_nexus']
 ]
 
 function jrItem(id) { return new $JrStack($JrReg.ITEM.get($JrRL.parse(id))) }

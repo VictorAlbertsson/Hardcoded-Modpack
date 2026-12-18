@@ -1,0 +1,16 @@
+{
+  "name": "The Recipe Book",
+  "icon": "minecraft:knowledge_book",
+  "category": "patchouli:first_pages",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A recipe shows in the recipe book once you have held everything it takes, and the block it is made at.$(br2)Hold Shift and right-click something in the book to see what it is used for."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Once you have held an anvil, its work shows there too: what mends a thing, what can be worked into it, and the odd things only an anvil makes use of."
+    }
+  ]
+}

@@ -21,7 +21,7 @@ Eight jars in `mods/` ship as files instead of Modrinth downloads. They won't up
 | `hexal-…-motefix` | Unofficial 1.21.1 port of Hexal (github.com/y9dev/Hexal, release v1.21.1-port.1), **patched**: the stub `OperatorMoteAdd.operate`, which crashed when a hex added two motes, is removed. The original jar, the patch tool and how to redo the patch are in `../hardcoded-originals`. |
 | `moreiotas-…-0.1.0-7` | Unofficial 1.21.1 port that Hexal needs, from the same porter's maven (y9dev.github.io/hex-maven). |
 | `grendel-2.0.1` | Our own mod. Source in `../grendel`. |
-| `hardcoded-1.0.0` | The pack's own code-free mod (NeoForge's `lowcodefml` loader). It only registers the mod ID `hardcoded` with the display name "Hardcoded", so the pack's namespace (its KubeJS items, the Cryptic Journal in the Akashic Tome's tooltip) shows a proper name. Source in `hardcoded-mod/`; rebuild with `hardcoded-mod/build.ps1`. |
+| `hardcoded-1.2.0` | The pack's own mod: the Mote Nexus terminal, fixes to Mod Recipe Book, No Man's Delight and Biolith, and the display name "Hardcoded" for the pack's namespace. Built from `hardcoded-mod/`; see [The pack's own mod](#the-packs-own-mod). |
 | `antiqueatlas-1.21.1-8.0.1-neoforge` | Antique Atlas, **patched** and built from `antique-atlas-mod/` (below). Its UnionLib is pinned to 12.0.18 (`packwiz pin`): `packwiz update` would move it to 13, which the atlas refuses. |
 | `AkashicTome-1.8-30-loopfix` | Akashic Tome from Modrinth, **patched**: flipping the Tome changed the stored book itself, and copies of a Tome share their books, so two copies flipped to different books made books contain each other. Saving such an item never ends (StackOverflowError), which can stop a server. The patch makes the flip work on a copy of the book (`../hardcoded-originals/patch-akashictome.ps1`, with the original jar). Reported upstream; once a release fixes it, delete the jar and go back to Modrinth with `packwiz modrinth add JBthPdnp`. |
 
@@ -42,19 +42,21 @@ pinned, so `packwiz update --all` leaves it alone. Once Modrinth has a fixed rel
 
 ## Submodules
 
-`antique-atlas-mod/` and `hardcoded-mod/` are Git submodules: each is its own repository on GitHub, and this repo
-records which commit of each the pack uses.
+`antique-atlas-mod/`, `hardcoded-mod/` and `planchette-mod/` are Git submodules: each is its own repository on
+GitHub, and this repo records which commit of each the pack uses. `planchette-mod/` is Planchette, a planned
+data-driven GUI framework for Hex Casting's stack-based visual programming language; it holds only its design so
+far (`DESIGN.md`).
 
 - Clone with `git clone --recurse-submodules <url>`, or run `git submodule update --init` in an existing clone.
-  `.gitmodules` uses HTTPS URLs (both repos are public).
+  `.gitmodules` uses HTTPS URLs (the repos are public).
 - To change a mod, commit in its folder and push there. Then `git add <folder>` here and commit, so the pack points
   at the new commit. Rebuild the jar with the folder's `build.ps1` and run `packwiz refresh`: the jar in `mods/` is
   what ships.
 - Pushes from the submodules go over SSH (each has a `pushurl`), through Windows' SSH client (`core.sshCommand`):
   Git Bash's own SSH can't reach the key in Windows' agent. Fetches use HTTPS.
-- `git submodule update --remote` moves both to the latest commit of their branch (`hardcoded` and `main`, set in
-  `.gitmodules`).
-- Neither folder, nor `.gitmodules`, is part of the pack (`.packwizignore`).
+- `git submodule update --remote` moves each to the latest commit of its branch (`hardcoded` for the atlas, `main`
+  for the others, set in `.gitmodules`).
+- None of the folders, nor `.gitmodules`, is part of the pack (`.packwizignore`).
 
 ## Antique Atlas source
 
@@ -98,11 +100,68 @@ is UnionLib 12.0.18's defaults.
 
 ## The pack's own mod
 
-`hardcoded-mod/` is the source of `mods/hardcoded-<version>.jar`, the pack's own mod with the mod ID `hardcoded`. It
-has no code (NeoForge's `lowcodefml` loader) and only gives the pack's namespace (its KubeJS items, the Cryptic
-Journal in the Akashic Tome's tooltip) the display name "Hardcoded". The folder is a submodule:
-github.com/VictorAlbertsson/Hardcoded-Mod, branch `main`. Build the jar with `hardcoded-mod/build.ps1`, then run
-`packwiz refresh`.
+`hardcoded-mod/` is the source of `mods/hardcoded-<version>.jar`, a NeoForge Java mod with the mod ID `hardcoded`.
+Until 1.1.0 it had no code (NeoForge's `lowcodefml` loader) and only gave the pack's namespace (its KubeJS items,
+the Cryptic Journal in the Akashic Tome's tooltip) the display name "Hardcoded". The mod is meant to hold the pack's
+own code from now on, custom spells, items and blocks included. The folder is a submodule:
+github.com/VictorAlbertsson/Hardcoded-Mod, branch `main`. The built jar in `mods/` is what the pack ships.
+
+Build it with `hardcoded-mod/build.ps1`. It builds with Gradle and Java 21 (ModDevGradle, NeoForge 21.1.268) and
+copies the jar to `mods/`, replacing the older build. `-OutDir <folder>` puts the jar elsewhere, for the tests'
+`TRY_MODS`. Run `packwiz refresh` after a rebuild. The version is `mod_version` in `hardcoded-mod/gradle.properties`.
+The code compiles against the pack's own Hexal and Hex Casting jars in `mods/`; their file names are in
+`gradle.properties` too, so update them when either jar changes. JEI's API comes from maven.blamejared.com, at
+`jei_version` in `gradle.properties`: keep it at the version in `mods/jei.pw.toml`.
+
+**Mote Nexus terminal** (1.1.0). Right-clicking Hexal's Mote Nexus without sneaking opens a storage window.
+Hexal itself gives the Nexus no screen, so its contents were reachable only through spells. The window is in the
+style of Refined Storage's crafting grid, built from vanilla's chest and crafting table textures:
+- 27 slots for the Nexus's records, with a search bar (item names; `@word` matches the mod) and a scrollbar.
+- Sort buttons on the left.
+- A crafting grid with a clear button, and the player's inventory.
+
+How it behaves:
+- **Records.** Each record is one slot. The count sits in the corner in small print, as in Refined Storage (at full
+  size, three-digit counts run into the next slot's). It is exact up to 9999, then shortened (12k, 1.2M). The
+  tooltip reads "Cobblestone x320", as Hexal shows motes. Under the crafting result, a counter shows records used out of
+  Hexal's limit (1023).
+- **Putting items in.** A carried stack clicked onto the storage area, or a shift-clicked inventory stack, becomes a
+  new record, as Hexal's Mediafy Item makes one. The terminal never merges records: several records of one item are
+  listed side by side, and merging them stays the job of Stacking Distillation (the user's decision, 2026-12-17:
+  that makes compressing the storage worthwhile). A full Nexus takes nothing in.
+- **Taking items out.** Works like a chest: a click takes a stack, a right-click half a stack, a shift-click a stack
+  into the inventory.
+- **Crafting.** Taking a crafting result refills the grid from the Nexus, smallest matching record first, so
+  shift-clicking the result crafts until an ingredient runs out.
+- **The grid's leftovers.** When the window closes they go back to the player, as at a crafting table. The clear
+  button puts them into the Nexus instead, one record per kind of item.
+- **What it doesn't do.** No hopper interaction, no media cost, no recipe book (a future goal).
+
+It changes records as Hexal's own mote code does: counts go down and a record goes at zero. Motes that point at a
+record keep working. The code is in `hardcoded-mod/src/main/java/com/hardcoded/nexus/` (server and network) and
+`client/` (the window). `tests/selftest/zz_nexus_terminal.js` checks it on the test server.
+
+**Mod Recipe Book fix** (1.2.0). Mod Recipe Book shows a JEI recipe that isn't a data recipe only once the data recipe
+with the same ID is unlocked, if one exists. Mods choose those IDs freely: Apothic Enchanting's anvil recipe for the
+Scrap Tome has the ID of the tome's crafting recipe, so it stayed hidden until the player had held the tome's
+ingredients. A client mixin (`hardcoded-mod/src/main/java/com/hardcoded/mixin/client/JeiRecipeLookupMixin.java`)
+gives anvil recipes no ID there, so all of them show once an anvil has been held. Anvil recipes are never data
+recipes; other categories keep their IDs, since some tie JEI recipes to their data recipe's unlock (Cataclysm's
+fusions). The client scene `recipebook` checks it.
+
+**No Man's Delight fix** (1.2.0). The cleaver's bronze tier returns null as its repair material where it means
+none, so a cleaver and any other item in an anvil threw a NullPointerException. A mixin
+(`hardcoded-mod/src/main/java/com/hardcoded/mixin/BronzeTierMixin.java`) makes it the empty ingredient: nothing
+repairs a cleaver, as before, and two cleavers still combine. The server test `nmd_cleaver_anvil` checks it.
+
+**Biolith fix** (1.2.0). No Man's Land swaps its biomes in for parts of vanilla ones through Biolith, and the order of
+each vanilla biome's list (Boreal, Maple, Autumnal Forest and the forest itself, say) decides which sits where. Biolith
+3.0.14 shuffles those lists with one shared random, going through them in a hash map's order that changes from launch
+to launch, so two new worlds with the same seed placed No Man's Land's biomes differently. A mixin
+(`hardcoded-mod/src/main/java/com/hardcoded/mixin/BiolithReplacementOrderMixin.java`, with `worldgen/StableBiomeOrder`)
+sorts each list by name and shuffles it with the world seed and the vanilla biome's name. Biolith stores the order in
+the world (`data/biolith_overworld_state.dat`), so worlds made before keep theirs. The server test
+`biolith_stable_order` checks it.
 
 ## Overrides that can break when a mod updates
 
@@ -113,8 +172,9 @@ run the tests.
   - `kubejs/data/nomansland/nomansland/worldgen/ore_vein/`: siltstone off, the coal vein's filler, plain gold
     ore in the badlands gold vein made Spelunkery's.
   - `config/nomansland-common.toml`: `genericCavesBiomes = false`, so the underground keeps the surface biome.
-  - A new NML biome must be added to the Ice and Fire and Spelunkery biome tags in `kubejs/data/` (the tests fail
-    until it is). A new NML wood needs a staff in `kubejs/startup_scripts/hex_staffs_nml_woods.js`.
+  - A new NML biome must be added to the Ice and Fire, Spelunkery and Dungeon Crawl biome tags in `kubejs/data/`,
+    and to Dungeon Crawl's mappings (the tests fail until it is). A new NML wood needs a staff in
+    `kubejs/startup_scripts/hex_staffs_nml_woods.js`.
 - **Trinkets and Baubles**: `kubejs/data/trinketsandbaubles/curios/entities/shipin.json` replaces its list of player
   slots with ring, body, belt, curio, hands and necklace (it would also add bracelet, which none of its items use). If
   it renames that file, its own list applies again (the tests fail).
@@ -139,12 +199,31 @@ run the tests.
   spawn weights do nothing; the weights live in its biome modifiers. Our tag files add to its own lists; since 2.2.2
   those also take in biomes by their `c:` tags (`c:is_cold`, `c:is_hot`, `c:is_swamp`, ...), so an update that
   changes them can change the NML biomes too (`tests/selftest/zz_iaf_biomes.js` lists what each one gets).
+- **Dungeon Crawl**: `kubejs/data/dungeoncrawl/` gives each NML biome the dungeons of the vanilla biome it is
+  closest to, as for Ice and Fire: its biome tag (`has_structure/dungeon`), and its dungeon type and theme mappings,
+  which go by exact biome ID (`dungeon/biome_mappings/` and `theming/mappings/{primary,secondary}/`). Bayou takes
+  the swamp's, as Dungeon Crawl's lists predate the mangrove swamp. If an update changes its own tag or mappings,
+  the test `dc_nml_biomes` names the NML biomes that no longer match. Its chests become Lootr's by Lootr's own
+  conversion (Dungeon Crawl has no Lootr code); `dc_lootr` generates a dungeon and checks them. Modrinth lists it as
+  server-only, so `mods/dungeoncrawl.pw.toml` must stay `side = "both"`, or single-player worlds get no dungeons
+  (client check `singleplayer_mods`).
 
 - **Hex Casting loot in every chest**: the three files in `kubejs/data/hardcoded/loot_modifiers/hex_loot/` list
   chest tables by ID. A new mod with chests, or an update that adds or renames chest tables, leaves them without Hex
   loot until they are added there (or, if they aren't chests a player finds, to `HEX_SKIP` in
   `tests/selftest/zz_hex_loot.js`). The test `hex_loot_everywhere` names them. If Hex starts covering one of them
-  itself, the test fails too (two scrolls or cyphers at once).
+  itself, the test fails too (two scrolls or cyphers at once). Hex's own files for its 17 vanilla tables are
+  replaced by halved copies in `kubejs/data/hexcasting/loot_modifiers/` (compare them after a Hex update): a file Hex
+  adds or renames comes at its full rate, which the test also catches.
+- **Mod Recipe Book**: the pack's own mod patches its private `JeiRecipeLookup.recipeId` (2.4.0). An update that
+  changes it makes the fix stop applying, without an error; the client scene `recipebook` then fails
+  (`anvil_uses_shown`). The server tests don't load it: run the client harness after updating Mod Recipe Book.
+- **No Man's Delight**: the pack's own mod patches its bronze tier, the anonymous class in `BronzeMaterial` (2.2.0).
+  An update that moves it makes the fix stop applying, without an error; the server test `nmd_cleaver_anvil` then
+  fails if the cleaver still breaks the anvil.
+- **Biolith**: the pack's own mod patches the shuffle in `DimensionBiomePlacement$ReplacementRequestSet.complete`
+  (3.0.14). An update that changes it makes the fix stop applying (or fall back to Biolith's shuffle, with a warning
+  in the log), without an error; the server test `biolith_stable_order` then fails.
 
 ## Deliberate, though they look like mistakes
 
@@ -170,13 +249,15 @@ run the tests.
   compass), because the graves mod takes the inventory before Spelunkery's own keep-on-death gets to run.
 - The Cryptic Journal's IDs don't contain its name (book `patchouli:hardcoded_guidebook`, recipe
   `hardcoded:hardcoded_guidebook`), so a rename only touches the name in its `book.json`, the titles in
-  `kubejs/data/hardcoded/advancement/journal/` and the description in `hardcoded-mod/` (rebuild it). Changing an ID
-  turns journals already in worlds into blank books.
+  `kubejs/data/hardcoded/advancement/journal/` and the description in `hardcoded-mod/gradle.properties` (rebuild
+  it). Changing an ID turns journals already in worlds into blank books.
 - The journal's First Pages are open from the start; every other entry unlocks when the player runs into what it
-  describes. Its entries explain the Akashic Tome, the backpack and the recovery compass, kept minimal on purpose
-  (show, don't tell), and name keys with Patchouli's key codes (`$(k:use)`), so they show each player's own
-  bindings. The journal comes on its own, not inside the Tome, so the Tome's instructions aren't locked inside the
-  Tome; players can file it in themselves.
+  describes. Its entries explain the Akashic Tome, the backpack, the recovery compass and the recipe book (how
+  recipes appear, Shift + right-click for an item's uses, an anvil's work once one has been held), kept minimal on
+  purpose (show, don't tell), and name keys with Patchouli's key codes (`$(k:use)`), so they show each player's own
+  bindings. The recipe book's Shift and right-click are named as they are: Mod Recipe Book reads those keys
+  themselves, not a binding. The journal comes on its own, not inside the Tome, so the Tome's instructions aren't
+  locked inside the Tome; players can file it in themselves.
 - Mod Recipe Book is the recipe book (inventory, crafting table, furnaces, brewing stand). A recipe appears once the
   player has held every ingredient and the block it is made in (its defaults), so it also shows mods' recipes that
   never reach the vanilla book, like Cataclysm's. It draws recipes with JEI, which is why JEI is installed. Its
@@ -184,17 +265,28 @@ run the tests.
   container screens no JEI screen properties, so JEI shows no item list or buttons and its lookup keys and click
   areas do nothing. A player can switch that off in the book's settings and get JEI's full list back. The client
   scene `recipebook` checks that JEI stays hidden and that a held Cataclysm ingot unlocks its nugget recipe.
+- Anvil recipes (repairs, combining, enchanted books, Apothic Enchanting's Prismatic Web, Scrap Tome and anvil repair)
+  never appear in Mod Recipe Book's list: JEI makes them in code, and the list holds only data recipes. They show
+  among an item's uses (Shift + right-click in the book) once the player has held an anvil, which the journal's
+  Recipe Book entry hints. The anvil screen has no recipe book (Mod Recipe Book attaches only to screens with a
+  vanilla recipe book, and to the brewing stand). Putting the book on the anvil screen, or anvil recipes in its list,
+  would mean patching deep into Mod Recipe Book; left out (2026-12-17).
 - Cataclysm recipes that nothing in game shows are in the journal's Spoils chapter: the Mechanical Fusion Anvil's
   fusions, the anvil's own crafting recipe (Cataclysm gives no recipe-book unlocks, though Mod Recipe Book now shows
   it once its ingredients have been held), the Altar of Amethyst's
   blessing and the Monstrous Helm's smithing. Each fusion has its own page, locked until the player has held one of
   its two parts (`kubejs/data/hardcoded/advancement/journal/fusion/`), so the entry fills in as they find things.
   The tests fail if a Cataclysm update adds, drops or changes a fusion the pages don't match.
+- The journal's Hexes chapter covers what the Hex Notebook can't, as the pack adds it: so far the Mote Nexus
+  terminal (the pack's own mod), unlocked by holding a Mote Nexus. It gives only the hidden controls (open, sneak to
+  place against it, `@` in the search) and hints that records are joined by a spell.
 - Hex Casting's chest loot (scrolls of great spells, ancient cyphers, lore pages) is in every chest a player can find,
-  from any mod, at Hex's default rates. Hex itself fills 17 vanilla tables, each with some of the three kinds;
-  `kubejs/data/hardcoded/loot_modifiers/hex_loot/` add every missing kind to the other tables: scrolls at count
-  range 1 (a scroll in one chest in three, Hex's value for its ordinary chests), cyphers and lore pages at 40% (Hex's
-  `DEFAULT_CYPHER_CHANCE` and `DEFAULT_LORE_CHANCE`). Hex's richer scroll tables keep their 2 to 5. Left out: pools
+  from any mod, at half Hex's default rates (halved 2026-12-18). Hex itself fills 17 vanilla tables, each with some
+  of the three kinds; `kubejs/data/hexcasting/loot_modifiers/` replaces those files with halved copies, and
+  `kubejs/data/hardcoded/loot_modifiers/hex_loot/` add every missing kind to the other tables. Scrolls keep Hex's
+  count ranges (1 for ordinary chests, 2 to 5 for its richer tables) behind a 50% chance, since a count range is a
+  whole number: a scroll in one ordinary chest in six instead of three. Cyphers and lore pages come at 20%, half
+  Hex's `DEFAULT_CYPHER_CHANCE` and `DEFAULT_LORE_CHANCE`. Left out: pools
   that other tables pull in (adding there would double up), dispensers, pots (No Man's Land's cave pots are in every
   cave), trial spawner drops, Lootr's own tables, the bonus chest and Tide's fishing crates.
 - Budding amethyst comes only from Flay a Mind on a villager. Apothic's infusion recipe is switched off by an
@@ -288,11 +380,13 @@ SCENES=journal,atlas bash tests/run-client.sh
 - `tests/client/00_harness.js` plays the scenes in the `scene_NN_<name>.js` files. They cover the title and pause
   screens (no UnionLib buttons), the first-join kit screen and the Adventurer kit, the Cryptic Journal (its locks
   for a new player, then every spread with every entry unlocked), the Akashic Tome and Hex Casting's guide, the
-  Antique Atlas (opening it, and zooming with the mouse wheel), Mod Recipe Book (scene `recipebook`: JEI hidden, a
-  recipe unlocked by a held item, the book open in the inventory), and the dark at night with and without a torch
-  in hand. `SCENES` picks scene files by name; the kit scene always runs, as Starter Kit's screen opens on every
-  first join. The harness never moves the mouse (that would move this PC's cursor), so screenshots show no
-  tooltips; scenes check tooltip text instead, and send wheel and clicks to the screen directly.
+  Antique Atlas (opening it, and zooming with the mouse wheel), the Mote Nexus terminal (scene `nexus`: a filled Nexus
+  opened by right-click, then search, sorting, scrolling, taking and putting in, crafting and the clear button), Mod
+  Recipe Book (scene `recipebook`: JEI hidden, a recipe unlocked by a held item, anvil recipes among an item's uses
+  after holding an anvil, the book open in the inventory), and the dark at night with and without a torch in hand.
+  `SCENES` picks scene files by name; the kit scene always runs, as Starter Kit's screen opens on every first join.
+  The harness never moves the mouse (that would move this PC's cursor), so screenshots show no tooltips; scenes check
+  tooltip text instead, and send wheel and clicks to the screen directly.
 - Output goes to `tests/work/client-out/`: screenshots named `NN-<scene>-<name>.png`, the client and harness logs,
   any crash report, and `log-scan.txt` (the client log's errors and warnings, grouped). Checks print
   `[CLIENTTEST] PASS|FAIL` lines.

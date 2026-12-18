@@ -12,6 +12,15 @@
         { "condition": "neoforge:loot_table_id", "loot_table_id": "cataclysm:chests/amethyst_nest_chest" },
         { "condition": "neoforge:loot_table_id", "loot_table_id": "cataclysm:chests/desert_treasure" },
         { "condition": "neoforge:loot_table_id", "loot_table_id": "cataclysm:chests/frosted_prison_treasure" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "dungeoncrawl:chests/food" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "dungeoncrawl:chests/secret_room" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "dungeoncrawl:chests/stage_1" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "dungeoncrawl:chests/stage_2" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "dungeoncrawl:chests/stage_3" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "dungeoncrawl:chests/stage_4" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "dungeoncrawl:chests/stage_5" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "dungeoncrawl:chests/supply" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "dungeoncrawl:chests/treasure" },
         { "condition": "neoforge:loot_table_id", "loot_table_id": "iceandfire:chest/cyclops_cave" },
         { "condition": "neoforge:loot_table_id", "loot_table_id": "iceandfire:chest/fire_dragon_female_cave" },
         { "condition": "neoforge:loot_table_id", "loot_table_id": "iceandfire:chest/fire_dragon_male_cave" },
@@ -74,7 +83,8 @@
         { "condition": "neoforge:loot_table_id", "loot_table_id": "nomansland:chests/water_well" },
         { "condition": "neoforge:loot_table_id", "loot_table_id": "tide:chests/fishing_boat" }
       ]
-    }
+    },
+    { "condition": "minecraft:random_chance", "chance": 0.5 }
   ],
   "countRange": 1
 }

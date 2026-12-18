@@ -1,0 +1,7 @@
+{
+  "type": "hexcasting:inject_cyphers",
+  "conditions": [
+    { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/simple_dungeon" }
+  ],
+  "chance": 0.2
+}

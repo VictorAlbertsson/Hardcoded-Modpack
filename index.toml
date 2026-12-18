@@ -38,7 +38,7 @@ hash = "d26d986af2a7d896c39f12752c13fdaa950321ec828ef7f4fbfa919d91e66aae"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"
-hash = "4328007cc47aa29ed548196c83eafd871e9e07f89e6df67f4d620dddb67aa5ca"
+hash = "b951110e2562fb6969f22b4fba4ae68c8152bdb1127ebddd6e5f9cf1f0201782"
 
 [[files]]
 file = "config/serilum/starterkit.json"
@@ -143,6 +143,22 @@ hash = "5b83e637c8c6f5f860d1a38d938450a3645aceae320b9856a14e6a18abafd959"
 [[files]]
 file = "kubejs/data/cataclysm/curios/slots/hands.json"
 hash = "f18e9de7379f4a6aae97140f786b404af733d206831d2c7a4170a7831269610f"
+
+[[files]]
+file = "kubejs/data/dungeoncrawl/dungeon/biome_mappings/nomansland.json"
+hash = "471a87a3b611822d487ed98d649205b05bc57d8592c17156882cf60fb90e2e60"
+
+[[files]]
+file = "kubejs/data/dungeoncrawl/tags/worldgen/biome/has_structure/dungeon.json"
+hash = "d6c3ab46e486920ae8d8ba73527d88b3b2b9cce6e8a7b960e7e666b55568d310"
+
+[[files]]
+file = "kubejs/data/dungeoncrawl/theming/mappings/primary/nomansland.json"
+hash = "3d98c44d29171b949a30056c774de355e970c9b17bb3da51dbf78e81a33f37ec"
+
+[[files]]
+file = "kubejs/data/dungeoncrawl/theming/mappings/secondary/nomansland.json"
+hash = "84b2f604a1fab532c44aa910983b6538a6bb4f4b1636c9362d2e7deda93f12d7"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/caving/glowstick_thrown.json"
@@ -289,6 +305,10 @@ file = "kubejs/data/hardcoded/advancement/journal/monstrous_helm.json"
 hash = "7727da37c34226dc145881e7fe3cb520a571b1b235ff4109a7905936b31b22a1"
 
 [[files]]
+file = "kubejs/data/hardcoded/advancement/journal/mote_nexus.json"
+hash = "b879c81a074f239c3aa8c45a53455656cd743edbc25cdf7f5ad4400fa306680e"
+
+[[files]]
 file = "kubejs/data/hardcoded/advancement/journal/tamed.json"
 hash = "b9c1fbbf1edf125746b312d3419ca051c339fb6c8b7993f50530451e6538f726"
 
@@ -382,15 +402,15 @@ hash = "45ce62923a4684b08168dc799787a57538d8d61da2bda6ce42242820630f57fe"
 
 [[files]]
 file = "kubejs/data/hardcoded/loot_modifiers/hex_loot/cyphers.json"
-hash = "fb8cb3a27c52fbe8655d08b59133e2f277a6094bb54aa8c68515944f5d668400"
+hash = "6e675bfc7e018442ed4f2658e23fb087315c395b2e85ed801f02ca9a378a0cd3"
 
 [[files]]
 file = "kubejs/data/hardcoded/loot_modifiers/hex_loot/lore.json"
-hash = "04a5b61f173711d5a9d6aadf370d887379fb9bba564b16273d5a55c05aaedbb3"
+hash = "d073b355881ee62321f552ad3222191d641834ed0e9e6a88a447cc572a8df097"
 
 [[files]]
 file = "kubejs/data/hardcoded/loot_modifiers/hex_loot/scrolls.json"
-hash = "0bc8dfc88cc38c58bd709dac584b7679be5f66ff65f0e3afbe5959d532dde2ed"
+hash = "82172d8d639d40a5ac5f3abfe417551ab26024aee18ad54790d92cc7f3665838"
 
 [[files]]
 file = "kubejs/data/hardcoded/loot_table/boss_trinkets/damage_shield.json"
@@ -467,6 +487,130 @@ hash = "03d88793ef73820946e69be7f7651d599565ab086a4b5bd58d37d461762a81a0"
 [[files]]
 file = "kubejs/data/hexcasting/advancement/grant_patchi_book.json"
 hash = "a7a615e00f0146265ca53a880a59931bb4c03b78b4a2f3998d937ee21e185ab6"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/cypher/minecraft/chests/abandoned_mineshaft.json"
+hash = "05a789c68124a28500c222f595be50c4d7b18b30cef04145ced8f05c9953a16e"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/cypher/minecraft/chests/ancient_city.json"
+hash = "60c549b8f0a5f57530d4ae69015c22798ddfe4292b82f87cc14d954d3d7c69db"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/cypher/minecraft/chests/desert_pyramid.json"
+hash = "1cb3e2a4291048aea9af7ea427b9b41aaceed66a60e7f29d58c405f77e1a330c"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/cypher/minecraft/chests/jungle_temple.json"
+hash = "fbebc16f58636843536574848e40fc0a151579f10d7e1c0946104d099dba4d50"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/cypher/minecraft/chests/nether_bridge.json"
+hash = "589d90bf5d6f3e1f02a17864cac6f1fd86d6dbaf0e8bd19295210e1fbd4cebb0"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/cypher/minecraft/chests/simple_dungeon.json"
+hash = "c0eaf25b65a3995ea0a306291601a6dcee8a2e4d29ed49df55784224c43bd8fd"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/cypher/minecraft/chests/stronghold_corridor.json"
+hash = "bb33e975c76a61d97ab9f9e7936451feef6fe713793782b57189231614e6ae5b"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/lore/minecraft/chests/abandoned_mineshaft.json"
+hash = "4e99f55002161de9f3fb2d3d7ac0051e3a1908853d5ad0534d7d9a4c6d894bd4"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/lore/minecraft/chests/pillager_outpost.json"
+hash = "53d584d6dffe8aadaaaf9d5965db35836f4ba904f026aa4b26888ea92ea4ca46"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/lore/minecraft/chests/simple_dungeon.json"
+hash = "49acc4d1212df6e846fe96724cf123579f20a5a23fddde034adbec688b02d853"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/lore/minecraft/chests/stronghold_library.json"
+hash = "b29bbead39c61f19be400d1ae2869378f82c9675f60f584f289adb742e5bd3c6"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/lore/minecraft/chests/village/village_desert_house.json"
+hash = "26c1b2f6543aca1d8029a1b1087e44d8ec396592a130b357892bf5c4dfcf57bd"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/lore/minecraft/chests/village/village_plains_house.json"
+hash = "d36fe188c7cbac65f42e7bf54feb11bafe07f9a4db18fb7343aa363347949cd0"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/lore/minecraft/chests/village/village_savanna_house.json"
+hash = "931f0f603d5c0fad092c09182dff02a1e2bb870614a699dd4035b3751efa963e"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/lore/minecraft/chests/village/village_snowy_house.json"
+hash = "222935fa6b40a8e510827bd63300966024cbcf015a57f67184bf1e5445515c67"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/lore/minecraft/chests/village/village_taiga_house.json"
+hash = "c851de2d175ae9fbe498670a6c6e0f4bebcdcfb1fb0fb8dcc4b53c7e283abc89"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/lore/minecraft/chests/woodland_mansion.json"
+hash = "d326f0ee3aa1b73ce36452d506d7efb16f24ce749d66c40bd597df647392639a"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/abandoned_mineshaft.json"
+hash = "04ff436108dcb2c0258928ea4f98fc702944d35ab606be1223900824560b3f89"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/ancient_city.json"
+hash = "9aba933b0e1f0a211d647e2868a77477250f6b811ffe8781e1f6f7001a9019b0"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/bastion_other.json"
+hash = "2e8eec5e7d931234cc8fa00c02d09ff83e02735c218a1bb8407e0236939204c7"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/bastion_treasure.json"
+hash = "89c2f02a51fca1ade5db94b7357514cbcc2821cc5627680283b60d5652688e2f"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/desert_pyramid.json"
+hash = "fa9e077b24c13dd61b957072d4868820f640a280e47b33cf781808d612a530f4"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/end_city_treasure.json"
+hash = "fbcab4b6c34500374d1ee819305f50355b69dfdb4a3a25f940cc40f95068ff0d"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/jungle_temple.json"
+hash = "5fa11f1b0264be00fdf16933184e029688f0fb5de3c0217386bf378b9f458fbc"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/nether_bridge.json"
+hash = "d7cec7744911bef703ae3115652b659350ee8d97bf52b5352d7f183e3f4b95ec"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/pillager_outpost.json"
+hash = "1727980788a95255d6729ac9fdda532606d08503d2c05816fa7565c185a5ee55"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/shipwreck_map.json"
+hash = "dbb31197f47e5708e48ceaa7cf432347531b7c6fe60434b95717c1fb8de0b76c"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/simple_dungeon.json"
+hash = "512708727eec9bfba3d2240c43a654b624270ad313bc7af34bcc187f732b4fbb"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/stronghold_library.json"
+hash = "58701b31cbf7d5236f4d173ca2e304f3bf2a1fcebb00b3c1cc5cd5f950d61501"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/village/village_cartographer.json"
+hash = "1079c52aa019201ddfd2c7f60d7801c90ebb5b8d9045e27c57a1288bb21ef5ea"
+
+[[files]]
+file = "kubejs/data/hexcasting/loot_modifiers/scroll/minecraft/chests/woodland_mansion.json"
+hash = "9dd0a94342c045a91a946e3bc1684fd7f18b65b3e8eb054316c875c031beb9b1"
 
 [[files]]
 file = "kubejs/data/hexcasting/tags/item/staves.json"
@@ -732,6 +876,11 @@ hash = "d3c6f05de0c03ad9782c7eeaca201d687a4ea8abeb2d3bff852786e7b00cad13"
 metafile = true
 
 [[files]]
+file = "mods/dungeoncrawl.pw.toml"
+hash = "ea9aa01bef9a96106305fb131a39311e0acd7682ed863e8814cf1cfd5403ac88"
+metafile = true
+
+[[files]]
 file = "mods/elysium-api.pw.toml"
 hash = "320e38a0bb24767b93473c7d6c969c8ed4e3bf014d7db36a74ad646504ed16ce"
 metafile = true
@@ -786,8 +935,8 @@ file = "mods/grendel-2.0.1.jar"
 hash = "c92805f56e964ed6796891c2947752f8c9f1807654a1a7f22f207633c3e94a30"
 
 [[files]]
-file = "mods/hardcoded-1.0.0.jar"
-hash = "fa4b8f53f1000dae30d1f5ac5d678b79e3624dcad57741f06d1c151cd2482261"
+file = "mods/hardcoded-1.2.0.jar"
+hash = "8b907abd402c9c8e2262fb9fa13407e718a8d052698f4b44af66b811f7e2de56"
 
 [[files]]
 file = "mods/hexal-neoforge-1.21.1-0.3.0-4+1.21.1-neoforge-motefix.jar"
@@ -1049,6 +1198,10 @@ file = "patchouli_books/hardcoded_guidebook/en_us/categories/first_pages.json"
 hash = "b7011139d5f99035165073dbcf5574ef154ca61c2863948a1309ae67dd28a9d3"
 
 [[files]]
+file = "patchouli_books/hardcoded_guidebook/en_us/categories/hexes.json"
+hash = "2511f003cee893112756842b6b309ddc01f6e18592ffe203fd72a8edf1fc9ee9"
+
+[[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/categories/infusion.json"
 hash = "9b7d9c0e8d7b595da3e00a6a0d2af21e96cc572dc21565cdeb65885b90f62d19"
 
@@ -1073,8 +1226,16 @@ file = "patchouli_books/hardcoded_guidebook/en_us/entries/first_pages/the_compas
 hash = "44d3b978e2b1048b250493b4c567b0b194a2f75ec0d0eff3ef12380118cb4733"
 
 [[files]]
+file = "patchouli_books/hardcoded_guidebook/en_us/entries/first_pages/the_recipe_book.json"
+hash = "4ed06d8d2d04e732184d85afdf7616d485be434099fb75864061961bb5130c09"
+
+[[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/entries/first_pages/the_tome.json"
 hash = "aa9154ba89c32414c6c6ed04d3b912acc8c71ca94aeab32a51c2dcd2d573981b"
+
+[[files]]
+file = "patchouli_books/hardcoded_guidebook/en_us/entries/hexes/mote_nexus.json"
+hash = "075a985ad86ef896145b99c98a3b01bc2e67c9b2c1cf8a97331e726dd1e7319f"
 
 [[files]]
 file = "patchouli_books/hardcoded_guidebook/en_us/entries/infusion/infused_shelves.json"

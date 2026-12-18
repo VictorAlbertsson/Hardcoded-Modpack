@@ -1,0 +1,17 @@
+{
+  "name": "The Mote Nexus",
+  "icon": "hexal:mediafied_storage",
+  "category": "patchouli:hexes",
+  "advancement": "hardcoded:journal/mote_nexus",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Press $(k:use) on a $(item)Mote Nexus$() to open it like a chest, with a crafting grid below. Hold $(k:sneak) to place blocks against it instead.$(br2)Begin a search with @ to look through one mod's things."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Everything put in becomes a record of its own. A Nexus holds only so many, and joining records is a spell's work."
+    }
+  ]
+}
