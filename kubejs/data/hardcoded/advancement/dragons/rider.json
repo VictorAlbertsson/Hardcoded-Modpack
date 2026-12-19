@@ -1,19 +1,29 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "iceandfire:iceandfire/dragon_egg",
   "display": {
-    "icon": { "id": "iceandfire:dragon_horn" },
+    "icon": {
+      "id": "minecraft:saddle"
+    },
     "title": "Dragonrider",
-    "description": "",
-    "frame": "task",
-    "show_toast": false,
-    "announce_to_chat": false,
-    "hidden": true
+    "description": "Ride a dragon.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
   },
   "criteria": {
     "ride": {
       "trigger": "minecraft:started_riding",
       "conditions": {
-        "player": { "vehicle": { "type": ["iceandfire:fire_dragon", "iceandfire:ice_dragon", "iceandfire:lightning_dragon"] } }
+        "player": {
+          "vehicle": {
+            "type": [
+              "iceandfire:fire_dragon",
+              "iceandfire:ice_dragon",
+              "iceandfire:lightning_dragon"
+            ]
+          }
+        }
       }
     }
   }

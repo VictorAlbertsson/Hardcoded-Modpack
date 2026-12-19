@@ -1,18 +1,24 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:villagers/experienced",
   "display": {
-    "icon": { "id": "minecraft:brewing_stand" },
+    "icon": {
+      "id": "minecraft:brewing_stand"
+    },
     "title": "Master Cleric",
-    "description": "",
-    "frame": "task",
-    "show_toast": false,
-    "announce_to_chat": false,
-    "hidden": true
+    "description": "Trade with a master cleric.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
   },
   "criteria": {
     "trade": {
       "trigger": "minecraft:villager_trade",
-      "conditions": { "villager": { "nbt": "{VillagerData:{level:5,profession:\"minecraft:cleric\"}}" } }
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{level:5,profession:\"minecraft:cleric\"}}"
+        }
+      }
     }
   }
 }

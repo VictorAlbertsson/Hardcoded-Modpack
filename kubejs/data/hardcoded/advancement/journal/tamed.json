@@ -1,7 +1,9 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:journal/root",
   "display": {
-    "icon": { "id": "minecraft:bone" },
+    "icon": {
+      "id": "minecraft:bone"
+    },
     "title": "Cryptic Journal: Who It Hunts",
     "description": "",
     "frame": "task",
@@ -10,6 +12,8 @@
     "hidden": true
   },
   "criteria": {
-    "tamed": { "trigger": "minecraft:tame_animal" }
+    "tamed": {
+      "trigger": "minecraft:tame_animal"
+    }
   }
 }

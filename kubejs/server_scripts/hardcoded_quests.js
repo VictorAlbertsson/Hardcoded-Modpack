@@ -1,7 +1,8 @@
-// Hidden progress advancements (kubejs/data/hardcoded/advancement/): world conditions a player has met, granted by
-// this script. Spells are handled in startup_scripts/hardcoded_hex_quests.js. They were the quest book's steps; the
-// quest book is gone (2.0.0), and they are kept for the player guide to be rebuilt on advancements (user's
-// decision, 2026-12-16), so players' progress is already recorded when it arrives.
+// The player guide's advancements (kubejs/data/hardcoded/advancement/: the Hardcoded tab, and the Hexal steps in
+// Hex Casting's tab) that no advancement trigger can tell: world conditions a player has met, granted by this
+// script. Spells are handled in startup_scripts/hardcoded_hex_quests.js, grave claims in
+// startup_scripts/hardcoded_graves.js. Most of these were the quest book's steps (removed in 2.0.0), kept hidden
+// until the guide was built on them (2.3.0), so players' progress was already recorded.
 //
 // Performance: the spawn handlers are filtered to one entity type by KubeJS itself, and the
 // new-moon check runs once a second on the overworld only.
@@ -29,16 +30,6 @@ PlayerEvents.loggedOut(event => {
 if (Platform.isLoaded('hexal')) {
   EntityEvents.spawned('hexal:wisp/wandering', event => {
     grant(event.level.getNearestPlayer(event.entity, 24), 'hardcoded:hexal/slipway')
-  })
-}
-
-// ---- Glowsticks: a thrown glowstick is an entity until it lands, and its owner is the thrower ----
-// (Declared outside the `if`: KubeJS's Rhino rejects a const inside a top-level block.)
-const HardcodedServerPlayer = Java.loadClass('net.minecraft.server.level.ServerPlayer')
-if (Platform.isLoaded('spelunkery')) {
-  EntityEvents.spawned('spelunkery:glowstick', event => {
-    const owner = event.entity.getOwner()
-    if (owner instanceof HardcodedServerPlayer) grant(owner, 'hardcoded:caving/glowstick_thrown')
   })
 }
 

@@ -1,13 +1,15 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:hexal/mote",
   "display": {
-    "icon": { "id": "minecraft:emerald" },
+    "icon": {
+      "id": "minecraft:emerald"
+    },
     "title": "Trading by Mote",
-    "description": "",
+    "description": "Trade with motes.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "granted_by_script": {

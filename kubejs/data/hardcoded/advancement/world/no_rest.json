@@ -1,0 +1,38 @@
+{
+  "parent": "hardcoded:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_bed"
+    },
+    "title": "No Rest",
+    "description": "Try to sleep.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "before": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "advancements": {
+              "minecraft:adventure/sleep_in_bed": true
+            },
+            "type": "minecraft:player"
+          }
+        }
+      }
+    },
+    "tried": {
+      "trigger": "minecraft:slept_in_bed"
+    }
+  },
+  "requirements": [
+    [
+      "tried",
+      "before"
+    ]
+  ]
+}

@@ -1,13 +1,15 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:villagers/second_chance",
   "display": {
-    "icon": { "id": "minecraft:white_bed" },
+    "icon": {
+      "id": "minecraft:white_bed"
+    },
     "title": "Beds at Last",
-    "description": "",
+    "description": "Beds have a use after all.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "granted_by_script": {

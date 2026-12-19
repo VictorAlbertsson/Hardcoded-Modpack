@@ -201,13 +201,14 @@ function kitTrinketsUnobtainable(server) {
 
 // A player's Curios slots, one of each. Back comes from Reliable Backpacks and Elytra Slot, charm from Ice and Fire,
 // head from Hex (and Cataclysm, Artifacts), informational from Tide, feet from Artifacts and Cataclysm;
-// Trinkets and Baubles gives ring, body, belt, curio, hands and necklace (not bracelet, which none of its items use).
+// Trinkets and Baubles gives ring, body, belt, hands and necklace (not bracelet, which none of its items use, nor the
+// generic curio slot, whose only items fit every other slot too).
 // Cataclysm's rings, waist and talisman slots are left out, and hands stays one slot
 // (kubejs/server_scripts/cataclysm.js). Then the back-slot trade-off: an item that fits back and also another slot
 // would give a second back slot. Items that fit every slot (the generic curio tag) are allowed only if listed below;
 // Trinkets and Baubles' inertia stones and Teddy Bear had that tag and go in charm only (trinkets_and_baubles.js).
 function kitCuriosSlots(server) {
-  const want = 'back, belt, body, charm, curio, feet, hands, head, informational, necklace, ring'
+  const want = 'back, belt, body, charm, feet, hands, head, informational, necklace, ring'
   // Items that fit any slot: Artifacts' Whoopee Cushion, and Trinkets and Baubles' Stone of Weightlessness (unobtainable).
   const anySlot = ['artifacts:whoopee_cushion', 'trinketsandbaubles:weightless_stone']
   const charmOnly = ['trinketsandbaubles:inertia_null_stone', 'trinketsandbaubles:greater_inertia_stone', 'trinketsandbaubles:teddy_bear']

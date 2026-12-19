@@ -1,13 +1,15 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:hex/first_cast",
   "display": {
-    "icon": { "id": "minecraft:glowstone_dust" },
+    "icon": {
+      "id": "minecraft:glowstone_dust"
+    },
     "title": "Conjure Light",
-    "description": "",
+    "description": "Make light out of nothing.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "granted_by_script": {

@@ -1,13 +1,15 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:hexal/wisp",
   "display": {
-    "icon": { "id": "minecraft:paper" },
+    "icon": {
+      "id": "minecraft:paper"
+    },
     "title": "Messages",
-    "description": "",
+    "description": "Send a message over a link.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "granted_by_script": {

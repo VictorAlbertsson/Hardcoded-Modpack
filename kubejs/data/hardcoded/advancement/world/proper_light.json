@@ -1,0 +1,29 @@
+{
+  "parent": "hardcoded:world/light_in_hand",
+  "display": {
+    "icon": {
+      "id": "minecraft:lantern"
+    },
+    "title": "A Proper Light",
+    "description": "Carry a lantern.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_lantern": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:lantern",
+              "minecraft:soul_lantern"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

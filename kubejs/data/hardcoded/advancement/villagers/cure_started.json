@@ -1,20 +1,29 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:villagers/found",
   "display": {
-    "icon": { "id": "minecraft:fermented_spider_eye" },
+    "icon": {
+      "id": "minecraft:fermented_spider_eye"
+    },
     "title": "Weakness",
-    "description": "",
+    "description": "Begin a cure.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "fed_golden_apple": {
       "trigger": "minecraft:player_interacted_with_entity",
       "conditions": {
-        "item": { "items": "minecraft:golden_apple" },
-        "entity": { "type": "minecraft:zombie_villager", "effects": { "minecraft:strength": {} } }
+        "entity": {
+          "effects": {
+            "minecraft:strength": {}
+          },
+          "type": "minecraft:zombie_villager"
+        },
+        "item": {
+          "items": "minecraft:golden_apple"
+        }
       }
     }
   }

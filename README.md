@@ -9,6 +9,8 @@ A packwiz modpack for Minecraft 1.21.1 on NeoForge 21.1.268, exported for Modrin
   (`patchouli_books/`), and exports (`*.mrpack`) are ignored by git.
 - `.gitattributes` turns off line-ending conversion, so files keep the exact bytes `index.toml` hashed.
 - Run the test suite (below) before every release and after every mod update.
+- `bug-reports/` holds drafts of reports for other mods' trackers, written to be posted as they are (not part of
+  the pack).
 
 ## Bundled jars
 
@@ -176,8 +178,9 @@ run the tests.
     and to Dungeon Crawl's mappings (the tests fail until it is). A new NML wood needs a staff in
     `kubejs/startup_scripts/hex_staffs_nml_woods.js`.
 - **Trinkets and Baubles**: `kubejs/data/trinketsandbaubles/curios/entities/shipin.json` replaces its list of player
-  slots with ring, body, belt, curio, hands and necklace (it would also add bracelet, which none of its items use). If
-  it renames that file, its own list applies again (the tests fail).
+  slots with ring, body, belt, hands and necklace (it would also add bracelet, which none of its items use, and Curios'
+  generic curio slot, whose only items fit every other slot too). If it renames that file, its own list applies again
+  (the tests fail).
 - **L_Ender's Cataclysm**: `kubejs/data/cataclysm/curios/entities/slots.json` replaces its list of player slots with
   head, necklace, hands and feet (it would also add rings, waist and talisman). Its ring, belts and skull are tagged
   into ring, belt and charm instead (`kubejs/server_scripts/cataclysm.js`). The boss trinkets hang on its boss loot
@@ -224,15 +227,44 @@ run the tests.
 - **Biolith**: the pack's own mod patches the shuffle in `DimensionBiomePlacement$ReplacementRequestSet.complete`
   (3.0.14). An update that changes it makes the fix stop applying (or fall back to Biolith's shuffle, with a warning
   in the log), without an error; the server test `biolith_stable_order` then fails.
+- **Jaden's Nether Expansion**: `kubejs/data/netherexp/advancement/nether/soul_sand_valley/big_brain_time.json`
+  fixes the advancement's parent. 2.4.1 names `netherexp:nether/soul_sand_valley/brain_food`, which doesn't exist
+  (the real one is `netherexp:nether/brain_food`), so the game dropped "Yeah, This is Big Brain Time" and logged
+  "Couldn't load advancements". Upstream issue #354 (ThatJadenXgamer/Jadens-Nether-Expansion); drop the file once
+  a release fixes the path. The server test `netherexp_big_brain_time` checks that it loads.
+- **Enhanced Celestials 2** (the blood moon, see below): `kubejs/data/enhancedcelestials2defaultlunarevents/`
+  replaces the blood moon's list of modifiers (`event/blood_moon.json`, without its chat messages and sleep block)
+  and every event's `event_probability` file (no dimensions, so EC2 schedules nothing itself). After an update,
+  compare the blood moon's own list with ours. An event it adds, or a renamed probability file, would come back on
+  EC2's schedule (test `blood_moon_probabilities`). The scripts use EC2's API (2.0.3.4:
+  `EnhancedCelestials.lunarForecastWorldData`, and the forecast's `insertLunarEvent` and
+  `currentLunarEventHolder`); if it changes, the tests `blood_moon_live` and `blood_moon_wrong_mobs` fail.
+- **The player guide's advancements** (see below) lean on other mods' data and code:
+  - Grendel: `kubejs/data/grendel/advancement/grendel/` moves its two advancements into the Hardcoded tab (new parent
+    and text, the same criterion `grendel`, which Grendel's code awards by that name).
+  - Hex Casting and Ice and Fire: the Hexal steps hang under `hexcasting:root` and `hexcasting:enlightenment`,
+    Dragonrider under `iceandfire:iceandfire/dragon_egg`. If an update renames one, what hangs under it doesn't
+    load at all; the server test `guide_tree` lists it as missing.
+  - You're in Grave Danger: `kubejs/startup_scripts/hardcoded_graves.js` listens to its `GraveClaimEvent`; the
+    server test `guide_grave` claims a real grave.
 
 ## Deliberate, though they look like mistakes
 
 - No Create, no recipe viewer and no quest book (removed in 2.0.0). Create didn't fit the pack's mysterious, eerie
   mood, and JEI was only there for Create. JEI is back, but only as Mod Recipe Book's engine (below),
-  with nothing of its own on screen. The player guide is to be rebuilt on the Cryptic Journal and advancements:
-  the hidden advancements in `kubejs/data/hardcoded/advancement/` (caving, dragons, gear, hex, hexal, villagers,
-  world) are the old quest book's steps, still granted by `kubejs/server_scripts/hardcoded_quests.js` and
-  `kubejs/startup_scripts/hardcoded_hex_quests.js`, so players' progress is recorded for that guide.
+  with nothing of its own on screen. The player guide is the Cryptic Journal plus advancements (2.3.0):
+  - The **Hardcoded** tab (`kubejs/data/hardcoded/advancement/`) holds only what is the pack's own: the dark, the
+    last villagers, and the step from villagers into Hex. Other mods' tabs cover their own systems. The pack's
+    steps for a mod with no tab of its own hang in the tab of the mod it extends: Hexal's in Hex Casting's, and
+    "ride a dragon" in Ice and Fire's.
+  - Descriptions say what to do, never how; the screen shows an advancement only once the player is within two
+    steps of it. Toasts for all, chat only for goals and challenges.
+  - Most of them were the quest book's steps, kept as hidden advancements from 2.0.0 on, so the guide arrived with
+    players' progress already in it. They are granted by `kubejs/server_scripts/hardcoded_quests.js`,
+    `kubejs/startup_scripts/hardcoded_hex_quests.js` (spells) and `kubejs/startup_scripts/hardcoded_graves.js`
+    (Grave Danger). First Trade, A Second Chance and No Rest also count the vanilla advancements for the same
+    things, for players from before.
+  - The journal's unlocks hang under `hardcoded:journal/root`, which has no display, so they show on no tab.
 - The map is Antique Atlas, an item: it isn't kept on death (the grave holds it), and losing it loses that map.
   Copies made from it (atlas + empty atlas) share one map. Xaero's World Map left in 2.0.0.
 - New players get no guidebooks on joining; they choose a starting kit instead (Starter Kit,
@@ -318,10 +350,10 @@ run the tests.
   chest loot is off (`config/trinketsandbaubles-common.toml`). Night vision,
   free-flight, mana, race-potion and race-ring items stay out (the Fairy kit gives the Fairy race as an effect). The
   Fairy's flight is free on purpose; the Fairy pays in health, armor and attack.
-- Players have one Curios slot of each kind, whichever mod adds it: back, belt, body, charm, curio, feet, hands, head,
-  informational, necklace and ring. Cataclysm's belts would open two talisman slots each; with no talisman slot on
-  players they don't. Trinkets and Baubles' two inertia stones and Teddy Bear carry Curios' generic `curio` tag, which
-  fits every slot; they go in the charm slot only instead.
+- Players have one Curios slot of each kind, whichever mod adds it: back, belt, body, charm, feet, hands, head,
+  informational, necklace and ring. There is no generic curio slot. Cataclysm's belts would open two talisman slots
+  each; with no talisman slot on players they don't. Trinkets and Baubles' two inertia stones and Teddy Bear carry
+  Curios' generic `curio` tag, which fits every slot; they go in the charm slot only instead.
 - Artifacts are the general chest loot (Trinkets and Baubles stay for bosses). They are half as common as by default
   (`artifactRarity = 2`), and its underground campsites have no light sources, so caves stay dark for Grendel.
 - Left out because they work around pack rules (`kubejs/server_scripts/cataclysm.js`, `config/artifacts/items.toml`):
@@ -330,6 +362,20 @@ run the tests.
 - Cataclysm's bosses run at their default health and damage. Apothic Attributes' armor formula already lets their big
   hits through netherite, and Hard difficulty multiplies them by 1.5.
 - Cataclysm's desert village keeps its villager and iron golem, though there are no vanilla villages.
+- The blood moon (Enhanced Celestials 2, 2.3.0) is unannounced: no chat message, only a red moon and sky and the
+  event's music. Monsters come at 2.25 times the usual cap and spawn on the surface (light still keeps them off),
+  and a zombie siege comes at 50% a night instead of 10%; with no vanilla villages, that means a player's own village
+  of cured villagers. The pack picks the nights, not EC2 (`kubejs/startup_scripts/blood_moon.js`): only full moons,
+  never before day 24, at least 24 days apart (at most every third full moon), then a 1 in 2 chance, so on average
+  every fourth full moon. EC2's scheduler forgets past events at each of its 100-day years (two blood moons in a row
+  were possible, or a world's first night), so its schedule is off, and so are its other moons (blue, harvest,
+  super). Rain holds a blood moon off until the sky clears. EC2's sleep block is left out: Grendel forbids sleep
+  anyway, and the block's message would name the event. EC2's client would download community translations and
+  ask players in chat to help translate; `config/enhancedcelestials2core/translations.json` turns both off.
+- Under the blood moon, 1 in 5 monsters that spawn naturally is wrong in one way: swift (35% faster), hardy (twice
+  the health, harder to knock back), burning (on fire until dawn without harm, and sets what it hits on fire) or
+  flickering (invisible for moments). Nothing labels them (`kubejs/startup_scripts/blood_moon_mobs.js`). This is the
+  pack's take on infernal mobs: elites with names, affixes and loot didn't fit the mood.
 
 ## Known issue: crash on the loading screen
 
@@ -383,10 +429,16 @@ SCENES=journal,atlas bash tests/run-client.sh
   Antique Atlas (opening it, and zooming with the mouse wheel), the Mote Nexus terminal (scene `nexus`: a filled Nexus
   opened by right-click, then search, sorting, scrolling, taking and putting in, crafting and the clear button), Mod
   Recipe Book (scene `recipebook`: JEI hidden, a recipe unlocked by a held item, anvil recipes among an item's uses
-  after holding an anvil, the book open in the inventory), and the dark at night with and without a torch in hand.
+  after holding an anvil, the book open in the inventory), the player guide (scene `guide`: the Hardcoded and Hex
+  Casting tabs, before and after granting all of them), the dark at night with and without a torch in hand, and a
+  blood moon (scene `blood_moon`: started by EC2's command, the moon and the land at midnight).
   `SCENES` picks scene files by name; the kit scene always runs, as Starter Kit's screen opens on every first join.
   The harness never moves the mouse (that would move this PC's cursor), so screenshots show no tooltips; scenes check
   tooltip text instead, and send wheel and clicks to the screen directly.
+- The harness runs as a startup script, and KubeJS holds the startup scripts' lock while a scene waits for its world
+  to load. A startup script's native listener on something the server does often (ticks, spawns) then waits for
+  that lock, and client and server hang on each other. So those listeners go in server scripts, calling functions
+  that startup scripts put on `global` (as `server_scripts/blood_moon.js` does).
 - Output goes to `tests/work/client-out/`: screenshots named `NN-<scene>-<name>.png`, the client and harness logs,
   any crash report, and `log-scan.txt` (the client log's errors and warnings, grouped). Checks print
   `[CLIENTTEST] PASS|FAIL` lines.

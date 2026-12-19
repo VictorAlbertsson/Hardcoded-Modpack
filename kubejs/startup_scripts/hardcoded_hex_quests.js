@@ -1,6 +1,6 @@
-// Hidden progress advancements: notices the spells the former Media and Wisp & Mote quests asked for and grants
-// the hidden advancements in kubejs/data/hardcoded/advancement/ for them. Kept for the player guide to be rebuilt
-// on advancements (see kubejs/server_scripts/hardcoded_quests.js).
+// The player guide's spell advancements: notices the spells the former Media and Wisp & Mote quests asked for and
+// grants the advancements in kubejs/data/hardcoded/advancement/hex/ (the Hardcoded tab) and hexal/ (Hex Casting's
+// tab) for them. See also kubejs/server_scripts/hardcoded_quests.js.
 //
 // Performance rules:
 // - The per-pattern hook is attached to a cast only while its caster still lacks one of these

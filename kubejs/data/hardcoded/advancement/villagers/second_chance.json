@@ -1,0 +1,38 @@
+{
+  "parent": "hardcoded:villagers/cure_started",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": "A Second Chance",
+    "description": "Bring one back.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "before": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "advancements": {
+              "minecraft:story/cure_zombie_villager": true
+            },
+            "type": "minecraft:player"
+          }
+        }
+      }
+    },
+    "cured": {
+      "trigger": "minecraft:cured_zombie_villager"
+    }
+  },
+  "requirements": [
+    [
+      "cured",
+      "before"
+    ]
+  ]
+}

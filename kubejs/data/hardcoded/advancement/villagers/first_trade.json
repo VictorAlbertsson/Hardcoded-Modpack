@@ -1,0 +1,38 @@
+{
+  "parent": "hardcoded:villagers/second_chance",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": "First Trade",
+    "description": "Strike a bargain.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "before": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "advancements": {
+              "minecraft:adventure/trade": true
+            },
+            "type": "minecraft:player"
+          }
+        }
+      }
+    },
+    "traded": {
+      "trigger": "minecraft:villager_trade"
+    }
+  },
+  "requirements": [
+    [
+      "traded",
+      "before"
+    ]
+  ]
+}

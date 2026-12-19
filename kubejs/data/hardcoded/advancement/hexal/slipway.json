@@ -1,13 +1,15 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hexcasting:root",
   "display": {
-    "icon": { "id": "minecraft:amethyst_cluster" },
+    "icon": {
+      "id": "minecraft:amethyst_cluster"
+    },
     "title": "Slipways",
-    "description": "",
+    "description": "Find where wisps come from.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "granted_by_script": {

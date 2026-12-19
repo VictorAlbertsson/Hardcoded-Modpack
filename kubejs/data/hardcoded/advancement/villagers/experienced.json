@@ -1,18 +1,47 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:villagers/first_trade",
   "display": {
-    "icon": { "id": "minecraft:emerald_block" },
+    "icon": {
+      "id": "minecraft:emerald_block"
+    },
     "title": "Experienced",
-    "description": "",
+    "description": "Trade with a journeyman, or better.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
-    "level_3": { "trigger": "minecraft:villager_trade", "conditions": { "villager": { "nbt": "{VillagerData:{level:3}}" } } },
-    "level_4": { "trigger": "minecraft:villager_trade", "conditions": { "villager": { "nbt": "{VillagerData:{level:4}}" } } },
-    "level_5": { "trigger": "minecraft:villager_trade", "conditions": { "villager": { "nbt": "{VillagerData:{level:5}}" } } }
+    "level_3": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{level:3}}"
+        }
+      }
+    },
+    "level_4": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{level:4}}"
+        }
+      }
+    },
+    "level_5": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{level:5}}"
+        }
+      }
+    }
   },
-  "requirements": [["level_3", "level_4", "level_5"]]
+  "requirements": [
+    [
+      "level_3",
+      "level_4",
+      "level_5"
+    ]
+  ]
 }

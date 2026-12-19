@@ -1,7 +1,9 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:journal/root",
   "display": {
-    "icon": { "id": "minecraft:sculk" },
+    "icon": {
+      "id": "minecraft:sculk"
+    },
     "title": "Cryptic Journal: The Dark",
     "description": "",
     "frame": "task",
@@ -12,12 +14,35 @@
   "criteria": {
     "bitten": {
       "trigger": "minecraft:location",
-      "conditions": { "player": { "type_specific": { "type": "minecraft:player", "advancements": { "grendel:grendel/survived_bite": true } } } }
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "advancements": {
+              "grendel:grendel/survived_bite": true
+            },
+            "type": "minecraft:player"
+          }
+        }
+      }
     },
     "eaten": {
       "trigger": "minecraft:location",
-      "conditions": { "player": { "type_specific": { "type": "minecraft:player", "advancements": { "grendel:grendel/eaten": true } } } }
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "advancements": {
+              "grendel:grendel/eaten": true
+            },
+            "type": "minecraft:player"
+          }
+        }
+      }
     }
   },
-  "requirements": [["bitten", "eaten"]]
+  "requirements": [
+    [
+      "bitten",
+      "eaten"
+    ]
+  ]
 }

@@ -13,6 +13,10 @@ file = "config/artifacts/items.toml"
 hash = "aac925157fb060324dee154d9afb1d51187651be678fe51a60547c27e9904c57"
 
 [[files]]
+file = "config/enhancedcelestials2core/translations.json"
+hash = "ca187fe5c82c892b512d33479b28c0ade281734322ad2261732654cb3fb52d88"
+
+[[files]]
 file = "config/grendel-common.toml"
 hash = "e3f8f216ee59972918e5cd15e84dc531b58cd303d85485d6d4648d60a36a6a92"
 
@@ -161,160 +165,192 @@ file = "kubejs/data/dungeoncrawl/theming/mappings/secondary/nomansland.json"
 hash = "84b2f604a1fab532c44aa910983b6538a6bb4f4b1636c9362d2e7deda93f12d7"
 
 [[files]]
-file = "kubejs/data/hardcoded/advancement/caving/glowstick_thrown.json"
-hash = "2c99ea7ae61c5c9e6ff658c70d90f492b340160c1879ec1826e68555c22c8119"
+file = "kubejs/data/enhancedcelestials2defaultlunarevents/enhancedcelestials2core/lunar/event/blood_moon.json"
+hash = "3eed1f2ea56484f3a3b95c56b7bf8984c96e829cc1e1f7bf0f763cc1c9835112"
 
 [[files]]
-file = "kubejs/data/hardcoded/advancement/caving/rope.json"
-hash = "bedc095de642454155cb68573ac05bdfeabe62cbf22bd16979a0fa87a99ffe08"
+file = "kubejs/data/enhancedcelestials2defaultlunarevents/enhancedcelestials2core/lunar/event_probability/blood_moon.json"
+hash = "ef3359093a5a8613d4641081bcbbee1d32626139c4abf07242a969be86e3cecd"
 
 [[files]]
-file = "kubejs/data/hardcoded/advancement/caving/tangle_ladder.json"
-hash = "0fd3e6e6fcb67f645b7700f25c024b29fb4a2b8edb93368264e81929453c5f28"
+file = "kubejs/data/enhancedcelestials2defaultlunarevents/enhancedcelestials2core/lunar/event_probability/blue_moon.json"
+hash = "38115b69e97593b94476e54defc171e11fd3d2a41973c428300ae499b326b310"
+
+[[files]]
+file = "kubejs/data/enhancedcelestials2defaultlunarevents/enhancedcelestials2core/lunar/event_probability/harvest_moon.json"
+hash = "fe4c5c4fb029edcaa4315e177d4b722c2ec59d5efb874a7922006897b04fdfe3"
+
+[[files]]
+file = "kubejs/data/enhancedcelestials2defaultlunarevents/enhancedcelestials2core/lunar/event_probability/super_blood_moon.json"
+hash = "9f8a738af5d9b5d14d2b0c73fc12d0a30c2eb94194c45b3e77721e184f62bab5"
+
+[[files]]
+file = "kubejs/data/enhancedcelestials2defaultlunarevents/enhancedcelestials2core/lunar/event_probability/super_blue_moon.json"
+hash = "9f04912ed6d74844a2e5dd8e02f37a29436102f93e7197c11c804bae3255e28f"
+
+[[files]]
+file = "kubejs/data/enhancedcelestials2defaultlunarevents/enhancedcelestials2core/lunar/event_probability/super_harvest_moon.json"
+hash = "ec64bb0ac23e09500485e1bba5923ec85dfc26d7cea09208888a65004e91f693"
+
+[[files]]
+file = "kubejs/data/enhancedcelestials2defaultlunarevents/enhancedcelestials2core/lunar/event_probability/super_moon.json"
+hash = "62800a90befe2baeb8bdf426443ba44d79efdf08f7664ed3d601ec7b97a08e58"
+
+[[files]]
+file = "kubejs/data/grendel/advancement/grendel/eaten.json"
+hash = "0485a3e79cccdf049edb0aa76288e699ab2df4345442518c774d36828659ab41"
+
+[[files]]
+file = "kubejs/data/grendel/advancement/grendel/survived_bite.json"
+hash = "645a758f8c0a9354eff76bf8cc3e588701f8aebf132f74b7b760d5b2f78dbaaa"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/dragons/rider.json"
-hash = "7f1aa80d8d1eb3ddc9f9678602bbe991018264092293c16c6bc26facead98d39"
+hash = "d7f2da7f1e7d481059dff727adb3036378096b306cdf3a6f0baf1c326ae38cf4"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/gear/backpack_placed.json"
-hash = "979e086c782bb5bf7e39ba0b53e2d43350f6a746a205356a6dba345b69e50fe3"
+hash = "a151d7c313794ac4b6ec1f053f0f593bcc5f02a05919f152734d9aa1844f5529"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hex/conjure_light.json"
-hash = "9ba950852d395e63afda8152d8cde9be7a2af4b0b84f8157f8c4f5c9b3bad5a5"
+hash = "99f5262905b8f25244caae4260691c861ce44a158eb8dbc84eb5b5d9163cafa3"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hex/first_cast.json"
-hash = "5f50ae9be1bdcbe9e57fefdde53f8ce4e38b0ac189acd7eb2a21f43bbf6e14e5"
+hash = "1cb23071a73325ea441635ebd3ef7021128aa1e40e0fcdf4a2a340562c3918e3"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hex/flay_mind.json"
-hash = "e72e1e8b5a73fd8a6f62763cca258e50ce7b7161059586b2ccde57aaa167fc0b"
+hash = "501c7b0d7565e0b36684b7bc3e28da9a35d20ff19dd44caa9850d3f778e28f6e"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hex/night_vision.json"
-hash = "38953a811954630a23cbe0ca68086ed75b38209c625f73920f4cf55a50559f11"
+hash = "f1b282d9043dc38ebf5d59ea011882cbc946d7965b266787b97a16b73b10523c"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/accelerate.json"
-hash = "6a87d30c2bf69454c7962b1198351a84204249ac12e81977377daac206a8b9ab"
+hash = "e9e60aa474db801ecc0b7a35f37147cbfebb582528944fdafcd64f4268579534"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/cyclic_wisp.json"
-hash = "bb680632987bf25475f307d8e22da546f44147d0dd858e37858f23ea34f6da8c"
+hash = "1877b055f31e9ea97f81b64579b905dee6bbe85c4b6f5dbd5c7366cc18830e93"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/everbook.json"
-hash = "f888d7d9bb4dce94c7e52383d3d2246aa586b24af4e28f65668cef9c2202e222"
+hash = "691cb1bc0818b37bfccb6ac5bf22dbd1c0a80e3fa470afb6f8edbfa8dbf95eb9"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/familiar.json"
-hash = "a5529c1d15fb14fc28da03b4df760994b31338ce8e209e4fc44a72282d5a9781"
+hash = "f90fb60ff44d4cb25bc7fb7f3e2a7ac9b995209ee75a00ef520a68078b186fe0"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/gate.json"
-hash = "b195f58431e67451e9d895ed78dab4a9efaf230c3c7e1672f1d6c8bb93a2fe15"
+hash = "432efb9bcd5bb998205587f3ccf2805b87710f36b405e5b2047c66fe59ad0601"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/message.json"
-hash = "760fa3e89f8c9ba65a304ed1caa76c8d17b829f38a9ebc89c3dda638654af388"
+hash = "f5a0a06112287edba1e31903813074afcfd4e643009a2db7d4d953864152061d"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/mote.json"
-hash = "b92de9e8b14554faf0982be6cd40679ea30f58a014ad8753adce20c69b52dbd8"
+hash = "cdfb09c1805316778458a6ed1815344855e4bc1c3643155e169fd04fba747c66"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/mote_craft.json"
-hash = "b41f8c9176f9fe979ba52552f5cdf7f299fdf879c34a4cb301095d787b7fb80c"
+hash = "577ed67b11efc0045c8a80f617cf4e9cac044f89b1e6d546fd73aec07f920d86"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/mote_trade.json"
-hash = "91f28f3e7981a905a3bbfef7ba57e9670239ab84bf67222dab57544ac66c86b2"
+hash = "1ddd94fb7b5a8a9d548d9d253440edaaba0fb9bf0fda39c4af315e555ad36e66"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/slipway.json"
-hash = "fab58f8ea9343cb642d855b5ed01198b6e9aed331fa925e6d203efd97db7f07b"
+hash = "22d6eaff12e669cdcda6f61eef05bdc59d52985b39ae3f5fe7140ae0bdc51812"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/wisp.json"
-hash = "bbed643d538a3d0975ff72a81f8bc8cd9d568dc1fb82882799d651c200a272c9"
+hash = "a918748629088a9a6e036053717c2b4339bea0983f8e89c1d54319d323e9a10f"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/wisp_light.json"
-hash = "a5812df9e0ff5f22b956352977b78d2f0756e25d5acf216220607c8345b730f1"
+hash = "182c3654184eb86b00ea941692b3ce605df3c79ee84b1f8404f27ee1072b2164"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/wisp_mote.json"
-hash = "b9e1e31dad842e0b50b15ee5ff520c9a7b43074fa7772ddd79312f107988522e"
+hash = "f396d3e2b77fc354ef4d157d483d6f7126d1e9a8521beeb6c7705f5c9c6d253f"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/wisp_smelt.json"
-hash = "5305ede9b73179897835c32a2ccc9cece04d1bb650023e10b0e3e8f0337c454b"
+hash = "b10063c79ed271978f8dc3091d3a97d0dc2274b8592768e56505958f6ecb3ef2"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/hexal/wisp_use.json"
-hash = "3f90d090dd9bd80fc0bfd04c3211cd7f1ffe6ed3913271375b7f5c991b88c055"
+hash = "6e57b619365298e316d811917b1e8cdb4a9dc981f9d697209ac2039f3088bf39"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/amethyst_blessing.json"
-hash = "bfaaebb577f1f3a7f9a5bb61eca8239495e2fa4c613742179c0abd7ea177bf10"
+hash = "07b9d5dcf92f3b66df1cc0bb7ffd8565c4cc4a2708a6296f8ea0f4f1ebf9bf4b"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/fusion.json"
-hash = "31d481e35264ea1bad614b4b8757af16786e28b1375f361e58b3b3279e073f75"
+hash = "5010e5911a377aece0446fb6e939fe6791bd5f8267e69fb6895c9b965ea9dbdb"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/fusion/brontes.json"
-hash = "1bddbeb9f24e8b05eee9b4885f0056e93c93e7e6a5be116a196c02848e99b4dd"
+hash = "f7384d04291b658c0db15d286d5984566414d8cb02c4bb9be623413b068d2b7c"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/fusion/gauntlet_of_bulwark.json"
-hash = "914ce62882ee2c627345c4a64ae68ec7c6edc15493c9993b86059dc5461b0b66"
+hash = "fe48724281d78a5037211dbd0a0999789ea081ca5c2f506661aa9432b13202be"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/fusion/gauntlet_of_maelstrom.json"
-hash = "c5dc496a47644a5e139ecb264fbdf41a828c807523c2df505bdbf0ae06f509db"
+hash = "8ad7ed214589b582eb234acf85b9d46e32708e6a9c12f9da61d12172e91961c7"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/fusion/the_immolator.json"
-hash = "9bd9a6ae39109ea9533b2f9f23f0f2c95ff0cc2add4c20fa810e765ad5ca7aa2"
+hash = "53100aceeb701b3fff578cc3c75d520b185db30ac5a1a30b7c1a3a36b4f65e2e"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/fusion/void_assault_shoulder_weapon.json"
-hash = "c0dba1903297a44cc1a3a15f05ac6b8a566a2e039c7651bd35f2c5421a00cb1e"
+hash = "f2bd8bd25d057d29f108240953acd972b48a0a5f3da5aceba2c6fb033505a693"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/fusion/void_forge.json"
-hash = "a959934f3b7f9dd4aac36780212b27db248cc15630d74e7609e25ed92c102446"
+hash = "8d33dfad0c030ea7df275955975df65480dc5a89a761356bce9243b4cc074c6c"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/fusion/wrath_of_the_desert.json"
-hash = "1678ab4d36ded35c4f6542b4d49bff8d57d77ef007fc0987409f8d082bed6c60"
+hash = "85e23fbe91c0ac6c3ae70b71052c1f33f3b426f51647d49aa6815392ab25cf7e"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/infused_shelves.json"
-hash = "cef92fc1c5f66d479e9c42dd1e64801b7700d7dfd79c798dff5d8550b9b75a4c"
+hash = "751ef77cdf2212e229ed7ae88935bf26db1b456ea4ae2dc53941bac080511b56"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/infusion.json"
-hash = "c24e69bb73b208cc7a33a7960b1aa803e633dfdcebad5fb03e9a62933dce2c57"
+hash = "a44a57dd5aebf0e81cdb9462297f8c410cd20f76ac375152a378a8478243ce07"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/monstrous_helm.json"
-hash = "7727da37c34226dc145881e7fe3cb520a571b1b235ff4109a7905936b31b22a1"
+hash = "012fcbc8314d0a6178ca558b4044c185950c1659f11e10a8072fc5b44960010e"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/mote_nexus.json"
-hash = "b879c81a074f239c3aa8c45a53455656cd743edbc25cdf7f5ad4400fa306680e"
+hash = "12d31eb8d0b7b82a4f5b7dc2c33a669465999b6f5106ae05a3037299388534c1"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/journal/root.json"
+hash = "a7a615e00f0146265ca53a880a59931bb4c03b78b4a2f3998d937ee21e185ab6"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/tamed.json"
-hash = "b9c1fbbf1edf125746b312d3419ca051c339fb6c8b7993f50530451e6538f726"
+hash = "e5ef3278e7d94195523d223af4798f817a09f048e87bca3b63ec20713650004f"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/journal/the_dark.json"
-hash = "206ccc0d179ba966d5623d4deb9f7c721e977fcc5d9164223ffdb467302c1808"
+hash = "165a17607f6546e52b0a77297dfd931992e268de94e0aa84818387a4b2b5812c"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/recipes/misc/hardcoded_guidebook.json"
@@ -338,31 +374,55 @@ hash = "e7b2343fed7433fc06fb81c1745dda900d0bb6b70346a303e26078d71f382363"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/root.json"
-hash = "a7a615e00f0146265ca53a880a59931bb4c03b78b4a2f3998d937ee21e185ab6"
+hash = "a61e0e629e6f0dfdafab8519fd5bb63afaf023c30b8e62825910c5239c622468"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/villagers/baby.json"
-hash = "4631ecb84d26e2597e28a35e1f469531ee33ecaf29ca0acbcb75d01ef65a71e9"
+hash = "e07d017a76891092ab3d381a8771544269b0e0d0b2dac4758b86a37fe946090f"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/villagers/cure_started.json"
-hash = "25f016d157490b6432edf9abd69465da91a8828ecdd8bccf0ee4256218e92850"
+hash = "05b6029b5fa9870dedec90ff272e7fadffc38b384788c646c9e9188e42a30be0"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/villagers/experienced.json"
-hash = "ca078c92f7ede365800d219e85407a4393947c4e1ca9951d0da8785324700b7a"
+hash = "ec95e96e27a262f12f6ee7a66d105c7b1ea228a18b21ca2ff6450287537051b5"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/villagers/first_trade.json"
+hash = "086c403f533e0578c590c44f856f7b4b0128963ea46061393d301a5a65610c71"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/villagers/found.json"
-hash = "0129624e1a765b3fb3ac4a6d28e7d1405b9b848588dd07170f36037c84d745e3"
+hash = "0b3681947d6da83dab327a4e1c8c37c482b1e84d5972c7c52ee509d72261d69e"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/villagers/master_cleric.json"
-hash = "79360ec4ba4279df6ca068a0f15f5d18c7642e30b69bebaebe7cc35f5ffe711a"
+hash = "2b13979185a6c4b699ec18aa0bd596dbac8c73c5a83b6bbb3e1fd9021f381fd2"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/villagers/second_chance.json"
+hash = "445d6f218d709238073d4b29f4d0f0596778b411ce154e2931419c8cd699f90a"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/world/grave.json"
+hash = "3c2839aac6b39fee914f7e960f012feb9809078da3ca0e62c2d64f2ca9d85050"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/world/light_in_hand.json"
+hash = "6bc2ec862565254cec1b1a30580eca7b5f5464895ad28e43a0d4ce801f992390"
 
 [[files]]
 file = "kubejs/data/hardcoded/advancement/world/new_moon.json"
-hash = "53ff5d7ba3d7e195c561c7a87f82ddd14fa645acf79aa46c4abeb8535bb770ea"
+hash = "de95747a5c95148412b84612184d8d20c37636690f9330d66f710dbaa64ff1c6"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/world/no_rest.json"
+hash = "3abaa50ac214cb6fab92e8bba17d2af20ceaa639384f6ef08f1a0308bf407e0a"
+
+[[files]]
+file = "kubejs/data/hardcoded/advancement/world/proper_light.json"
+hash = "24f7f32bb86cc067651337aeff5aebcd7c6c0d090138858aeee2d6b6bc3d2824"
 
 [[files]]
 file = "kubejs/data/hardcoded/loot_modifiers/boss_trinkets/amethyst_crab.json"
@@ -697,6 +757,10 @@ file = "kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json"
 hash = "5d542836be07690bdda328f8c263cfed99a86e63f8cbfcb3028e75736b54e8f5"
 
 [[files]]
+file = "kubejs/data/netherexp/advancement/nether/soul_sand_valley/big_brain_time.json"
+hash = "ee18ee69a2a391fd4a7d3faf6e34baf436aa62ea706ed97728e031bddf7cd139"
+
+[[files]]
 file = "kubejs/data/nomansland/nomansland/worldgen/ore_vein/coal_vein.json"
 hash = "638e65b6ddd3a7afe8badb30a3ec6f6cd8f4362755ad34ba91315f6b441d6e9c"
 
@@ -750,11 +814,15 @@ hash = "dcf62d20ea83da7ba524cb6ce3257ccb78df6f9f282c64d8f51fcdf092541ab8"
 
 [[files]]
 file = "kubejs/data/trinketsandbaubles/curios/entities/shipin.json"
-hash = "8dac56d2277d8498bf975d500c2fe9ed3df6c8d41168e8abb61489441de64690"
+hash = "a88e484456ebb2a1243c5580fa1965bc7d6272c3b068aec8371523aa7d4791ba"
 
 [[files]]
 file = "kubejs/data/yigd/tags/item/natural_soulbound.json"
 hash = "4fec92cfe45b2b3d2aad5b73b0d29bd5e8191d60a0547e53a8b973346384bd89"
+
+[[files]]
+file = "kubejs/server_scripts/blood_moon.js"
+hash = "4831a075dff9ccda25c7aeca939ddc5f02a379a99d3b9a4a4e68b33a2456b5e5"
 
 [[files]]
 file = "kubejs/server_scripts/cataclysm.js"
@@ -762,7 +830,7 @@ hash = "724ac6627a90e0e334bc932e55279251bc5060bcdc396d5a5918ed2b0a359f3c"
 
 [[files]]
 file = "kubejs/server_scripts/hardcoded_quests.js"
-hash = "308dda18d019d6d31f88525818f07154848219502be06a47dc3114ebb3eb4039"
+hash = "7767b8314d4cf349f68e6f593fdb88ae7c25946b1368d30ec54f8aa6d8934f0c"
 
 [[files]]
 file = "kubejs/server_scripts/nml_dream.js"
@@ -774,11 +842,23 @@ hash = "04e64392a2c3f1d95a375a4993f0e148912696e0e9ac67ee04fe74064791f3d0"
 
 [[files]]
 file = "kubejs/server_scripts/trinkets_and_baubles.js"
-hash = "0918a04e0b2f96d96e8678e8f5a1e315d31832b54dec7a186c4a7ec1609e78e2"
+hash = "5b3f4202204255217b23dc71bd3fe27f01cfb8e67ac685251bf9006e6f0ac305"
+
+[[files]]
+file = "kubejs/startup_scripts/blood_moon.js"
+hash = "dddfcec15a4d213287fa7b2de7b3a27ca6f1e2dbfef90b38f3f6e81740909477"
+
+[[files]]
+file = "kubejs/startup_scripts/blood_moon_mobs.js"
+hash = "9ac249908067b3ac63c01709b14fd42c38a75aae1ba0e09bc9f46c838fd021e9"
+
+[[files]]
+file = "kubejs/startup_scripts/hardcoded_graves.js"
+hash = "d5bbe2f49e3e0125e7cf11eafd93f58e96e8281b074b9a299776864baf79fed8"
 
 [[files]]
 file = "kubejs/startup_scripts/hardcoded_hex_quests.js"
-hash = "b6f9a28836f2addd0dacb8eeaff35acedb85cbbbe6f147f6e24004d0c097e6b1"
+hash = "a855ebc6cf4601140bd30fdc9a69f1c023e74beae2502d278fac44c6614ec8d2"
 
 [[files]]
 file = "kubejs/startup_scripts/hex_staffs_nml_woods.js"
@@ -861,6 +941,11 @@ hash = "aa6f2fc762ead8db113ef926d57016c37cab4bfd2664be46ae57b87e965bf00c"
 metafile = true
 
 [[files]]
+file = "mods/corgilib.pw.toml"
+hash = "9ae835550d113663b527b6ba934dd7d758d8e0a93c68bb44d84eb1ef1be69159"
+metafile = true
+
+[[files]]
 file = "mods/creativecore.pw.toml"
 hash = "1eb81b032d31a3e8985cff247e8318dce7993883c32f6f2a37fe0011e16f4105"
 metafile = true
@@ -868,6 +953,11 @@ metafile = true
 [[files]]
 file = "mods/curios.pw.toml"
 hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
+metafile = true
+
+[[files]]
+file = "mods/data-anchor.pw.toml"
+hash = "d025359648bc99d4eec57a159fe07ba3638c519a7b568b414041fe15fb196066"
 metafile = true
 
 [[files]]
@@ -903,6 +993,16 @@ metafile = true
 [[files]]
 file = "mods/endrem.pw.toml"
 hash = "43e084efa5f7f4d41eb1c27c998029cf79d403549c8721e7621f650558f94c6e"
+metafile = true
+
+[[files]]
+file = "mods/enhanced-celestials-2-core.pw.toml"
+hash = "d8f6c0e0e7c3477ce3f193f7e6cf6e1512b1bb3239c119b3cc0866f18ac6a16c"
+metafile = true
+
+[[files]]
+file = "mods/enhanced-celestials-2-default-lunar-events.pw.toml"
+hash = "631b478954b07af5f974eac7a56bb7fb9cea2454fda79a1d3b8cfff0f5db27cf"
 metafile = true
 
 [[files]]

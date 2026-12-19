@@ -1,0 +1,19 @@
+{
+  "parent": "hardcoded:world/light_in_hand",
+  "display": {
+    "icon": {
+      "id": "minecraft:black_dye"
+    },
+    "title": "It Is Pitch Black",
+    "description": "Escape the darkness after something has bitten you.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "grendel": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

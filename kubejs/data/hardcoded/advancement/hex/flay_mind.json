@@ -1,13 +1,15 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:hex/first_cast",
   "display": {
-    "icon": { "id": "minecraft:amethyst_block" },
+    "icon": {
+      "id": "minecraft:amethyst_block"
+    },
     "title": "Flay a Mind",
-    "description": "",
-    "frame": "task",
-    "show_toast": false,
-    "announce_to_chat": false,
-    "hidden": true
+    "description": "Take a villager's mind.",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
   },
   "criteria": {
     "granted_by_script": {

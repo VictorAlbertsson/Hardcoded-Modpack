@@ -1,7 +1,9 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:journal/root",
   "display": {
-    "icon": { "id": "apothic_enchanting:hellshelf" },
+    "icon": {
+      "id": "apothic_enchanting:hellshelf"
+    },
     "title": "Cryptic Journal: Infused Shelves",
     "description": "",
     "frame": "task",
@@ -10,6 +12,18 @@
     "hidden": true
   },
   "criteria": {
-    "has_shelf": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["apothic_enchanting:hellshelf", "apothic_enchanting:seashelf"] }] } }
+    "has_shelf": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "apothic_enchanting:hellshelf",
+              "apothic_enchanting:seashelf"
+            ]
+          }
+        ]
+      }
+    }
   }
 }

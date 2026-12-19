@@ -1,13 +1,15 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:hex/first_cast",
   "display": {
-    "icon": { "id": "minecraft:golden_carrot" },
+    "icon": {
+      "id": "minecraft:golden_carrot"
+    },
     "title": "Seeing Is Not Safety",
-    "description": "",
+    "description": "Give yourself eyes for the dark.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "granted_by_script": {

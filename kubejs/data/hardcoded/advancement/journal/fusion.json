@@ -1,7 +1,9 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:journal/root",
   "display": {
-    "icon": { "id": "cataclysm:mechanical_fusion_anvil" },
+    "icon": {
+      "id": "cataclysm:mechanical_fusion_anvil"
+    },
     "title": "Cryptic Journal: Fusion",
     "description": "",
     "frame": "task",
@@ -10,6 +12,27 @@
     "hidden": true
   },
   "criteria": {
-    "has_item": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["cataclysm:mechanical_fusion_anvil", "cataclysm:infernal_forge", "cataclysm:astrape", "cataclysm:void_core", "cataclysm:the_annihilator", "cataclysm:ignitium_ingot", "cataclysm:gauntlet_of_guard", "cataclysm:bulwark_of_the_flame", "cataclysm:sandstorm_in_a_bottle", "cataclysm:cursed_bow", "cataclysm:wither_assault_shoulder_weapon"] }] } }
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "cataclysm:mechanical_fusion_anvil",
+              "cataclysm:infernal_forge",
+              "cataclysm:astrape",
+              "cataclysm:void_core",
+              "cataclysm:the_annihilator",
+              "cataclysm:ignitium_ingot",
+              "cataclysm:gauntlet_of_guard",
+              "cataclysm:bulwark_of_the_flame",
+              "cataclysm:sandstorm_in_a_bottle",
+              "cataclysm:cursed_bow",
+              "cataclysm:wither_assault_shoulder_weapon"
+            ]
+          }
+        ]
+      }
+    }
   }
 }

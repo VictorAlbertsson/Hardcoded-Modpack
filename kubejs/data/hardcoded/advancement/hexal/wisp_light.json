@@ -1,13 +1,15 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:hexal/cyclic_wisp",
   "display": {
-    "icon": { "id": "minecraft:lantern" },
+    "icon": {
+      "id": "minecraft:lantern"
+    },
     "title": "Lamplighter",
-    "description": "",
+    "description": "Have a wisp conjure light for you.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "granted_by_script": {

@@ -1,13 +1,15 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:world/proper_light",
   "display": {
-    "icon": { "id": "minecraft:clock" },
+    "icon": {
+      "id": "minecraft:clock"
+    },
     "title": "The Moon Is Gone",
-    "description": "",
-    "frame": "task",
-    "show_toast": false,
-    "announce_to_chat": false,
-    "hidden": true
+    "description": "Stand under an empty sky from midnight until dawn.",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
   },
   "criteria": {
     "granted_by_script": {

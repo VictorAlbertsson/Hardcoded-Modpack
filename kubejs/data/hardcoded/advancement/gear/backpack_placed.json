@@ -1,12 +1,27 @@
 {
   "parent": "hardcoded:root",
   "display": {
-    "icon": { "id": "reliable_backpacks:backpack" },
+    "icon": {
+      "id": "reliable_backpacks:backpack"
+    },
     "title": "Pack Animal",
-    "description": "",
+    "description": "Set your backpack down.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
-  "criteria":{"placed":{"trigger":"minecraft:placed_block","conditions":{"location":[{"condition":"minecraft:block_state_property","block":"reliable_backpacks:backpack"}]}}}}
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "block": "reliable_backpacks:backpack",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      }
+    }
+  }
+}

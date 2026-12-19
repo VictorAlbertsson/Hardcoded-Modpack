@@ -178,8 +178,14 @@ const $RemovalReason = Java.loadClass('net.minecraft.world.entity.Entity$Removal
 const $EventPriority = Java.loadClass('net.neoforged.bus.api.EventPriority')
 const $TickPre = Java.loadClass('net.neoforged.neoforge.event.tick.ServerTickEvent$Pre')
 const $TickPost = Java.loadClass('net.neoforged.neoforge.event.tick.ServerTickEvent$Post')
+const $BedBlock = Java.loadClass('net.minecraft.world.level.block.BedBlock')
+const $BedPart = Java.loadClass('net.minecraft.world.level.block.state.properties.BedPart')
+const $Direction = Java.loadClass('net.minecraft.core.Direction')
+const $CriteriaTriggers = Java.loadClass('net.minecraft.advancements.CriteriaTriggers')
+const $ResolvableProfile = Java.loadClass('net.minecraft.world.item.component.ResolvableProfile')
+const $DeathInfo = Java.loadClass('com.b1n_ry.yigd.data.DeathInfoManager')
 const PROFILE = new $GameProfile($UUID.randomUUID(), 'selftest_player')
-const W = { player: null, level: null, present: false, stage: 'idle', glowSeen: 0, glowOwner: 'none', deaths: 0, endTick: -1 }
+const W = { player: null, level: null, present: false, stage: 'idle', deaths: 0, endTick: -1 }
 
 function enterWorld(server, level, base) {
   const p = new $ServerPlayer(server, level, PROFILE, $ClientInformation.createDefault())
@@ -214,23 +220,12 @@ function quest(name, id) {
 function questChecksNow(server, level, base) {
   guarded('test_player_joins', () => {
     const p = enterWorld(server, level, base)
-    p.unlockAdvancement('hardcoded:caving/rope')
+    p.unlockAdvancement('hardcoded:gear/backpack_placed')
     const inWorld = level.getPlayers().contains(p)
-    report('test_player_joins', inWorld && p.isAdvancementDone('hardcoded:caving/rope'),
-      'in the world: ' + inWorld + ', can earn advancements: ' + p.isAdvancementDone('hardcoded:caving/rope'))
+    report('test_player_joins', inWorld && p.isAdvancementDone('hardcoded:gear/backpack_placed'),
+      'in the world: ' + inWorld + ', can earn advancements: ' + p.isAdvancementDone('hardcoded:gear/backpack_placed'))
   })
   if (!W.present) return
-
-  // Glowstick quest (hardcoded_quests.js): a glowstick whose owner is the player enters the world.
-  guarded('quest_glowstick', () => {
-    const stick = $BuiltInRegistries.ENTITY_TYPE.get($ResourceLocation.parse('spelunkery:glowstick')).create(level)
-    stick.setOwner(W.player)
-    stick.setPos(base.getX() + 0.5, base.getY() - 2, base.getZ() + 0.5)
-    level.addFreshEntity(stick)
-    stick.discard()
-    if (!quest('quest_glowstick', 'hardcoded:caving/glowstick_thrown'))
-      console.info('[SELFTEST]   glowstick spawn events seen: ' + W.glowSeen + ', owner ' + W.glowOwner)
-  })
 
   // Spell quest (hardcoded_hex_quests.js): the player casts Conjure Light with charged amethyst.
   guarded('quest_conjure_light', () => {
@@ -267,13 +262,37 @@ function questChecksNow(server, level, base) {
     baby.discard()
     quest('quest_baby_villager', 'hardcoded:villagers/baby')
   })
+
+  // No Rest: the player tries to sleep in a bed. Grendel refuses and fires the "slept in bed" trigger instead.
+  guarded('guide_no_rest', () => {
+    const foot = base.above().north()
+    const head = foot.north()
+    const bed = blockState('minecraft:red_bed').setValue($BedBlock.FACING, $Direction.NORTH)
+    level.setBlockAndUpdate(foot, bed.setValue($BedBlock.PART, $BedPart.FOOT))
+    level.setBlockAndUpdate(head, bed.setValue($BedBlock.PART, $BedPart.HEAD))
+    const result = W.player.startSleepInBed(head)
+    const asleep = W.player.isSleeping()
+    level.setBlockAndUpdate(head, blockState('minecraft:air'))
+    level.setBlockAndUpdate(foot, blockState('minecraft:air'))
+    const done = W.player.isAdvancementDone('hardcoded:world/no_rest')
+    report('guide_no_rest', done && !asleep, 'hardcoded:world/no_rest ' + (done ? 'granted' : 'not granted') +
+      ', bed answered ' + result + ', ' + (asleep ? 'asleep' : 'awake'))
+  })
+
+  // Players from before the guide: First Trade and A Second Chance also count the vanilla advancements for the same
+  // things, checked by the location trigger (which fires once a second for every player).
+  guarded('guide_backfill', () => {
+    W.player.unlockAdvancement('minecraft:adventure/trade')
+    W.player.unlockAdvancement('minecraft:story/cure_zombie_villager')
+    $CriteriaTriggers.LOCATION.trigger(W.player)
+    const trade = W.player.isAdvancementDone('hardcoded:villagers/first_trade')
+    const cure = W.player.isAdvancementDone('hardcoded:villagers/second_chance')
+    report('guide_backfill', trade && cure, 'First Trade ' + (trade ? 'granted' : 'not granted') +
+      ', A Second Chance ' + (cure ? 'granted' : 'not granted'))
+  })
   W.stage = 'moon-midnight'
 }
 
-EntityEvents.spawned('spelunkery:glowstick', event => {
-  W.glowSeen++
-  W.glowOwner = String(event.entity.getOwner())
-})
 EntityEvents.death('minecraft:player', event => { W.deaths++ })
 
 ServerEvents.tick(event => {
@@ -311,8 +330,29 @@ ServerEvents.tick(event => {
       p.kill()
       report('player_death_handled', W.deaths > 0, 'death events seen: ' + W.deaths + ' (script errors, if any, are listed after the results)')
     })
-    W.stage = 'done'
-    W.endTick = T.tick + 5
+    W.stage = 'grave'
+    W.graveUntil = T.tick + 40
+  } else if (W.stage == 'grave') {
+    // Grave Danger (startup_scripts/hardcoded_graves.js): the player just killed left a grave (yigd); the same
+    // player, back in the world, claims it. yigd may place the grave a few ticks late, so this waits for it.
+    let graves = $DeathInfo.INSTANCE.getBackupData(new $ResolvableProfile(PROFILE))
+    let open = []
+    graves.forEach(g => { if ('' + g.getStatus() == 'UNCLAIMED') open.push(g) })
+    if (open.length > 0 || T.tick >= W.graveUntil) {
+      guarded('guide_grave', () => {
+        let detail = graves.size() + ' graves, ' + open.length + ' unclaimed'
+        if (open.length > 0) {
+          let grave = open[open.length - 1]
+          let p = enterWorld(server, level, base)
+          let result = grave.claim(p, grave.getWorld(), grave.getWorld().getBlockState(grave.getPos()), grave.getPos(), $ItemStack.EMPTY)
+          detail += '; claim at ' + grave.getPos().toShortString() + ': ' + result + ', grave now ' + grave.getStatus()
+        }
+        quest('guide_grave', 'hardcoded:world/grave')
+        console.info('[SELFTEST]   ' + detail)
+      })
+      W.stage = 'done'
+      W.endTick = T.tick + 5
+    }
   } else if (T.tick == W.endTick || T.tick == 400) {
     console.info('[SELFTEST] DONE ' + T.pass + ' passed, ' + T.fail + ' failed' + (T.tick == 400 ? ' (timed out in stage ' + W.stage + ')' : ''))
     server.halt(false)

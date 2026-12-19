@@ -1,7 +1,9 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:journal/root",
   "display": {
-    "icon": { "id": "cataclysm:the_immolator" },
+    "icon": {
+      "id": "cataclysm:the_immolator"
+    },
     "title": "Cryptic Journal: Fusion (The Immolator)",
     "description": "",
     "frame": "task",
@@ -10,6 +12,18 @@
     "hidden": true
   },
   "criteria": {
-    "has_item": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["cataclysm:the_annihilator", "cataclysm:ignitium_ingot"] }] } }
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "cataclysm:the_annihilator",
+              "cataclysm:ignitium_ingot"
+            ]
+          }
+        ]
+      }
+    }
   }
 }

@@ -1,20 +1,22 @@
 {
   "parent": "hardcoded:root",
   "display": {
-    "icon": { "id": "hexcasting:slate" },
+    "icon": {
+      "id": "hexcasting:staff/oak"
+    },
     "title": "First Cast",
-    "description": "",
+    "description": "Cast your first hex.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "spent_media": {
       "trigger": "hexcasting:spend_media",
       "conditions": {
-        "media_generated": {},
-        "health_used": {}
+        "health_used": {},
+        "media_generated": {}
       }
     }
   }

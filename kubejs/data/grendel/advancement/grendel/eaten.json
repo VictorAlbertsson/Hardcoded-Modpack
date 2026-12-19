@@ -1,0 +1,19 @@
+{
+  "parent": "grendel:grendel/survived_bite",
+  "display": {
+    "icon": {
+      "id": "minecraft:sculk"
+    },
+    "title": "You Were Warned",
+    "description": "Be taken by the dark.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "grendel": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

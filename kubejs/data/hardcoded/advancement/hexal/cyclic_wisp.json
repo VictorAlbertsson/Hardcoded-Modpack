@@ -1,13 +1,15 @@
 {
-  "parent": "hardcoded:root",
+  "parent": "hardcoded:hexal/wisp",
   "display": {
-    "icon": { "id": "minecraft:comparator" },
+    "icon": {
+      "id": "minecraft:comparator"
+    },
     "title": "Cyclic Wisp",
-    "description": "",
+    "description": "Summon a wisp that keeps casting.",
     "frame": "task",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "granted_by_script": {
