@@ -883,7 +883,7 @@ metafile = true
 
 [[files]]
 file = "mods/antiqueatlas-1.21.1-8.0.1-neoforge.jar"
-hash = "5135f36ca3924d9f45b9b5ee547288a9f82bc46029b8a0a17f2fb7da1b8e4a31"
+hash = "771dcd46977b561ace80f7d5f588eca801c7746bbceffe3467e42ad29ae1a740"
 
 [[files]]
 file = "mods/apothic-attributes.pw.toml"

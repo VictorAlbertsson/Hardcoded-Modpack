@@ -4,6 +4,7 @@
 //   2. A fresh survival world, created the way the Create World screen does (seed "hardcoded-selftest", peaceful,
 //      commands allowed), then the world scenes ('world') in file-name order. Starter Kit's kit screen opens on the
 //      first join; scene_10_kit.js answers it, so it always runs.
+//      A scene may leave the world and start another (hcCreateWorld with a new name); scene_95_newworld.js does.
 //   3. Quits the game.
 // Each scene is a list of steps (the hc.* builders below). A step that throws, or a wait that runs out, fails the
 // scene: it takes a screenshot (<scene>-failed), closes any open screen and moves on to the next scene.
@@ -113,7 +114,8 @@ function hcRunQueue(mc) {
   return HC.queue.length == 0
 }
 
-function hcCreateWorld(mc) {
+function hcCreateWorld(mc, name) {
+  name = name || 'harness'
   const LevelSettings = Java.loadClass('net.minecraft.world.level.LevelSettings')
   const GameType = Java.loadClass('net.minecraft.world.level.GameType')
   const Difficulty = Java.loadClass('net.minecraft.world.Difficulty')
@@ -121,10 +123,10 @@ function hcCreateWorld(mc) {
   const WorldDataConfiguration = Java.loadClass('net.minecraft.world.level.WorldDataConfiguration')
   const WorldOptions = Java.loadClass('net.minecraft.world.level.levelgen.WorldOptions')
   const WorldPresets = Java.loadClass('net.minecraft.world.level.levelgen.presets.WorldPresets')
-  const settings = new LevelSettings('harness', GameType.SURVIVAL, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT)
+  const settings = new LevelSettings(name, GameType.SURVIVAL, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT)
   const options = new WorldOptions(WorldOptions.parseSeed('hardcoded-selftest').getAsLong(), true, false)
-  hcLog('creating the world')
-  mc.createWorldOpenFlows().createFreshLevel('harness', settings, options, reg => WorldPresets.createNormalWorldDimensions(reg), mc.screen)
+  hcLog('creating the world ' + name)
+  mc.createWorldOpenFlows().createFreshLevel(name, settings, options, reg => WorldPresets.createNormalWorldDimensions(reg), mc.screen)
 }
 
 function hcTick() {

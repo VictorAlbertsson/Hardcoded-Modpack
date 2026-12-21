@@ -75,6 +75,14 @@ rm -rf "$OUT"; mkdir -p "$OUT"
 cp logs/latest.log "$OUT/client.log" 2>/dev/null
 cp logs/kubejs/startup.log "$OUT/startup.log" 2>/dev/null
 cp "$WORK/client-run.log" "$OUT/stdout.log"
+# Antique Atlas's export bookmark (scene atlasplay) writes screenshots/atlas-<date>.png. Scripts can't read files, so the
+# check is made here and added to the harness's lines.
+if grep -q '\[CLIENTTEST\] atlas export clicked' "$OUT/startup.log" 2>/dev/null; then
+  png=$(ls screenshots/atlas-*.png 2>/dev/null | head -1)
+  if [ -n "$png" ] && [ -s "$png" ]; then r="PASS atlas_export_file: $(basename "$png"), $(stat -c %s "$png") bytes"
+  else r="FAIL atlas_export_file: no image in screenshots/ (atlas-*.png)"; fi
+  echo "[CLIENTTEST] $r" >> "$OUT/startup.log"
+fi
 grep -hE '\[CLIENTTEST\]' "$OUT/startup.log" 2>/dev/null | sed -E 's/^.*\[CLIENTTEST\]/[CLIENTTEST]/'
 echo "== KubeJS script errors:"
 grep -hE '^\[[0-9:]+\] \[ERROR\] ! .*\.js#[0-9]+' logs/kubejs/*.log 2>/dev/null | cut -c1-220

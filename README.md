@@ -88,6 +88,41 @@ repo hold the upstream source and the first fixes, from before the submodule. Ou
   nothing, neither zooming the map nor scrolling the marker list. Since 1.20.2, `mouseScrolled` gets sideways
   scrolling and then the wheel; the port read the first as the wheel, which a normal mouse always sends as 0. They
   now read the wheel. `GuiAtlas.getMapScale()` was added for the client tests (scene `atlas` checks the wheel).
+- `AntiqueAtlasClientSegment` and `GlobalTileDataHandler`: a new world showed the last world's atlas, biomes and
+  markers both (found in 2.3.0). The client caches every atlas's map and markers by atlas ID, IDs start again at 1 in
+  each world, and the port never cleared the cache: upstream did it from a `ClientPacketListener` mixin the port left
+  empty. It clears again on NeoForge's `ClientPlayerNetworkEvent.LoggingIn`; scene `newworld` checks it.
+- Found by checking the port against the 2022 code it came from (tyra314's Architectury version, `da59206`): every
+  hook the port couldn't carry over from Architectury's events, and every mixin it stopped loading.
+  - `RecipeAtlasCombining`, `AntiqueAtlasItems` and `AtlasItem`: combining atlases (two or more in a crafting grid)
+    gave a copy of the first and lost the others. The merge ran from a crafting hook the port commented out. Now
+    `assemble` puts the sources on the result (component `antiqueatlas:combine_sources`), and
+    `RecipeAtlasCombining.resolve` merges them on the server on the atlas's first tick in a player's inventory. Not
+    from the crafting hooks: on a shift-click vanilla hands them a copy of the result (`Slot.onQuickCraft`), which
+    upstream gave the new number, and merging there used up a number and saved a copy of the map nobody holds. An
+    atlas crafted by a Crafter merges once a player picks it up. It merges the data of every dimension, and an atlas
+    listed twice once (upstream doubled its markers). One carried straight back into the grid before it merged keeps
+    its sources when combined again, and isn't offered for cloning until it has merged (`RecipeAtlasCloning`).
+  - `AntiqueAtlas.getAtlasIdData`: the overworld's atlas counter, wherever an atlas is made. Each dimension had its
+    own (upstream too), so the first atlas made in the Nether was another Atlas #1, sharing map and markers.
+  - `MixinCartographyTableScreenHandler`, the slot mixins in `mixin/prod` and `mixin/dev`, and
+    `antiqueatlas.mixins.json`: an atlas and a filled map in a cartography table give the atlas back with the
+    map's treasure X, monument and mansion as markers. The port had left these mixins out, and two used names
+    from before 1.21. The result hook took the atlas from the taken stack, which a shift-click has emptied by then
+    (upstream too); it reads the table's second slot instead.
+  - `VolatileMixinPlugin`: reads `FMLEnvironment.production` itself. Asking UnionLib's `PlatformHelper` loaded a
+    class while Mixin was choosing mixins, which stopped the game; it only came up once the table's mixins loaded.
+  - `PutTileS2CPacket` wrote the atlas number as an int and read it as a VarInt (upstream since 2020), which broke
+    the API's `putTile` on dedicated servers; `Village` labelled its markers with the translation key itself;
+    `TileTextureMap` guessed savanna biomes as `savana`, a texture set that doesn't exist. Nothing in the pack used
+    these three.
+  - Checks: selftest `zz_antique_atlas.js` (config values as loaded, atlas numbers across dimensions, combining,
+    also an atlas not merged yet, fortress tiles and end city markers from structure generation) and scene
+    `atlasplay` (a marker placed with the atlas's buttons, the PNG export, the cartography table, combining in the
+    inventory's grid, the Nether).
+  - Left as upstream has them: Nether portal markers never worked (`autoNetherPortalMarkers` does nothing; the
+    portal watcher has been a stub since 2020), the export's progress bar shows only inside the atlas, and typing
+    `-`, `=` or an arrow key in a marker's label moves or zooms the map instead.
 - `build.ps1` (ours): builds with Gradle (Java 21) and copies the jar to `mods/` as
   `antiqueatlas-<minecraft>-<version>-neoforge.jar`; `-OutDir <folder>` puts it elsewhere (to try a change
   with the tests' `TRY_MODS`). Run `packwiz refresh` after a rebuild.
@@ -426,15 +461,21 @@ SCENES=journal,atlas bash tests/run-client.sh
 - `tests/client/00_harness.js` plays the scenes in the `scene_NN_<name>.js` files. They cover the title and pause
   screens (no UnionLib buttons), the first-join kit screen and the Adventurer kit, the Cryptic Journal (its locks
   for a new player, then every spread with every entry unlocked), the Akashic Tome and Hex Casting's guide, the
-  Antique Atlas (opening it, and zooming with the mouse wheel), the Mote Nexus terminal (scene `nexus`: a filled Nexus
+  Antique Atlas (opening it, and zooming with the mouse wheel; scene `atlasplay`: a marker placed with the atlas's
+  buttons, the PNG export, which `run-client.sh` checks on disk, a cartography table, combining two atlases, the
+  Nether), the Mote Nexus terminal (scene `nexus`: a filled Nexus
   opened by right-click, then search, sorting, scrolling, taking and putting in, crafting and the clear button), Mod
   Recipe Book (scene `recipebook`: JEI hidden, a recipe unlocked by a held item, anvil recipes among an item's uses
   after holding an anvil, the book open in the inventory), the player guide (scene `guide`: the Hardcoded and Hex
-  Casting tabs, before and after granting all of them), the dark at night with and without a torch in hand, and a
-  blood moon (scene `blood_moon`: started by EC2's command, the moon and the land at midnight).
+  Casting tabs, before and after granting all of them), the dark at night with and without a torch in hand, a
+  blood moon (scene `blood_moon`: started by EC2's command, the moon and the land at midnight), and leaving for a
+  second world (scene `newworld`, last: the atlas starts blank there, with no biomes or markers from the first, and
+  comes back whole on returning to the first world).
   `SCENES` picks scene files by name; the kit scene always runs, as Starter Kit's screen opens on every first join.
   The harness never moves the mouse (that would move this PC's cursor), so screenshots show no tooltips; scenes check
-  tooltip text instead, and send wheel and clicks to the screen directly.
+  tooltip text instead, and send wheel and clicks to the screen directly. Antique Atlas's buttons go by the mouse
+  position the window last reported, so scene `atlasplay` reports one first, through the window's own cursor
+  callback; the real cursor stays where it is.
 - The harness runs as a startup script, and KubeJS holds the startup scripts' lock while a scene waits for its world
   to load. A startup script's native listener on something the server does often (ticks, spawns) then waits for
   that lock, and client and server hang on each other. So those listeners go in server scripts, calling functions
