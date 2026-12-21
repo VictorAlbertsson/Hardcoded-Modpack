@@ -717,6 +717,14 @@ file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/fire.json"
 hash = "e76f87e943e57317f8b68f171af177e0bc03dcb22e22721b07ed1e18a8143992"
 
 [[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/fire_cave.json"
+hash = "610d245c53b9d0334adaa2105f2e08064e18292c833cc8e36abdd3b348a491e1"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/fire_roost.json"
+hash = "7415db71931dda5cb91a76843a49908dc9ce146c0925bc99cb472b4e370d1b39"
+
+[[files]]
 file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/gorgon_temple.json"
 hash = "60e0f370dcfefc96da7e66186d2bc50ec8d99879ccdbd34c20b2a8b637964ccc"
 
@@ -733,12 +741,28 @@ file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/ice.json"
 hash = "d0d12214bc330eb41b61d462e145ac7a221e5ea75ec1ac838eef267dbb70b817"
 
 [[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/ice_cave.json"
+hash = "610d245c53b9d0334adaa2105f2e08064e18292c833cc8e36abdd3b348a491e1"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/ice_roost.json"
+hash = "7415db71931dda5cb91a76843a49908dc9ce146c0925bc99cb472b4e370d1b39"
+
+[[files]]
 file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/lightning.json"
 hash = "2df1f71a7544241746ced916010e027268c6bf316e4e1a30038176d80cc1345a"
 
 [[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/lightning_cave.json"
+hash = "610d245c53b9d0334adaa2105f2e08064e18292c833cc8e36abdd3b348a491e1"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/lightning_roost.json"
+hash = "7415db71931dda5cb91a76843a49908dc9ce146c0925bc99cb472b4e370d1b39"
+
+[[files]]
 file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/mausoleum.json"
-hash = "d0d12214bc330eb41b61d462e145ac7a221e5ea75ec1ac838eef267dbb70b817"
+hash = "8ddfde7e8663f0e04d48b694e2cd2fc3029bdf79b932a652808d4d2a3d0a010f"
 
 [[files]]
 file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/pixie_village.json"
@@ -1035,8 +1059,8 @@ file = "mods/grendel-2.0.1.jar"
 hash = "c92805f56e964ed6796891c2947752f8c9f1807654a1a7f22f207633c3e94a30"
 
 [[files]]
-file = "mods/hardcoded-1.2.0.jar"
-hash = "8b907abd402c9c8e2262fb9fa13407e718a8d052698f4b44af66b811f7e2de56"
+file = "mods/hardcoded-1.3.0.jar"
+hash = "a115f3afdf0344e0a715bbebbacd184ec899656050657ee75bf2cc92754dd263"
 
 [[files]]
 file = "mods/hexal-neoforge-1.21.1-0.3.0-4+1.21.1-neoforge-motefix.jar"

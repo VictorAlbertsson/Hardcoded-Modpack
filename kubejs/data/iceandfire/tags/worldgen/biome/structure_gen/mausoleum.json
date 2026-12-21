@@ -3,5 +3,11 @@
     "nomansland:frozen_shore",
     "nomansland:frozen_woods",
     "nomansland:maple_grove"
+  ],
+  "remove": [
+    "#minecraft:is_ocean",
+    "#minecraft:is_river",
+    "#minecraft:is_nether",
+    "#minecraft:is_end"
   ]
 }

@@ -23,7 +23,7 @@ Eight jars in `mods/` ship as files instead of Modrinth downloads. They won't up
 | `hexal-…-motefix` | Unofficial 1.21.1 port of Hexal (github.com/y9dev/Hexal, release v1.21.1-port.1), **patched**: the stub `OperatorMoteAdd.operate`, which crashed when a hex added two motes, is removed. The original jar, the patch tool and how to redo the patch are in `../hardcoded-originals`. |
 | `moreiotas-…-0.1.0-7` | Unofficial 1.21.1 port that Hexal needs, from the same porter's maven (y9dev.github.io/hex-maven). |
 | `grendel-2.0.1` | Our own mod. Source in `../grendel`. |
-| `hardcoded-1.2.0` | The pack's own mod: the Mote Nexus terminal, fixes to Mod Recipe Book, No Man's Delight and Biolith, and the display name "Hardcoded" for the pack's namespace. Built from `hardcoded-mod/`; see [The pack's own mod](#the-packs-own-mod). |
+| `hardcoded-1.3.0` | The pack's own mod: the Mote Nexus terminal, fixes to Mod Recipe Book, No Man's Delight, Biolith and Ice and Fire, and the display name "Hardcoded" for the pack's namespace. Built from `hardcoded-mod/`; see [The pack's own mod](#the-packs-own-mod). |
 | `antiqueatlas-1.21.1-8.0.1-neoforge` | Antique Atlas, **patched** and built from `antique-atlas-mod/` (below). Its UnionLib is pinned to 12.0.18 (`packwiz pin`): `packwiz update` would move it to 13, which the atlas refuses. |
 | `AkashicTome-1.8-30-loopfix` | Akashic Tome from Modrinth, **patched**: flipping the Tome changed the stored book itself, and copies of a Tome share their books, so two copies flipped to different books made books contain each other. Saving such an item never ends (StackOverflowError), which can stop a server. The patch makes the flip work on a copy of the book (`../hardcoded-originals/patch-akashictome.ps1`, with the original jar). Reported upstream; once a release fixes it, delete the jar and go back to Modrinth with `packwiz modrinth add JBthPdnp`. |
 
@@ -200,6 +200,14 @@ sorts each list by name and shuffles it with the world seed and the vanilla biom
 the world (`data/biolith_overworld_state.dat`), so worlds made before keep theirs. The server test
 `biolith_stable_order` checks it.
 
+**Ice and Fire fix** (1.3.0). Ice and Fire starts a dragon roost at the top of the world surface, water included, and
+never looks at what is there, so on a lake or a sea shore the roost's bowl of scorched or frozen ground was built at
+the water's surface, with water under it. A mixin
+(`hardcoded-mod/src/main/java/com/hardcoded/mixin/DragonRoostDryGroundMixin.java`) refuses a start with water at the
+roost's centre, or under more than half of its smallest circle (radius 12), which keeps roosts off small islands too.
+The placement cell then gets another roost type if its biome allows one, or none. The open sea, the Nether and the
+End are kept out by biome tags (see Notes). The server test `iaf_roosts_dry` checks it.
+
 ## Overrides that can break when a mod updates
 
 The pack replaces some of other mods' data. After updating one of these mods, compare its own files with ours and
@@ -237,6 +245,7 @@ run the tests.
   spawn weights do nothing; the weights live in its biome modifiers. Our tag files add to its own lists; since 2.2.2
   those also take in biomes by their `c:` tags (`c:is_cold`, `c:is_hot`, `c:is_swamp`, ...), so an update that
   changes them can change the NML biomes too (`tests/selftest/zz_iaf_biomes.js` lists what each one gets).
+  They also take oceans, rivers, the Nether and the End out of its roosts, dragon caves and mausoleums (see Notes).
 - **Dungeon Crawl**: `kubejs/data/dungeoncrawl/` gives each NML biome the dungeons of the vanilla biome it is
   closest to, as for Ice and Fire: its biome tag (`has_structure/dungeon`), and its dungeon type and theme mappings,
   which go by exact biome ID (`dungeon/biome_mappings/` and `theming/mappings/{primary,secondary}/`). Bayou takes
@@ -262,6 +271,8 @@ run the tests.
 - **Biolith**: the pack's own mod patches the shuffle in `DimensionBiomePlacement$ReplacementRequestSet.complete`
   (3.0.14). An update that changes it makes the fix stop applying (or fall back to Biolith's shuffle, with a warning
   in the log), without an error; the server test `biolith_stable_order` then fails.
+- **Ice and Fire** (code): the pack's own mod patches `DragonRoostStructure.findGenerationPoint` (2.2.2). An update
+  that renames it makes the fix stop applying, without an error; the server test `iaf_roosts_dry` then fails.
 - **Jaden's Nether Expansion**: `kubejs/data/netherexp/advancement/nether/soul_sand_valley/big_brain_time.json`
   fixes the advancement's parent. 2.4.1 names `netherexp:nether/soul_sand_valley/brain_food`, which doesn't exist
   (the real one is `netherexp:nether/brain_food`), so the game dropped "Yeah, This is Big Brain Time" and logged
@@ -360,9 +371,20 @@ run the tests.
   override whose load condition is always false.
 - Ice and Fire's safe zone around world spawn is 256 blocks (`config/iceandfire/iaf-common.json`; its default
   is 1000).
-- Ice and Fire 2.2.2's wider biome lists are kept as they are, for playtesting: ice dragons in taigas and windswept
-  hills, and dragons in some NML rivers, the Bog and the Tropical Beach (NML tags them cold, hot or swampy). On the
-  test seed that is about 3.1 roosts per km², up from 1.4 with 2.1-beta.1 (`PROBES=roost_density`).
+- Ice and Fire 2.2.2's wider biome lists are kept as they are on land, for playtesting: ice dragons in taigas and
+  windswept hills, and dragons in the Bog and the Tropical Beach (NML tags them cold, hot or swampy).
+- Not on water, in the Nether or in the End. Ice and Fire builds a dragon roost, a dragon cave or a mausoleum at the
+  top of whatever is there, water included, and its lists take in oceans, the Nether and the End (through `c:is_cold`
+  and `c:is_hot`). So roosts and mausoleums floated on the sea, caves lay under it (some open to it), fire dragons
+  roosted on the Nether's bedrock roof (and broke holes in it), and ice dragons, their caves and mausoleums were in the
+  End. Our tags (`structure_gen/*_roost`, `*_cave` and `mausoleum`, with NeoForge's `remove`) take oceans, the Nether
+  and the End out of all three, and rivers out of roosts and mausoleums. Caves may lie under rivers.
+  - Lakes and sea shores inside land biomes are the pack's own mod's job (Ice and Fire fix, above): no roost starts
+    with water at its centre or under more than half of its smallest circle.
+  - On the test seed, within a 6 km square: roosts 130 → 39 (about 0.9 per km²; 45 after the tags, 39 after the mod),
+    caves 72 → 30, mausoleums 29 → 1. Dry ones on land are unchanged; that seed has little cold land
+    (`PROBES=roost_density`, `PROBES=roost_water`).
+  - Left alone: beach structures (cyclops caves, gorgon temples) and some pixie villages start in shallow water.
 - Nine of the ten switches Ice and Fire 2.2.2 added off by default are on, for playtesting (`iaf-common.json`; the
   values that go with them are the mod's defaults, written out so they can be tuned; the tests check all ten):
   - Ridden dragons and hippogryphs have flight stamina: climbing and hovering drain it, diving gives some back, it
@@ -433,9 +455,10 @@ bash tests/run.sh control    # Hexal and Akashic Tome unpatched, no Hexal data f
 - Each run also checks the Cryptic Journal's files, then starts a fresh world (seed
   `hardcoded-selftest`). The scripts in `tests/selftest/` print one `[SELFTEST] PASS|FAIL` line per check.
   Logs are kept in `tests/work/logs-<variant>/`.
-- `PROBES=1` also runs the measurements in `tests/probes/` (dragon roost density, Antique Atlas, Cataclysm); `PROBES=roost_density`
-  picks single ones by name. `NO_SILT_OVERRIDE=1` and `NML_CAVES_ON=1` are controls with No Man's Land's
-  own worldgen back. `JVM_ARGS="..."` passes Java options to the server.
+- `PROBES=1` also runs the measurements in `tests/probes/` (dragon roost density, where Ice and Fire's structures
+  start and whether on water, Antique Atlas, Cataclysm); `PROBES=roost_density` picks single ones by name.
+  `NO_SILT_OVERRIDE=1` and `NML_CAVES_ON=1` are controls with No Man's Land's own worldgen back.
+  `JVM_ARGS="..."` passes Java options to the server.
 - `TRY_MODS="a.jar b.jar"` runs with mods that aren't in the pack, each replacing the pack's jar with the same mod
   ID; the pack's jars go back afterwards. `DROP_MODS="id id"` leaves the pack's mods with those mod IDs out for one
   run. `TRY_CONFIG=dir` copies config files over the pack's for one run.

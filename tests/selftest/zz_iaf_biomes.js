@@ -7,6 +7,9 @@
 // mobs placed there once at chunk generation (spawn_* features, not the dragon skeletons) and the Ice and Fire
 // structures allowed there are exactly as EXPECT says, and sapphire ore is placed only where ice dragons roost. An NML
 // biome missing from EXPECT (a new one after an NML update) fails too.
+// iaf_structure_places: no dragon roost, dragon cave or mausoleum in an ocean, a river (caves may be), the Nether or the
+// End; see the check.
+// iaf_roosts_dry: no dragon roost within about 3 km of spawn stands on water (the pack's own mod refuses those).
 // Also printed, for reading: every NML biome's full Ice and Fire picture and every iceandfire:* biome tag.
 ServerEvents.loaded(event => {
   const Registries = Java.loadClass('net.minecraft.core.registries.Registries')
@@ -29,8 +32,8 @@ ServerEvents.loaded(event => {
     autumnal_forest: FOREST,
     bayou: ['amphithere troll', 'fire_dragon_cave fire_dragon_roost hydra_cave lightning_dragon_cave lightning_dragon_roost pixie_village',
       'spawn_stymphalian_bird'], // mangrove_swamp; amphitheres and pixies through its own jungle tag
-    // A river (vanilla river gets nothing), but NML tags it c:is_swamp.
-    blackwater_river: ['', 'hydra_cave lightning_dragon_cave lightning_dragon_roost', 'spawn_stymphalian_bird'],
+    // A river (vanilla river gets nothing), but NML tags it c:is_swamp. No roost: the pack keeps roosts off rivers.
+    blackwater_river: ['', 'hydra_cave lightning_dragon_cave', 'spawn_stymphalian_bird'],
     // swamp; NML also tags it c:is_cold, which adds ice dragons, mausoleums and liches.
     bog: ['dread_lich troll', 'hydra_cave ice_dragon_cave ice_dragon_roost lightning_dragon_cave lightning_dragon_roost mausoleum',
       'spawn_stymphalian_bird'],
@@ -41,13 +44,14 @@ ServerEvents.loaded(event => {
       'spawn_stymphalian_bird'], // dark_forest + swamp
     // old_growth_spruce_taiga, which gets ice dragons, mausoleums and liches through c:is_cold since 2.2.2
     dark_taiga: ['dread_lich hippogryph', 'graveyard ice_dragon_cave ice_dragon_roost mausoleum pixie_village', ''],
-    desert_river: ['', 'fire_dragon_cave fire_dragon_roost', 'spawn_death_worm'], // a river, but c:is_hot and c:is_desert
+    // a river, but c:is_hot and c:is_desert; no roost (rivers)
+    desert_river: ['', 'fire_dragon_cave', 'spawn_death_worm'],
     // snowy_beach; white hippogryphs through c:is_icy
     frozen_shore: ['dread_lich hippogryph troll', 'cyclops_cave gorgon_temple ice_dragon_cave ice_dragon_roost mausoleum', ''],
     frozen_woods: ['dread_lich hippogryph troll', 'graveyard ice_dragon_cave ice_dragon_roost mausoleum', ''], // snowy_taiga
     lavender_field: ['hippogryph troll', 'fire_dragon_cave fire_dragon_roost graveyard', 'spawn_wandering_cyclops'], // meadow
-    // its own jungle tag; fire dragons through c:is_hot
-    lush_river: ['amphithere', 'fire_dragon_cave fire_dragon_roost lightning_dragon_cave lightning_dragon_roost pixie_village', ''],
+    // its own jungle tag; fire dragons through c:is_hot; no roosts (rivers)
+    lush_river: ['amphithere', 'fire_dragon_cave lightning_dragon_cave pixie_village', ''],
     maple_forest: FOREST,
     maple_grove: ['dread_lich hippogryph troll', 'graveyard ice_dragon_cave ice_dragon_roost mausoleum pixie_village', ''], // grove
     mud_beach: BEACH,
@@ -131,6 +135,89 @@ ServerEvents.loaded(event => {
   })
   console.info('[SELFTEST] ' + (problems.length == 0 ? 'PASS' : 'FAIL') + ' iaf_nml_biomes: ' + checked +
     ' NML overworld biomes checked' + (problems.length ? '; ' + problems.join('; ') : ', all as expected'))
+
+  // iaf_structure_places: Ice and Fire builds a dragon roost, dragon cave or mausoleum at the top of the "world surface",
+  // water included, and 2.2.2's c:is_cold and c:is_hot take in oceans, the Nether and the End. So roosts and
+  // mausoleums floated on the sea, caves lay under it (some open to it), fire dragons roosted on the Nether's roof and
+  // ice dragons in the End. The pack's tags (kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/) remove those
+  // biomes: none of these structures may be allowed in one, and the Nether and the End must not take part in their
+  // structure sets at all. Caves may stay under rivers.
+  const places = {}
+  ;[['ocean', 'minecraft:is_ocean'], ['river', 'minecraft:is_river'], ['Nether', 'minecraft:is_nether'], ['End', 'minecraft:is_end']].forEach(p => {
+    const list = []
+    biomes.getTag(Java.loadClass('net.minecraft.tags.TagKey').create(Registries.BIOME, Java.loadClass('net.minecraft.resources.ResourceLocation').parse(p[1])))
+      .ifPresent(hs => hs.forEach(h => list.push(h)))
+    places[p[0]] = list
+  })
+  const placeProblems = []
+  let placeChecked = 0
+  iafStructures.forEach(s => {
+    const path = String(s.key().location().getPath())
+    const cave = path.endsWith('_dragon_cave')
+    if (!cave && !path.endsWith('_dragon_roost') && path != 'mausoleum') return
+    placeChecked++
+    Object.keys(places).forEach(place => {
+      if (cave && place == 'river') return
+      const hits = places[place].filter(h => s.value().biomes().contains(h)).map(h => short(h.unwrapKey().get().location()))
+      if (hits.length) placeProblems.push(path + ' in ' + place + ' biomes: ' + hits.join(','))
+    })
+  })
+  const levels = { Nether: 'NETHER', End: 'END' }
+  Object.keys(levels).forEach(name => {
+    const level = server['getLevel(net.minecraft.resources.ResourceKey)'](Java.loadClass('net.minecraft.world.level.Level')[levels[name]])
+    level.getChunkSource().getGeneratorState().possibleStructureSets().forEach(h => {
+      const id = String(h.unwrapKey().get().location())
+      if (['iceandfire:dragon_roost', 'iceandfire:dragon_cave', 'iceandfire:mausoleum'].indexOf(id) >= 0) placeProblems.push(id + ' takes part in the ' + name)
+    })
+  })
+  console.info('[SELFTEST] ' + (placeProblems.length == 0 && placeChecked == 7 ? 'PASS' : 'FAIL') + ' iaf_structure_places: ' + placeChecked +
+    ' roost, cave and mausoleum structures checked' + (placeProblems.length ? '; ' + placeProblems.join('; ') :
+    ': none in an ocean, a river (caves may be), the Nether or the End, and neither dimension places their sets'))
+
+  // iaf_roosts_dry: no dragon roost stands on water. A roost starts at the top of the world surface, water included,
+  // and Ice and Fire doesn't look at what is there; the pack's own mod (DragonRoostDryGroundMixin) refuses a start with
+  // water at its centre or under more than half of its smallest circle (radius 12). Every roost placement cell within
+  // about 3 km of spawn, each roost type asked for its start as the game asks it.
+  ;(() => {
+    let started = Date.now()
+    try {
+      let $IafDryCtx = Java.loadClass('net.minecraft.world.level.levelgen.structure.Structure$GenerationContext')
+      let $IafDryHeight = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
+      let level = server.overworld(), source = level.getChunkSource(), state = source.getGeneratorState()
+      let gen = source.getGenerator(), rnd = source.randomState(), seed = state.getLevelSeed()
+      let spawn = level.getSharedSpawnPos()
+      let set = access.registryOrThrow(Registries.STRUCTURE_SET).get(Java.loadClass('net.minecraft.resources.ResourceLocation').parse('iceandfire:dragon_roost'))
+      let placement = set.placement(), spacing = placement.spacing(), n = Math.ceil(3000 / (spacing * 16))
+      let wetAt = (x, z) => gen.getBaseHeight(x, z, $IafDryHeight.WORLD_SURFACE_WG, level, rnd) > gen.getBaseHeight(x, z, $IafDryHeight.OCEAN_FLOOR_WG, level, rnd)
+      let starts = 0
+      let onWater = []
+      for (let cx = -n; cx <= n; cx++) {
+        for (let cz = -n; cz <= n; cz++) {
+          let p = placement.getPotentialStructureChunk(seed, Math.floor((spawn.getX() >> 4) / spacing) * spacing + cx * spacing,
+            Math.floor((spawn.getZ() >> 4) / spacing) * spacing + cz * spacing)
+          if (!placement.isStructureChunk(state, p.x, p.z)) continue
+          set.structures().forEach(entry => {
+            let structure = entry.structure().value()
+            let stub = structure.findValidGenerationPoint(new $IafDryCtx(access, gen, gen.getBiomeSource(), rnd, server.getStructureManager(),
+              seed, p, level, h => structure.biomes().contains(h)))
+            if (!stub.isPresent()) return
+            starts++
+            let pos = stub.get().position(), x = pos.getX(), z = pos.getZ(), ring = 0
+            for (let i = 0; i < 8; i++) {
+              if (wetAt(x + Math.round(12 * Math.cos(i * Math.PI / 4)), z + Math.round(12 * Math.sin(i * Math.PI / 4)))) ring++
+            }
+            if (wetAt(x, z) || ring > 4) onWater.push(short(entry.structure().unwrapKey().get().location()).replace('iceandfire:', '') +
+              ' at ' + x + ' ' + z + (wetAt(x, z) ? ' (water at its centre)' : ' (' + ring + ' of 8 around it wet)'))
+          })
+        }
+      }
+      console.info('[SELFTEST] ' + (onWater.length == 0 && starts >= 20 ? 'PASS' : 'FAIL') + ' iaf_roosts_dry: ' + starts +
+        ' roost starts within about 3 km of spawn, ' + onWater.length + ' on water' + (onWater.length ? ': ' + onWater.join('; ') : '') +
+        (starts < 20 ? ' (too few starts to tell)' : '') + ' [' + (Date.now() - started) + ' ms]')
+    } catch (e) {
+      console.info('[SELFTEST] FAIL iaf_roosts_dry: threw ' + e)
+    }
+  })()
 
   // iaf_safe_zone: the pack's config/iceandfire/iaf-common.json is in effect: nothing dangerous within 256 blocks of
   // world spawn (Ice and Fire's default is 1000). The mod's DangerousGeneration.getDangerousRadius reads this value.
