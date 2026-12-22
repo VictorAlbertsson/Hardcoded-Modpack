@@ -1,4 +1,5 @@
 # Not part of the pack: maintainer notes, the test suite and the source of our own builds (Git submodules).
+/CLAUDE.md
 /README.md
 /tests/
 /TODO.md

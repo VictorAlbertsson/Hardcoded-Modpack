@@ -1,0 +1,13 @@
+{
+  "textures": [
+    { "asset_id": "fallingleavesplus:birch_0", "tint_color": [1.0, 0.839, 0.353, 1.0] },
+    { "asset_id": "fallingleavesplus:birch_1", "tint_color": [1.0, 0.839, 0.353, 1.0] },
+    { "asset_id": "fallingleavesplus:birch_2", "tint_color": [1.0, 0.839, 0.353, 1.0] },
+    { "asset_id": "fallingleavesplus:birch_3", "tint_color": [1.0, 0.839, 0.353, 1.0] },
+    { "asset_id": "fallingleavesplus:birch_4", "texture_scale": 0.6, "tint_color": [1.0, 0.839, 0.353, 1.0] },
+    { "asset_id": "fallingleavesplus:birch_5", "texture_scale": 0.6, "tint_color": [1.0, 0.839, 0.353, 1.0] },
+    { "asset_id": "fallingleavesplus:birch_6", "texture_scale": 0.6, "tint_color": [1.0, 0.839, 0.353, 1.0] },
+    { "asset_id": "fallingleavesplus:birch_7", "texture_scale": 0.6, "tint_color": [1.0, 0.839, 0.353, 1.0] },
+    { "asset_id": "fallingleavesplus:birch_branch", "texture_scale": 1.4 }
+  ]
+}

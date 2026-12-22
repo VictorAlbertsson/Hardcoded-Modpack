@@ -1,7 +1,8 @@
 # Hardcoded
 
 A packwiz modpack for Minecraft 1.21.1 on NeoForge 21.1.268, exported for Modrinth and Prism. This file, `TODO.md`,
-`tests/`, `hardcoded-mod/` and `antique-atlas-mod/` are for maintaining the pack; `.packwizignore` keeps them out of it.
+`CLAUDE.md` (working rules for Claude Code, which imports `TODO.md`), `tests/`, `hardcoded-mod/` and
+`antique-atlas-mod/` are for maintaining the pack; `.packwizignore` keeps them out of it.
 
 ## Working on the pack
 
@@ -278,6 +279,13 @@ run the tests.
   (the real one is `netherexp:nether/brain_food`), so the game dropped "Yeah, This is Big Brain Time" and logged
   "Couldn't load advancements". Upstream issue #354 (ThatJadenXgamer/Jadens-Nether-Expansion); drop the file once
   a release fixes the path. The server test `netherexp_big_brain_time` checks that it loads.
+- **Falling Leaves Plus**: `kubejs/assets/nomansland/fallingleavesplus/leaves/` gives No Man's Land's untinted
+  leaves (red maple, autumnal oak, pear fruit, yellow birch, pine, frosted) a fixed colour, the texture's average
+  scaled to vanilla's darkness, and debris: twigs, acorns under autumnal oaks, cones under pines, snowflakes from
+  frosted leaves, apples from apple trees. Without a file, a leaf block with no colour handler drops the default
+  foliage green. Pale cherry's file switches Plus off there, as No Man's Land drops its own petals. Plus reads a
+  `tint_color` array as [r, g, b, a]. A new NML leaf block needs a file and a row in the client scene `leaves`
+  (check `leaves_nml_colours`).
 - **Enhanced Celestials 2** (the blood moon, see below): `kubejs/data/enhancedcelestials2defaultlunarevents/`
   replaces the blood moon's list of modifiers (`event/blood_moon.json`, without its chat messages and sleep block)
   and every event's `event_probability` file (no dimensions, so EC2 schedules nothing itself). After an update,
@@ -399,6 +407,12 @@ run the tests.
   - Soft-block griefing (dragons break soft blocks when full griefing is off) does nothing here: griefing is on.
 - Jade is left out on purpose.
 - Backpack and elytra share one back slot.
+- Falling Leaves Plus (for playtesting) drops leaves all year: it doesn't read Serene Seasons, though tinted
+  leaves take the season's foliage colour (No Man's Land's untinted ones have fixed colours, see above). The
+  seasonal alternative is cheaterpaul's Falling Leaves (NeoForge/Forge): none in spring, most in autumn.
+- Puzzles Lib and Balm are client-only (`mods/puzzles-lib.pw.toml`, `mods/balm.pw.toml`; packwiz adds them for
+  both sides): only client mods need them, Falling Leaves Plus and Default Options. A mod that needs one on the
+  server too has to set it back to `both`.
 - Spelunkery's silver variants give no XP (Ice and Fire's plain silver ore gives 2), like its other metal ores.
 - Trinkets and Baubles' trinkets are boss loot. Each Cataclysm boss has a rare chance to drop one on top of its own
   loot: 15% per kill (the Amethyst Crab's Teddy Bear 5%), only when a player gets the kill, and Looting doesn't raise
@@ -440,6 +454,30 @@ NeoForge 21.1.268's loader can crash at startup with a NullPointerException abou
 `fml.toml` a second time while the loading screen is starting. It only happens when that read is unusually slow,
 which once lasted about ten minutes on one PC. If it happens, set `earlyWindowControl = false` in the instance's
 `config/fml.toml`. NeoForge's loading window is then replaced by Minecraft's own loading screen.
+
+## Debug instance
+
+`tests/tools/debug-instance.ps1` runs the pack as it is in this checkout, uncommitted changes included, in a
+throwaway instance apart from Prism: to try changes before committing them, to find a culprit by leaving mods out, or
+to try a test build of a mod. It runs `packwiz refresh` first (when packwiz is on the PATH), so new and changed files
+are part of the pack. In PowerShell, from the checkout:
+
+```
+Set-ExecutionPolicy -Scope Process Bypass             # once per window, so it may run the script
+.\tests\tools\debug-instance.ps1                      # the pack as it is now
+.\tests\tools\debug-instance.ps1 -Drop clumps -Keep   # without Clumps; the instance, worlds included, stays
+.\tests\tools\debug-instance.ps1 -Ref 0b37897         # the pack at a commit on GitHub instead
+```
+
+- The player is offline (`-Player`, default `Debug`): single-player and LAN only.
+- Downloads are checked against their hashes and cached in `%LOCALAPPDATA%\hardcoded-debug` (`-Cache`); the first
+  run takes about 1.5 GB. When the game exits, its logs and crash reports stay in `logs\<time>\` there, with
+  `instance.txt` saying what ran (the checkout's commit, and whether it had uncommitted changes), and the instance is
+  deleted.
+- With `-Ref` the script needs nothing else from the repository, so it can be copied to another PC on its own.
+- `Get-Help .\tests\tools\debug-instance.ps1 -Full` lists every option (`-Pack`, `-Add`, `-Memory`, `-JvmArgs` and
+  the rest).
+- The launch is built as in `tests/tools/client-setup.ps1` (the test client); a fix to one likely belongs in both.
 
 ## Tests
 
@@ -490,10 +528,12 @@ SCENES=journal,atlas bash tests/run-client.sh
   opened by right-click, then search, sorting, scrolling, taking and putting in, crafting and the clear button), Mod
   Recipe Book (scene `recipebook`: JEI hidden, a recipe unlocked by a held item, anvil recipes among an item's uses
   after holding an anvil, the book open in the inventory), the player guide (scene `guide`: the Hardcoded and Hex
-  Casting tabs, before and after granting all of them), the dark at night with and without a torch in hand, a
-  blood moon (scene `blood_moon`: started by EC2's command, the moon and the land at midnight), and leaving for a
-  second world (scene `newworld`, last: the atlas starts blank there, with no biomes or markers from the first, and
-  comes back whole on returning to the first world).
+  Casting tabs, before and after granting all of them), Toggle Sprint (scene `sprint`: one tap locks sprinting; at low
+  hunger the player only walks, on the server too), the dark at night with and without a torch in hand, falling leaves
+  (scene `leaves`: Falling Leaves Plus under oak leaves, in late spring and in mid autumn, then under each of No Man's
+  Land's leaves: their colours and debris, and pale cherry's own petals), a blood moon (scene `blood_moon`: started by
+  EC2's command, the moon and the land at midnight), and leaving for a second world (scene `newworld`, last: the atlas
+  starts blank there, with no biomes or markers from the first, and comes back whole on returning to the first world).
   `SCENES` picks scene files by name; the kit scene always runs, as Starter Kit's screen opens on every first join.
   The harness never moves the mouse (that would move this PC's cursor), so screenshots show no tooltips; scenes check
   tooltip text instead, and send wheel and clicks to the screen directly. Antique Atlas's buttons go by the mouse

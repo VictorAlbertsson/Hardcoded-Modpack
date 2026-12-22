@@ -1,0 +1,20 @@
+{
+  "textures": [
+    { "asset_id": "minecraft:leaf_0", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    { "asset_id": "minecraft:leaf_1", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    { "asset_id": "minecraft:leaf_2", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    { "asset_id": "minecraft:leaf_3", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    { "asset_id": "minecraft:leaf_4", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    { "asset_id": "minecraft:leaf_5", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    { "asset_id": "minecraft:leaf_6", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    { "asset_id": "minecraft:leaf_7", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    { "asset_id": "minecraft:leaf_8", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    { "asset_id": "minecraft:leaf_9", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    { "asset_id": "minecraft:leaf_10", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    { "asset_id": "minecraft:leaf_11", "tint_color": [0.847, 0.941, 0.941, 1.0] },
+    "fallingleavesplus:snowflake_0",
+    "fallingleavesplus:snowflake_1",
+    "fallingleavesplus:snowflake_2",
+    "fallingleavesplus:snowflake_3"
+  ]
+}

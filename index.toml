@@ -125,6 +125,38 @@ file = "kubejs/assets/hardcoded/textures/item/staff/willow.png"
 hash = "c1c0536d1a425fcb2a34a16d80d2d5d596aba416f820b782126db3ba193c616d"
 
 [[files]]
+file = "kubejs/assets/nomansland/fallingleavesplus/leaves/apple_fruit_leaves.json"
+hash = "a4bc8dc4641f0afd9eaa6418c28db85e5d38e15e2472503372edff8cadf39e72"
+
+[[files]]
+file = "kubejs/assets/nomansland/fallingleavesplus/leaves/autumnal_oak_leaves.json"
+hash = "900972e9232aa829b0e8f966465c529d868f00b8599b110a2c306757c8811e1e"
+
+[[files]]
+file = "kubejs/assets/nomansland/fallingleavesplus/leaves/frosted_leaves.json"
+hash = "d87ea0a9972e10456e6f64e471d549f50c38c83bef497de27d0c09a6791cd0a9"
+
+[[files]]
+file = "kubejs/assets/nomansland/fallingleavesplus/leaves/pale_cherry_leaves.json"
+hash = "9468049efcb465d285e24625a0b36fdd5736344ece78ac630a0c80bce5bdaced"
+
+[[files]]
+file = "kubejs/assets/nomansland/fallingleavesplus/leaves/pear_fruit_leaves.json"
+hash = "02e07de4710c5f646b90f6c4e871a589a19cedeaf6c6b04f53e202bf6fd995d5"
+
+[[files]]
+file = "kubejs/assets/nomansland/fallingleavesplus/leaves/pine_leaves.json"
+hash = "f352438984d5bc2f3a976a2ab1066cb5a2099997142491cc0a4e747d5717fbe2"
+
+[[files]]
+file = "kubejs/assets/nomansland/fallingleavesplus/leaves/red_maple_leaves.json"
+hash = "a5bb7ab85f21d630c7f9799099b752011ecfbea473185bcbf15d6f65fce96106"
+
+[[files]]
+file = "kubejs/assets/nomansland/fallingleavesplus/leaves/yellow_birch_leaves.json"
+hash = "b3e2a8411076c28f10ccfb5320655e61c932d9648fcc38ff9a7bc3a7a97d0e26"
+
+[[files]]
 file = "kubejs/assets/sort_it_out/sort_buttons/reliable_backpacks/backpack.json"
 hash = "5be0192a43b21e8ddff0bf1040d4e5eec11be690f169e658d07b742d4567c01e"
 
@@ -935,6 +967,11 @@ hash = "416b7f130791397fb2ceb9e89ce3fd0e870f207c8e40b759c069cb58b7544314"
 metafile = true
 
 [[files]]
+file = "mods/balm.pw.toml"
+hash = "db760ae229996ac35de388afd7ec6f0f5e2df2ef7c49cdea888b82459092d8c4"
+metafile = true
+
+[[files]]
 file = "mods/better-advanced-tooltips.pw.toml"
 hash = "03084ff4f74cedc1b8ac6c85a98842f75956fb4fa811d285d8ca7caa8d54da5d"
 metafile = true
@@ -960,6 +997,11 @@ hash = "75181b55e0407d1fca1e2f346c6501f919f5109545990ddfb66db9cd1b771f8a"
 metafile = true
 
 [[files]]
+file = "mods/clumps.pw.toml"
+hash = "2acaff560bbda5741538528a2967355ec86a8f7564adba0b2316989c66892374"
+metafile = true
+
+[[files]]
 file = "mods/collective.pw.toml"
 hash = "aa6f2fc762ead8db113ef926d57016c37cab4bfd2664be46ae57b87e965bf00c"
 metafile = true
@@ -982,6 +1024,11 @@ metafile = true
 [[files]]
 file = "mods/data-anchor.pw.toml"
 hash = "d025359648bc99d4eec57a159fe07ba3638c519a7b568b414041fe15fb196066"
+metafile = true
+
+[[files]]
+file = "mods/default-options.pw.toml"
+hash = "a6967d761dde867ccc1af53dc9f4e530eb9917a9cb21d0fc15708e8cd2c0f2ba"
 metafile = true
 
 [[files]]
@@ -1027,6 +1074,11 @@ metafile = true
 [[files]]
 file = "mods/enhanced-celestials-2-default-lunar-events.pw.toml"
 hash = "631b478954b07af5f974eac7a56bb7fb9cea2454fda79a1d3b8cfff0f5db27cf"
+metafile = true
+
+[[files]]
+file = "mods/falling-leaves-plus.pw.toml"
+hash = "f0509a882af8fedd9be0df9b9bc3a688b8db77986e9e7b1766da001a1577acbc"
 metafile = true
 
 [[files]]
@@ -1180,6 +1232,11 @@ file = "mods/moreiotas-neoforge-1.21.1-0.1.0-7+1.21.1.jar"
 hash = "a3f115683f9ecfcc67cc5152ae967fb4b3fe08b8de38289f20fb2978b41f22d4"
 
 [[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "6bc414cc0f2d4c078fe83f384d786343f701f371d657c5279b5b0df1595804bd"
+metafile = true
+
+[[files]]
 file = "mods/no-mans-delight.pw.toml"
 hash = "235fe34fc17d09f0430f3aed7e1a3cef2d3375a599e6da15f74367d1a615ffe0"
 metafile = true
@@ -1211,6 +1268,11 @@ metafile = true
 [[files]]
 file = "mods/prickle.pw.toml"
 hash = "c99c5bac469e8d6ece5aae80f08635e3bbb8367f0c586b6288573c725faefe69"
+metafile = true
+
+[[files]]
+file = "mods/puzzles-lib.pw.toml"
+hash = "453a82176c41de35cd8363d2d2c52ac583389359de899f418824bda6fc50cc19"
 metafile = true
 
 [[files]]
@@ -1281,6 +1343,11 @@ metafile = true
 [[files]]
 file = "mods/tide.pw.toml"
 hash = "7b4d98d9a07495eb4c8e7181a6fbff38ffed9cec7995104937cd17b764dcd9e0"
+metafile = true
+
+[[files]]
+file = "mods/toggle-sprint.pw.toml"
+hash = "d6f101adae5249ecb731ce73d3496d44e6e16bba3ea2bfc108a082185cc27253"
 metafile = true
 
 [[files]]

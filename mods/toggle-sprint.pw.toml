@@ -1,0 +1,13 @@
+name = "Toggle Sprint"
+filename = "togglesprint-1.0.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/gQ6IIk5e/versions/zzjCftJK/togglesprint-1.0.0.jar"
+hash-format = "sha512"
+hash = "abdb35fb1f3d5c85d1693141a2b30e0d909026f2461155ee849dc39154e369892f0f86e4df79e99c5da8fc8a0ab6889bd12c6a6bad6aee9dd1f0a92119bb2279"
+
+[update]
+[update.modrinth]
+mod-id = "gQ6IIk5e"
+version = "zzjCftJK"

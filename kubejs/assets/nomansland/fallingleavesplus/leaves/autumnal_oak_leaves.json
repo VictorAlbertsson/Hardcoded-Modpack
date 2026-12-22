@@ -1,0 +1,18 @@
+{
+  "textures": [
+    { "asset_id": "minecraft:leaf_0", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    { "asset_id": "minecraft:leaf_1", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    { "asset_id": "minecraft:leaf_2", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    { "asset_id": "minecraft:leaf_3", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    { "asset_id": "minecraft:leaf_4", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    { "asset_id": "minecraft:leaf_5", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    { "asset_id": "minecraft:leaf_6", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    { "asset_id": "minecraft:leaf_7", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    { "asset_id": "minecraft:leaf_8", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    { "asset_id": "minecraft:leaf_9", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    { "asset_id": "minecraft:leaf_10", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    { "asset_id": "minecraft:leaf_11", "tint_color": [0.875, 0.541, 0.290, 1.0] },
+    "fallingleavesplus:oak_acorn",
+    { "asset_id": "fallingleavesplus:oak_branch", "texture_scale": 1.4 }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "lifetime_in_seconds": 20,
+  "textures": [
+    { "asset_id": "fallingleavesplus:spruce_0", "tint_color": [0.580, 0.612, 0.357, 1.0] },
+    { "asset_id": "fallingleavesplus:spruce_1", "tint_color": [0.580, 0.612, 0.357, 1.0] },
+    { "asset_id": "fallingleavesplus:spruce_2", "tint_color": [0.580, 0.612, 0.357, 1.0] },
+    { "asset_id": "fallingleavesplus:spruce_3", "tint_color": [0.580, 0.612, 0.357, 1.0] },
+    { "asset_id": "fallingleavesplus:spruce_4", "tint_color": [0.580, 0.612, 0.357, 1.0] },
+    { "asset_id": "fallingleavesplus:spruce_5", "tint_color": [0.580, 0.612, 0.357, 1.0] },
+    { "asset_id": "fallingleavesplus:spruce_6", "tint_color": [0.580, 0.612, 0.357, 1.0] },
+    { "asset_id": "fallingleavesplus:spruce_7", "tint_color": [0.580, 0.612, 0.357, 1.0] },
+    { "asset_id": "fallingleavesplus:spruce_branch", "texture_scale": 1.4 },
+    "fallingleavesplus:spruce_cone"
+  ]
+}
