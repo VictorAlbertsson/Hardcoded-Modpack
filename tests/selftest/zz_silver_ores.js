@@ -10,9 +10,17 @@
 //   - it smelts to the silver ingot;
 //   - as a block it matches Spelunkery's iron ore in the same stone (hardness, resistance, sound, map colour,
 //     note-block instrument, needs-tool, no XP).
+// silver_depth (user's choice, 2026-12-22): silver lies deeper than iron. Ice and Fire put it at y -16 to 112,
+// densest at y 48, right in the gap between vanilla iron's middle band (up to y 56) and its mountain band (from
+// y 80), so in the first caves silver outnumbered iron, and its pickaxe outdoes iron's. The pack's placed feature
+// (kubejs/data/iceandfire/worldgen/placed_feature/silver_ore.json) moves it to y -48 to 48, densest at y 0, same
+// count. Around spawn (11x11 chunks): no silver above y 52, and at least a third of it below y 0 (Ice and Fire's
+// placement: about 3%). Iron and silver per 32-block band are printed. NO_SILVER_DEPTH=1 bash tests/run.sh drops
+// the override, as a control.
 // no_zinc_ore (2.0.0): Create and its zinc left the pack. Spelunkery's zinc variants generate only with Create, and
 // the pack's old zinc overrides are gone; no ore feature may still place a zinc ore, which would drop nothing.
-// Names carry a zs/Zs prefix: KubeJS server scripts share one scope. Inside an if block or a loop, names are let.
+// Names carry a zs/Zs prefix (sd/Sd in silver_depth): KubeJS server scripts share one scope. Inside an if block
+// or a loop, names are let.
 ServerEvents.loaded(event => {
   guarded('silver_variants', () => {
     const $ZsRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
@@ -85,6 +93,53 @@ ServerEvents.loaded(event => {
     })
     report('silver_variants', zsProblems.length == 0, (zsProblems.length ? zsProblems.join('; ') + ' | ' : '') +
       'feature: ' + zsFeature.join(',').replace(/spelunkery:|_ore/g, '') + ' | ' + zsLines.join('; '))
+  })
+  guarded('silver_depth', () => {
+    const $SdRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+    const $SdBI = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
+    const $SdHashMap = Java.loadClass('java.util.HashMap')
+    const sdLevel = event.server.overworld()
+    // Every overworld iron and silver ore block (vanilla, Ice and Fire, Spelunkery's variants) -> 'iron' or 'silver'.
+    const sdMat = new $SdHashMap()
+    $SdBI.BLOCK.keySet().forEach(rl => {
+      let id = String(rl)
+      if (/nether|blackstone|end_/.test(id)) return
+      if (/[_:]silver_ore$/.test(id)) sdMat.put($SdBI.BLOCK.get(rl), 'silver')
+      else if (/[_:]iron_ore$/.test(id)) sdMat.put($SdBI.BLOCK.get(rl), 'iron')
+    })
+    const sdIs = state => sdMat.containsKey(state.getBlock())
+    const sdSpawn = sdLevel.getSharedSpawnPos(), sdCx0 = sdSpawn.getX() >> 4, sdCz0 = sdSpawn.getZ() >> 4, sdR = 5
+    const sdBands = {}, sdTotal = { iron: 0, silver: 0 }
+    let sdTop = -999, sdLow = 0
+    for (let cx = sdCx0 - sdR; cx <= sdCx0 + sdR; cx++) for (let cz = sdCz0 - sdR; cz <= sdCz0 + sdR; cz++) {
+      let chunk = sdLevel.getChunk(cx, cz), sections = chunk.getSections()
+      for (let i = 0; i < sections.length; i++) {
+        let section = sections[i]
+        if (section.hasOnlyAir() || !section.maybeHas(sdIs)) continue
+        let y0 = chunk.getSectionYFromSectionIndex(i) * 16
+        for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) for (let z = 0; z < 16; z++) {
+          let m = sdMat.get(section.getBlockState(x, y, z).getBlock())
+          if (m == null) continue
+          m = String(m)
+          let band = Math.floor((y0 + y) / 32) * 32
+          if (!sdBands[band]) sdBands[band] = { iron: 0, silver: 0 }
+          sdBands[band][m]++
+          sdTotal[m]++
+          if (m == 'silver') {
+            if (y0 + y > sdTop) sdTop = y0 + y
+            if (y0 + y < 0) sdLow++
+          }
+        }
+      }
+    }
+    // The feature centres veins at y 48 at most; a size-4 vein reaches a few blocks above its centre.
+    const sdShare = sdTotal.silver ? sdLow / sdTotal.silver : 0
+    const sdRows = Object.keys(sdBands).map(Number).sort((a, b) => a - b)
+      .map(b => 'y ' + b + '..' + (b + 31) + ' ' + sdBands[b].iron + '/' + sdBands[b].silver)
+    report('silver_depth', sdTotal.silver > 0 && sdTop <= 52 && sdShare >= 1 / 3,
+      'highest silver at y ' + sdTop + ', ' + (100 * sdShare).toFixed(0) + '% of it below y 0 | ' +
+      'iron/silver per band: ' + sdRows.join(', ') + ' | ' + sdTotal.iron + ' iron, ' + sdTotal.silver +
+      ' silver in ' + (2 * sdR + 1) * (2 * sdR + 1) + ' chunks')
   })
   guarded('no_zinc_ore', () => {
     const $NzRL = Java.loadClass('net.minecraft.resources.ResourceLocation')

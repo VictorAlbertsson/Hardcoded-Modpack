@@ -13,6 +13,10 @@ file = "config/artifacts/items.toml"
 hash = "aac925157fb060324dee154d9afb1d51187651be678fe51a60547c27e9904c57"
 
 [[files]]
+file = "config/defaultoptions/keybindings.txt"
+hash = "f92be28bb8a04cf0340d74ca9fc84b4c40325bd2dc28eb0f35a1947de79e1068"
+
+[[files]]
 file = "config/enhancedcelestials2core/translations.json"
 hash = "ca187fe5c82c892b512d33479b28c0ade281734322ad2261732654cb3fb52d88"
 
@@ -123,6 +127,14 @@ hash = "25a05268b9de3ff8c474bccea94097ca62c7233cf37ff46b76f9de2df65930cf"
 [[files]]
 file = "kubejs/assets/hardcoded/textures/item/staff/willow.png"
 hash = "c1c0536d1a425fcb2a34a16d80d2d5d596aba416f820b782126db3ba193c616d"
+
+[[files]]
+file = "kubejs/assets/iceandfire/textures/block/deepslate_silver_ore.png"
+hash = "2e8c4192110c244b27290bbaded48a724528b3dc8f5bff4bbf99fb8c5c1e748e"
+
+[[files]]
+file = "kubejs/assets/iceandfire/textures/block/silver_ore.png"
+hash = "ca54167ccf8ab4a07e419887fa838cbc215985cd3391bed2ce9e855a26ed00aa"
 
 [[files]]
 file = "kubejs/assets/nomansland/fallingleavesplus/leaves/apple_fruit_leaves.json"
@@ -803,6 +815,10 @@ hash = "2a1f3d439d2d5240daf848df969649aad566ad52a701abab221d2aecd90f1c41"
 [[files]]
 file = "kubejs/data/iceandfire/worldgen/configured_feature/silver_ore.json"
 hash = "6b9844e31520f317385f55c46f61d0894a54b771a17a515c997e7bf14586cc4d"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/placed_feature/silver_ore.json"
+hash = "a195b2613dbf909dee1acf07a0748b3fe4d9ac0134a9b08f8271e8b11ca4f2cf"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/mineshaft.json"

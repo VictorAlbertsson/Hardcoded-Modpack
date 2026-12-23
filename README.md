@@ -242,6 +242,10 @@ run the tests.
     If Spelunkery (or Oreganized) ever registers them itself, the game won't start: delete the script and
     `kubejs/data/spelunkery/loot_table/blocks/*_silver_ore.json`.
   - Its zinc ores generate only with Create, so since 2.0.0 there is no zinc (the tests fail if any appears).
+  - Its silver pattern also dresses Ice and Fire's stone and deepslate silver ores, so silver looks alike in every
+    rock: `kubejs/assets/iceandfire/textures/block/` holds the two textures, vanilla stone and deepslate under the
+    pixels Spelunkery's silver ores colour silver (Spelunkery is LGPL-3.0). Only the look changes; scene `silver`
+    rebuilds both and compares them pixel for pixel.
 - **Ice and Fire**: silver ore placement (`kubejs/data/iceandfire/worldgen/`) and its biome tags. Its config's
   spawn weights do nothing; the weights live in its biome modifiers. Our tag files add to its own lists; since 2.2.2
   those also take in biomes by their `c:` tags (`c:is_cold`, `c:is_hot`, `c:is_swamp`, ...), so an update that
@@ -301,6 +305,20 @@ run the tests.
     load at all; the server test `guide_tree` lists it as missing.
   - You're in Grave Danger: `kubejs/startup_scripts/hardcoded_graves.js` listens to its `GraveClaimEvent`; the
     server test `guide_grave` claims a real grave.
+- **Keys** (`config/defaultoptions/keybindings.txt`, read by Default Options): the pack's default keys, one line per
+  key it changes (`key_<name>:<key>`); every other key keeps its mod's default. No two bound keys collide:
+  - Voice Chat's menu is on B: V belongs to Cataclysm's Cursium boots.
+  - Unbound: every JEI key (JEI is hidden; Mod Recipe Book reads JEI's recipes but none of its keys, so a player who
+    switches the book's "hide JEI" off has to bind them), every Trinkets and Baubles key (they belong to the mana
+    items, the Dragon's Eye and the races the pack leaves out), Curios (its inventory button stays), TreeChop's
+    settings (sneaking already breaks a single log), Cataclysm's general ability (nothing reads it in 3.33), Voice
+    Chat's group, disable and hide-icons keys (all in its menu), UnionLib's and KubeJS's screens, Placebo's
+    supporter cosmetics and vanilla's creative hotbar keys.
+  - Ice and Fire's dragon keys and Cataclysm's armor keys keep their own defaults.
+  - Default Options sets the defaults (Reset in Controls goes to them) and moves a key still on its old default; a
+    player's own choices stay. Client scene `keys` checks the layout and that nothing collides; `run-client.sh`
+    checks that every line matched a key, so a key a mod update renames fails it. The file takes no comments:
+    Default Options skips any other line with a warning.
 
 ## Deliberate, though they look like mistakes
 
@@ -414,6 +432,10 @@ run the tests.
   both sides): only client mods need them, Falling Leaves Plus and Default Options. A mod that needs one on the
   server too has to set it back to `both`.
 - Spelunkery's silver variants give no XP (Ice and Fire's plain silver ore gives 2), like its other metal ores.
+- Silver ore lies deeper than Ice and Fire puts it: y -48 to 48, densest at y 0
+  (`kubejs/data/iceandfire/worldgen/placed_feature/silver_ore.json`, same amount). Ice and Fire's y -16 to 112,
+  densest at y 48, filled the band where vanilla has almost no iron (y 56 to 80), so the first caves held more
+  silver than iron, and its pickaxe mines nearly twice as fast as iron's. Now iron comes first and silver below it.
 - Trinkets and Baubles' trinkets are boss loot. Each Cataclysm boss has a rare chance to drop one on top of its own
   loot: 15% per kill (the Amethyst Crab's Teddy Bear 5%), only when a player gets the kill, and Looting doesn't raise
   it (`kubejs/data/hardcoded/loot_modifiers/boss_trinkets/`, one file per boss; the list is in
@@ -495,7 +517,8 @@ bash tests/run.sh control    # Hexal and Akashic Tome unpatched, no Hexal data f
   Logs are kept in `tests/work/logs-<variant>/`.
 - `PROBES=1` also runs the measurements in `tests/probes/` (dragon roost density, where Ice and Fire's structures
   start and whether on water, Antique Atlas, Cataclysm); `PROBES=roost_density` picks single ones by name.
-  `NO_SILT_OVERRIDE=1` and `NML_CAVES_ON=1` are controls with No Man's Land's own worldgen back.
+  `NO_SILT_OVERRIDE=1` and `NML_CAVES_ON=1` are controls with No Man's Land's own worldgen back, and
+  `NO_SILVER_DEPTH=1` one with Ice and Fire's own silver ore heights.
   `JVM_ARGS="..."` passes Java options to the server.
 - `TRY_MODS="a.jar b.jar"` runs with mods that aren't in the pack, each replacing the pack's jar with the same mod
   ID; the pack's jars go back afterwards. `DROP_MODS="id id"` leaves the pack's mods with those mod IDs out for one
@@ -520,25 +543,26 @@ SCENES=journal,atlas bash tests/run-client.sh
 - Each run copies the pack's `config`, `kubejs` and `patchouli_books` fresh into the game folder, adds the scripts
   in `tests/client/`, and creates a new world (seed `hardcoded-selftest`, peaceful, commands on).
 - `tests/client/00_harness.js` plays the scenes in the `scene_NN_<name>.js` files. They cover the title and pause
-  screens (no UnionLib buttons), the first-join kit screen and the Adventurer kit, the Cryptic Journal (its locks
-  for a new player, then every spread with every entry unlocked), the Akashic Tome and Hex Casting's guide, the
-  Antique Atlas (opening it, and zooming with the mouse wheel; scene `atlasplay`: a marker placed with the atlas's
-  buttons, the PNG export, which `run-client.sh` checks on disk, a cartography table, combining two atlases, the
-  Nether), the Mote Nexus terminal (scene `nexus`: a filled Nexus
-  opened by right-click, then search, sorting, scrolling, taking and putting in, crafting and the clear button), Mod
-  Recipe Book (scene `recipebook`: JEI hidden, a recipe unlocked by a held item, anvil recipes among an item's uses
-  after holding an anvil, the book open in the inventory), the player guide (scene `guide`: the Hardcoded and Hex
-  Casting tabs, before and after granting all of them), Toggle Sprint (scene `sprint`: one tap locks sprinting; at low
-  hunger the player only walks, on the server too), the dark at night with and without a torch in hand, falling leaves
-  (scene `leaves`: Falling Leaves Plus under oak leaves, in late spring and in mid autumn, then under each of No Man's
-  Land's leaves: their colours and debris, and pale cherry's own petals), a blood moon (scene `blood_moon`: started by
-  EC2's command, the moon and the land at midnight), and leaving for a second world (scene `newworld`, last: the atlas
-  starts blank there, with no biomes or markers from the first, and comes back whole on returning to the first world).
-  `SCENES` picks scene files by name; the kit scene always runs, as Starter Kit's screen opens on every first join.
-  The harness never moves the mouse (that would move this PC's cursor), so screenshots show no tooltips; scenes check
-  tooltip text instead, and send wheel and clicks to the screen directly. Antique Atlas's buttons go by the mouse
-  position the window last reported, so scene `atlasplay` reports one first, through the window's own cursor
-  callback; the real cursor stays where it is.
+  screens (no UnionLib buttons), the default keys (scene `keys`: no two bound keys collide; the key file, which
+  `run-client.sh` checks against Default Options' log), the first-join kit screen and the Adventurer kit, the Cryptic
+  Journal (its locks for a new player, then every spread with every entry unlocked), the Akashic Tome and Hex Casting's
+  guide, the Antique Atlas (opening it, and zooming with the mouse wheel; scene `atlasplay`: a marker placed with the
+  atlas's buttons, the PNG export, which `run-client.sh` checks on disk, a cartography table, combining two atlases, the
+  Nether), the Mote Nexus terminal (scene `nexus`: a filled Nexus opened by right-click, then search, sorting,
+  scrolling, taking and putting in, crafting and the clear button), Mod Recipe Book (scene `recipebook`: JEI hidden, a
+  recipe unlocked by a held item, anvil recipes among an item's uses after holding an anvil, the book open in the
+  inventory), the player guide (scene `guide`: the Hardcoded and Hex Casting tabs, before and after granting all of
+  them), Toggle Sprint (scene `sprint`: one tap locks sprinting; at low hunger the player only walks, on the server
+  too), the dark at night with and without a torch in hand, falling leaves (scene `leaves`: Falling Leaves Plus under
+  oak leaves, in late spring and in mid autumn, then under each of No Man's Land's leaves: their colours and debris, and
+  pale cherry's own petals), silver ore (scene `silver`: Ice and Fire's stone and deepslate silver ores wear
+  Spelunkery's silver pattern), a blood moon (scene `blood_moon`: started by EC2's command, the moon and the land at
+  midnight), and leaving for a second world (scene `newworld`, last: the atlas starts blank there, with no biomes or
+  markers from the first, and comes back whole on returning to the first world). `SCENES` picks scene files by name; the
+  kit scene always runs, as Starter Kit's screen opens on every first join. The harness never moves the mouse (that
+  would move this PC's cursor), so screenshots show no tooltips; scenes check tooltip text instead, and send wheel and
+  clicks to the screen directly. Antique Atlas's buttons go by the mouse position the window last reported, so scene
+  `atlasplay` reports one first, through the window's own cursor callback; the real cursor stays where it is.
 - The harness runs as a startup script, and KubeJS holds the startup scripts' lock while a scene waits for its world
   to load. A startup script's native listener on something the server does often (ticks, spawns) then waits for
   that lock, and client and server hang on each other. So those listeners go in server scripts, calling functions

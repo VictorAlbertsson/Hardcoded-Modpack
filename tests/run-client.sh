@@ -83,6 +83,14 @@ if grep -q '\[CLIENTTEST\] atlas export clicked' "$OUT/startup.log" 2>/dev/null;
   else r="FAIL atlas_export_file: no image in screenshots/ (atlas-*.png)"; fi
   echo "[CLIENTTEST] $r" >> "$OUT/startup.log"
 fi
+# The pack's default keys (scene keys): Default Options found a key for every line of its file.
+if grep -q '\[CLIENTTEST\] [A-Z]* keybinding_defaults' "$OUT/startup.log" 2>/dev/null; then
+  lines=$(grep -c . "$PACK/config/defaultoptions/keybindings.txt")
+  applied=$(grep -oE 'Applied [0-9]+ defaults to key mappings' "$OUT/client.log" | grep -oE '[0-9]+' | head -1)
+  if [ "${applied:-x}" = "$lines" ]; then r="PASS keybindings_file: Default Options applied all $lines lines"
+  else r="FAIL keybindings_file: the file has $lines lines, Default Options applied ${applied:-none}"; fi
+  echo "[CLIENTTEST] $r" >> "$OUT/startup.log"
+fi
 grep -hE '\[CLIENTTEST\]' "$OUT/startup.log" 2>/dev/null | sed -E 's/^.*\[CLIENTTEST\]/[CLIENTTEST]/'
 echo "== KubeJS script errors:"
 grep -hE '^\[[0-9:]+\] \[ERROR\] ! .*\.js#[0-9]+' logs/kubejs/*.log 2>/dev/null | cut -c1-220

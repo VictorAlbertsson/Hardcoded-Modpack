@@ -8,6 +8,7 @@
 #                       PROBES=roost_density (comma-separated) picks single ones (tests/probes/zz_<name>.js).
 #   NO_SILT_OVERRIDE=1  drop the pack's No Man's Land ore-vein overrides (siltstone back on), as a control.
 #   NML_CAVES_ON=1      turn No Man's Land's generic cave biomes back on, as a control.
+#   NO_SILVER_DEPTH=1   drop the pack's silver ore placement (Ice and Fire's heights back), as a control.
 #   JVM_ARGS="..."      extra Java options for the server, e.g. -XX:MaxJavaStackTraceDepth=100000.
 #   TRY_MODS="a.jar b.jar"  try mods that aren't in the pack, for this run only (space-separated paths). Each jar
 #                       replaces the pack's jar for the same mod ID, if there is one; the pack's jars go back after.
@@ -68,6 +69,7 @@ case ${PROBES:-0} in
 esac
 [ "${NO_SILT_OVERRIDE:-0}" = 1 ] && rm -r kubejs/data/nomansland/nomansland/worldgen/ore_vein
 [ "${NML_CAVES_ON:-0}" = 1 ] && sed -i -b 's/genericCavesBiomes = false/genericCavesBiomes = true/' config/nomansland-common.toml
+[ "${NO_SILVER_DEPTH:-0}" = 1 ] && rm kubejs/data/iceandfire/worldgen/placed_feature/silver_ore.json
 echo "eula=true" > eula.txt
 printf '%s\n' online-mode=false level-seed=hardcoded-selftest "level-name=world-$V" view-distance=4 simulation-distance=4 \
   max-tick-time=-1 spawn-protection=0 server-port=25599 enable-status=false > server.properties
